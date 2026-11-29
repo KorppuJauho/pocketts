@@ -19,7 +19,8 @@ data class VoiceSettings(
     val speakerRefusedAt: Int = 0,
     val autoGainControl: Boolean = false,
     val floatingPtt: Boolean = true, // the round push-to-talk button
-    val talkKey: Int = 0, // the button that talks while held, app on screen ([TalkKey]); 0 for none
+    val talkKeyOn: Boolean = false, // the hardware talk button is on: held, it talks while the app is on screen
+    val talkKey: Int = 0, // that button ([TalkKey]), kept while it's off; 0 for none
     val headsetPtt: Boolean = false, // the headset's button starts and stops talking
     val muteOnCalls: Boolean = true, // the microphone and sound go off while a phone call rings or goes on
     val joinSpacers: Boolean = false, // tapping a spacer channel joins it (some servers' AFK channel is one)
@@ -59,7 +60,7 @@ data class VoiceSettings(
         "activation $activation", "echo cancellation $echoCancellation", "call audio $callAudio", "earpiece $earpiece", "headphones $useHeadset", "loudspeaker refused $speakerRefused",
         "noise removal $noiseSuppression",
         "AI noise removal $aiNoiseRemoval", "gain control $autoGainControl", "microphone ${(micVolume * 100).toInt()} %",
-        "voice $voiceVolumeDb dB", "floating push-to-talk $floatingPtt", "talk button ${if (talkKey == 0) "none" else android.view.KeyEvent.keyCodeToString(talkKey)}", "headset button $headsetPtt",
+        "voice $voiceVolumeDb dB", "floating push-to-talk $floatingPtt", "talk button ${if (!talkKeyOn || talkKey == 0) "off" else android.view.KeyEvent.keyCodeToString(talkKey)}", "headset button $headsetPtt",
         "mute on calls $muteOnCalls", "relay ${turnUrl.isNotEmpty()}", "relay only $relayOnly", "buttons at the bottom $controlsAtBottom",
     ).joinToString(", ")
 
@@ -83,7 +84,8 @@ data class VoiceSettings(
                 speakerRefusedAt = p.getInt("speakerRefusedAt", d.speakerRefusedAt),
                 autoGainControl = p.getBoolean("autoGainControl", d.autoGainControl),
                 floatingPtt = p.getBoolean("floatingPtt", d.floatingPtt),
-                // Before the talk button, there was only "Volume buttons are push-to-talk"
+                // Before the hardware talk button, there was only "Volume buttons are push-to-talk": on, it carries over
+                talkKeyOn = if (p.contains("talkKeyOn")) p.getBoolean("talkKeyOn", d.talkKeyOn) else p.getBoolean("volumeKeysPtt", false),
                 talkKey = if (p.contains("talkKey")) p.getInt("talkKey", d.talkKey)
                 else if (p.getBoolean("volumeKeysPtt", false)) android.view.KeyEvent.KEYCODE_VOLUME_DOWN else d.talkKey,
                 headsetPtt = p.getBoolean("headsetPtt", d.headsetPtt),
@@ -130,6 +132,7 @@ data class VoiceSettings(
             .putInt("speakerRefusedAt", speakerRefusedAt)
             .putBoolean("autoGainControl", autoGainControl)
             .putBoolean("floatingPtt", floatingPtt)
+            .putBoolean("talkKeyOn", talkKeyOn)
             .putInt("talkKey", talkKey)
             .remove("volumeKeysPtt") // the talk button took its place
             .putBoolean("headsetPtt", headsetPtt)

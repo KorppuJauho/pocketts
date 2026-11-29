@@ -118,7 +118,7 @@ class MainActivity : ComponentActivity() {
         if (s.voice.debugLog && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && !event.isPrintingKey) {
             AppLog.log("Button pressed: ${KeyEvent.keyCodeToString(event.keyCode)} (${event.keyCode})")
         }
-        if (TalkKey.matches(s.voice.talkKey, event.keyCode) && s.phase == Session.Phase.CONNECTED &&
+        if (s.voice.talkKeyOn && TalkKey.matches(s.voice.talkKey, event.keyCode) && s.phase == Session.Phase.CONNECTED &&
             s.voice.activation == VoiceSettings.Activation.PTT
         ) {
             when (event.action) {

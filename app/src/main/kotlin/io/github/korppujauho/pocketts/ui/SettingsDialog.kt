@@ -343,31 +343,41 @@ internal fun talkButtonName(code: Int): String = when {
     else -> io.github.korppujauho.pocketts.TalkKey.name(code) ?: stringResource(R.string.talk_button_number, code)
 }
 
-/** Settings › General's talk button: its name in a pill, which opens [TalkButtonPicker]. */
+/**
+ * Settings › General's hardware talk button: a checkbox as the other settings have, and the chosen button's name in
+ * a pill that opens [TalkButtonPicker]. Unticked, the button is kept for when it's ticked again; ticked with none
+ * chosen yet, the picker opens.
+ */
 @Composable
 private fun TalkButtonRow(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     val title = stringResource(R.string.talk_button)
     var about by rememberSaveable(title) { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
+    val toggle = { on: Boolean -> if (on && v.talkKey == 0) picking = true else onChange(v.copy(talkKeyOn = on)) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Row(
-            Modifier.weight(1f).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }.padding(vertical = 6.dp),
+            Modifier.weight(1f).clickable { toggle(!v.talkKeyOn) }.padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, color = Ts.text, fontSize = 14.sp, modifier = Modifier.weight(1f))
-            Text(
-                talkButtonName(v.talkKey), color = if (v.talkKey == 0) Ts.muted else Ts.bright, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(Pop.field)
-                    .border(1.dp, Ts.groupBorder, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
-            )
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
+                Checkbox(v.talkKeyOn, toggle, colors = CheckboxDefaults.colors(checkedColor = Ts.accent, uncheckedColor = Ts.muted))
+            }
+            Text(title, color = Ts.text, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(start = 10.dp))
         }
+        Text(
+            talkButtonName(v.talkKey), color = if (v.talkKeyOn && v.talkKey != 0) Ts.bright else Ts.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(Pop.field)
+                .border(1.dp, Ts.groupBorder, RoundedCornerShape(50)).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+        )
         InfoButton(title, about) { about = !about }
     }
     if (about) Desc(stringResource(R.string.talk_button_desc))
     if (picking) TalkButtonPicker(
         v.talkKey,
-        onUse = { onChange(v.copy(talkKey = it)); picking = false },
+        // A button chosen turns it on; cleared, it goes off
+        onUse = { onChange(v.copy(talkKey = it, talkKeyOn = it != 0)); picking = false },
         onHeadset = { onChange(v.copy(headsetPtt = true)) },
         onDismiss = { picking = false },
     )

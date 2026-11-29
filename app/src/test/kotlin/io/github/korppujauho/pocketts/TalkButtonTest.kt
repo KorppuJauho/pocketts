@@ -65,13 +65,19 @@ class TalkButtonTest {
         val prefs = app.getSharedPreferences("voice", Context.MODE_PRIVATE)
         prefs.edit().clear().putBoolean("volumeKeysPtt", true).commit()
         val v = VoiceSettings.load(app)
+        assertTrue(v.talkKeyOn)
         assertTrue(TalkKey.isVolume(v.talkKey))
         v.copy(talkKey = KeyEvent.KEYCODE_F1).save(app)
         assertFalse(prefs.contains("volumeKeysPtt"))
         assertEquals(KeyEvent.KEYCODE_F1, VoiceSettings.load(app).talkKey)
-        // Without the old option on, there's none
+        // Off, the button is kept for when it's on again
+        VoiceSettings.load(app).copy(talkKeyOn = false).save(app)
+        assertFalse(VoiceSettings.load(app).talkKeyOn)
+        assertEquals(KeyEvent.KEYCODE_F1, VoiceSettings.load(app).talkKey)
+        // Without the old option on, there's none, and it's off
         prefs.edit().clear().commit()
         assertEquals(0, VoiceSettings.load(app).talkKey)
+        assertFalse(VoiceSettings.load(app).talkKeyOn)
     }
 
     @Test
@@ -111,5 +117,22 @@ class TalkButtonTest {
         compose.setContent { PocketTsTheme { TalkButtonPicker(KeyEvent.KEYCODE_F1, onUse = { used = it }, onHeadset = {}, onDismiss = {}) } }
         compose.onNodeWithText("Clear").performClick()
         assertEquals(0, used)
+    }
+}
+
+/** Ticking the hardware talk button with no button chosen yet asks for one first. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi", sdk = [36])
+class TalkButtonSettingTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun tickingWithoutAButtonOpensThePicker() {
+        compose.setContent {
+            PocketTsTheme { io.github.korppujauho.pocketts.ui.SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 0) }
+        }
+        compose.onNodeWithText("Hardware talk button").performClick()
+        compose.onNodeWithText("Waiting for a button…").assertExists()
     }
 }
