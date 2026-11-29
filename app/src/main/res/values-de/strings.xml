@@ -208,8 +208,6 @@
     <string name="general_floating_ptt_desc">Im Push-to-Talk-Modus bleibt eine runde Taste unten auf dem Bildschirm von PocketTS, sodass du sprechen kannst, während du im Chat scrollst. Die Taste über anderen Apps (unten) ist eine eigene Einstellung.</string>
     <string name="general_overlay_ptt">Sprechtaste über anderen Apps</string>
     <string name="general_overlay_ptt_desc">Im Push-to-Talk-Modus erscheint eine runde Taste, wenn du zu anderen Apps wechselst (nicht in PocketTS selbst). Halte sie zum Sprechen, zieh sie zum Verschieben. Android fragt einmal, ob PocketTS über anderen Apps angezeigt werden darf.</string>
-    <string name="general_volume_ptt">Lautstärketasten sind Push-to-Talk</string>
-    <string name="general_volume_ptt_desc">Im Push-to-Talk-Modus sprichst du, solange du eine Lautstärketaste hältst und die App auf dem Bildschirm ist (statt die Lautstärke zu ändern).</string>
     <string name="general_headset_ptt">Headset-Taste ist Push-to-Talk</string>
     <string name="general_headset_ptt_desc">Im Push-to-Talk-Modus startet ein Druck auf die Taste deines Kopfhörers das Sprechen, ein weiterer beendet es. Funktioniert auch bei ausgeschaltetem Bildschirm. Solange das an ist, startet oder pausiert die Taste keine Musik.</string>
     <string name="general_call_mute">Bei Telefonanrufen stummschalten</string>
@@ -763,4 +761,14 @@
     <string name="a11y_hide_controls">Schaltflächen ausblenden</string>
     <string name="a11y_preview_bigger">Vorschau vergrößern</string>
     <string name="a11y_preview_smaller">Vorschau verkleinern</string>
+    <string name="talk_button">Sprechtaste</string>
+    <string name="talk_button_desc">Im Push-to-Talk-Modus sprichst du, solange du die gewählte Taste hältst und die App auf dem Bildschirm ist. Das kann eine Lautstärketaste sein oder eine Taste einer Tastatur, einer Fernbedienung oder eines Funkgeräts.</string>
+    <string name="talk_button_none">Keine</string>
+    <string name="talk_button_volume">Lautstärketasten</string>
+    <string name="talk_button_number">Taste %1$d</string>
+    <string name="talk_button_press">Drücke die Taste, mit der du sprechen möchtest.</string>
+    <string name="talk_button_waiting">Warte auf eine Taste…</string>
+    <string name="talk_button_headset">Das ist die Taste deines Headsets, darum ist stattdessen die Headset-Taste-Einstellung jetzt an. Sie funktioniert auch bei ausgeschaltetem Bildschirm: einmal drücken zum Sprechen, nochmal zum Beenden.</string>
+    <string name="talk_button_use">Verwenden</string>
+    <string name="talk_button_clear">Entfernen</string>
 </resources>

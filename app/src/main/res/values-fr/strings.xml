@@ -209,8 +209,6 @@
     <string name="general_floating_ptt_desc">En mode appuyer pour parler, un bouton rond reste en bas de l’écran de PocketTS, pour parler tout en faisant défiler le chat. Le bouton par-dessus les autres apps (plus bas) est un réglage à part.</string>
     <string name="general_overlay_ptt">Bouton pour parler par-dessus les autres apps</string>
     <string name="general_overlay_ptt_desc">En mode appuyer pour parler, un bouton rond apparaît quand vous allez dans d’autres apps (pas dans PocketTS lui-même). Maintenez-le pour parler, faites-le glisser pour le déplacer. Android demande une fois l’autorisation d’afficher PocketTS par-dessus les autres apps.</string>
-    <string name="general_volume_ptt">Les boutons de volume servent à parler</string>
-    <string name="general_volume_ptt_desc">En mode appuyer pour parler, maintenir un bouton de volume transmet votre voix quand l’app est à l’écran (au lieu de changer le volume).</string>
     <string name="general_headset_ptt">Le bouton du casque sert à parler</string>
     <string name="general_headset_ptt_desc">En mode appuyer pour parler, appuyez sur le bouton de votre casque pour commencer à parler et appuyez à nouveau pour arrêter. Fonctionne aussi écran éteint. Tant que c’est activé, le bouton ne lance ni ne met en pause la musique.</string>
     <string name="general_call_mute">Couper pendant les appels</string>
@@ -778,4 +776,14 @@
     <string name="a11y_hide_controls">masquer les boutons</string>
     <string name="a11y_preview_bigger">agrandir l\'aperçu</string>
     <string name="a11y_preview_smaller">réduire l\'aperçu</string>
+    <string name="talk_button">Bouton pour parler</string>
+    <string name="talk_button_desc">En mode appuyer pour parler, maintenir le bouton choisi transmet votre voix quand l’app est à l’écran. Ce peut être un bouton de volume, ou un bouton de clavier, de télécommande ou de radio.</string>
+    <string name="talk_button_none">Aucun</string>
+    <string name="talk_button_volume">Boutons de volume</string>
+    <string name="talk_button_number">Bouton %1$d</string>
+    <string name="talk_button_press">Appuyez sur le bouton avec lequel vous voulez parler.</string>
+    <string name="talk_button_waiting">En attente d’un bouton…</string>
+    <string name="talk_button_headset">C’est le bouton de votre casque : l’option du bouton du casque est donc activée à la place. Elle fonctionne aussi écran éteint : appuyez une fois pour parler et encore pour arrêter.</string>
+    <string name="talk_button_use">Utiliser</string>
+    <string name="talk_button_clear">Effacer</string>
 </resources>

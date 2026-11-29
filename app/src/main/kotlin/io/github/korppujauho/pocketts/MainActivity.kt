@@ -110,11 +110,15 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(AppLanguage.wrap(newBase))
     }
 
-    // Volume buttons as push-to-talk (Settings > General), while the app is on screen
+    // The talk button (Settings > General): held, it talks, while the app is on screen
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val s = Session.state.value
-        val volumeKey = event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || event.keyCode == KeyEvent.KEYCODE_VOLUME_UP
-        if (volumeKey && s.phase == Session.Phase.CONNECTED && s.voice.volumeKeysPtt &&
+        // With the debug log on, which buttons are pressed: how a radio's or a remote's talk button can be found. Not the
+        // ones that type, which could be a message
+        if (s.voice.debugLog && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && !event.isPrintingKey) {
+            AppLog.log("Button pressed: ${KeyEvent.keyCodeToString(event.keyCode)} (${event.keyCode})")
+        }
+        if (TalkKey.matches(s.voice.talkKey, event.keyCode) && s.phase == Session.Phase.CONNECTED &&
             s.voice.activation == VoiceSettings.Activation.PTT
         ) {
             when (event.action) {
@@ -170,6 +174,7 @@ class MainActivity : ComponentActivity() {
         }
         TalkOverlay.start(this)
         HeadsetButton.start(this)
+        PttBroadcasts.start(this)
         UpdateCheck.start(this)
         io.github.korppujauho.pocketts.ui.StreamSize.onChange = { runOnUiThread { current?.updatePip() } }
         addOnPictureInPictureModeChangedListener { info ->

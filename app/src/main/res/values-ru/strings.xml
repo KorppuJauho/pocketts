@@ -210,8 +210,6 @@
     <string name="general_floating_ptt_desc">В режиме «Нажми и говори» круглая кнопка остаётся внизу экрана PocketTS, так что можно говорить, листая чат. Кнопка поверх других приложений (ниже) настраивается отдельно.</string>
     <string name="general_overlay_ptt">Кнопка разговора поверх других приложений</string>
     <string name="general_overlay_ptt_desc">В режиме «Нажми и говори» круглая кнопка появляется, когда вы переходите в другие приложения (не в самом PocketTS). Удерживайте её, чтобы говорить, перетаскивайте, чтобы переместить. Android один раз попросит разрешить PocketTS показываться поверх других приложений.</string>
-    <string name="general_volume_ptt">Кнопки громкости — «Нажми и говори»</string>
-    <string name="general_volume_ptt_desc">В режиме «Нажми и говори» удержание кнопки громкости передаёт ваш голос, пока приложение на экране (вместо изменения громкости).</string>
     <string name="general_headset_ptt">Кнопка гарнитуры — «Нажми и говори»</string>
     <string name="general_headset_ptt_desc">В режиме «Нажми и говори» нажмите кнопку на наушниках, чтобы начать говорить, и нажмите снова, чтобы закончить. Работает и при выключенном экране. Пока это включено, кнопка не запускает и не ставит на паузу музыку.</string>
     <string name="general_call_mute">Отключать звук во время звонков</string>
@@ -793,4 +791,14 @@
     <string name="a11y_hide_controls">скрыть кнопки</string>
     <string name="a11y_preview_bigger">увеличить превью</string>
     <string name="a11y_preview_smaller">уменьшить превью</string>
+    <string name="talk_button">Кнопка разговора</string>
+    <string name="talk_button_desc">В режиме «Нажми и говори» удержание выбранной кнопки передаёт ваш голос, пока приложение на экране. Это может быть кнопка громкости или кнопка клавиатуры, пульта или рации.</string>
+    <string name="talk_button_none">Нет</string>
+    <string name="talk_button_volume">Кнопки громкости</string>
+    <string name="talk_button_number">Кнопка %1$d</string>
+    <string name="talk_button_press">Нажмите кнопку, которой хотите говорить.</string>
+    <string name="talk_button_waiting">Ожидание кнопки…</string>
+    <string name="talk_button_headset">Это кнопка гарнитуры, поэтому вместо этого включена настройка кнопки гарнитуры. Она работает и при выключенном экране: нажмите один раз, чтобы начать говорить, и ещё раз, чтобы закончить.</string>
+    <string name="talk_button_use">Использовать</string>
+    <string name="talk_button_clear">Очистить</string>
 </resources>

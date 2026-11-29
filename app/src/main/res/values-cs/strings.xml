@@ -222,8 +222,6 @@
     <string name="general_floating_ptt_desc">V režimu mluvení po stisku zůstává dole na obrazovce PocketTS kulaté tlačítko, takže můžete mluvit i při procházení chatu. Tlačítko nad ostatními aplikacemi má samostatné nastavení níže.</string>
     <string name="general_overlay_ptt">Tlačítko pro mluvení nad ostatními aplikacemi</string>
     <string name="general_overlay_ptt_desc">V režimu mluvení po stisku se po přepnutí do jiné aplikace zobrazí kulaté tlačítko (v samotném PocketTS se nezobrazuje). Podržením mluvíte, přetažením ho přesunete. Android si jednou vyžádá povolení zobrazovat PocketTS nad ostatními aplikacemi.</string>
-    <string name="general_volume_ptt">Mluvení tlačítky hlasitosti</string>
-    <string name="general_volume_ptt_desc">V režimu mluvení po stisku můžete při zobrazené aplikaci mluvit podržením tlačítka hlasitosti (místo změny hlasitosti).</string>
     <string name="general_headset_ptt">Mluvení tlačítkem na sluchátkách</string>
     <string name="general_headset_ptt_desc">V režimu mluvení po stisku zahájíte mluvení stisknutím tlačítka na sluchátkách a dalším stisknutím ho ukončíte. Funguje i s vypnutou obrazovkou. Při zapnutí této volby tlačítko neovládá přehrávání hudby.</string>
     <string name="general_call_mute">Ztlumit během telefonních hovorů</string>
@@ -830,4 +828,14 @@
     <string name="a11y_hide_controls">skrýt tlačítka</string>
     <string name="a11y_preview_bigger">zvětšit náhled</string>
     <string name="a11y_preview_smaller">zmenšit náhled</string>
+    <string name="talk_button">Tlačítko pro mluvení</string>
+    <string name="talk_button_desc">V režimu mluvení po stisku můžete při zobrazené aplikaci mluvit podržením zvoleného tlačítka. Může to být tlačítko hlasitosti nebo tlačítko klávesnice, dálkového ovladače či vysílačky.</string>
+    <string name="talk_button_none">Žádné</string>
+    <string name="talk_button_volume">Tlačítka hlasitosti</string>
+    <string name="talk_button_number">Tlačítko %1$d</string>
+    <string name="talk_button_press">Stiskněte tlačítko, kterým chcete mluvit.</string>
+    <string name="talk_button_waiting">Čekání na tlačítko…</string>
+    <string name="talk_button_headset">To je tlačítko sluchátek, proto je místo toho zapnuta volba tlačítka na sluchátkách. Funguje i při vypnuté obrazovce: stiskněte jednou pro mluvení a znovu pro ukončení.</string>
+    <string name="talk_button_use">Použít</string>
+    <string name="talk_button_clear">Vymazat</string>
 </resources>

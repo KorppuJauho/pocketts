@@ -208,8 +208,6 @@
     <string name="general_floating_ptt_desc">Bas-konuş modunda PocketTS ekranının altında yuvarlak bir düğme durur, böylece sohbeti kaydırırken de konuşabilirsin. Diğer uygulamaların üzerindeki düğme (aşağıda) ayrı bir ayardır.</string>
     <string name="general_overlay_ptt">Diğer uygulamaların üzerinde konuşma düğmesi</string>
     <string name="general_overlay_ptt_desc">Bas-konuş modunda, diğer uygulamalara geçtiğinde yuvarlak bir düğme görünür (PocketTS içinde görünmez). Konuşmak için basılı tut, taşımak için sürükle. Android, PocketTS uygulamasının diğer uygulamaların üzerinde görünmesi için bir kez izin ister.</string>
-    <string name="general_volume_ptt">Ses düğmeleriyle bas-konuş</string>
-    <string name="general_volume_ptt_desc">Bas-konuş modunda, uygulama ekrandayken bir ses düğmesini basılı tutunca konuşursun (ses düzeyi değişmez).</string>
     <string name="general_headset_ptt">Kulaklık düğmesiyle bas-konuş</string>
     <string name="general_headset_ptt_desc">Bas-konuş modunda, konuşmaya başlamak için kulaklığındaki düğmeye bas, durmak için tekrar bas. Ekran kapalıyken de çalışır. Bu ayar açıkken düğme müziği oynatıp duraklatmaz.</string>
     <string name="general_call_mute">Telefon görüşmelerinde sessize al</string>
@@ -763,4 +761,14 @@
     <string name="a11y_hide_controls">düğmeleri gizle</string>
     <string name="a11y_preview_bigger">önizlemeyi büyüt</string>
     <string name="a11y_preview_smaller">önizlemeyi küçült</string>
+    <string name="talk_button">Konuşma düğmesi</string>
+    <string name="talk_button_desc">Bas-konuş modunda, uygulama ekrandayken seçilen düğmeyi basılı tutunca konuşursun. Bir ses düğmesi ya da klavye, kumanda veya telsiz düğmesi olabilir.</string>
+    <string name="talk_button_none">Yok</string>
+    <string name="talk_button_volume">Ses düğmeleri</string>
+    <string name="talk_button_number">Düğme %1$d</string>
+    <string name="talk_button_press">Konuşmak için kullanmak istediğin düğmeye bas.</string>
+    <string name="talk_button_waiting">Düğme bekleniyor…</string>
+    <string name="talk_button_headset">Bu kulaklığının düğmesi, bu yüzden onun yerine kulaklık düğmesi seçeneği açıldı. Ekran kapalıyken de çalışır: konuşmaya başlamak için bir kez, bitirmek için tekrar bas.</string>
+    <string name="talk_button_use">Kullan</string>
+    <string name="talk_button_clear">Temizle</string>
 </resources>

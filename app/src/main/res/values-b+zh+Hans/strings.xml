@@ -207,8 +207,6 @@
     <string name="general_floating_ptt_desc">在按键说话模式下，一个圆形按钮会停留在 PocketTS 屏幕底部，让你在滚动聊天时也能说话。显示在其他应用上方的按钮（见下方）是单独的设置。</string>
     <string name="general_overlay_ptt">在其他应用上方显示说话按钮</string>
     <string name="general_overlay_ptt_desc">在按键说话模式下，当你切换到其他应用时（PocketTS 本身内不显示）会出现一个圆形按钮。按住它说话，拖动它可移动位置。Android 会询问一次是否允许 PocketTS 显示在其他应用上方。</string>
-    <string name="general_volume_ptt">音量键用于按键说话</string>
-    <string name="general_volume_ptt_desc">在按键说话模式下，当应用显示在屏幕上时，按住音量键即可说话（而不是调节音量）。</string>
     <string name="general_headset_ptt">耳机按钮用于按键说话</string>
     <string name="general_headset_ptt_desc">在按键说话模式下，按一下耳机上的按钮开始说话，再按一下停止。屏幕关闭时也有效。开启后，该按钮不会播放或暂停音乐。</string>
     <string name="general_call_mute">通话时静音</string>
@@ -748,4 +746,14 @@
     <string name="a11y_hide_controls">隐藏按钮</string>
     <string name="a11y_preview_bigger">放大预览</string>
     <string name="a11y_preview_smaller">缩小预览</string>
+    <string name="talk_button">说话按键</string>
+    <string name="talk_button_desc">在按键说话模式下，当应用显示在屏幕上时，按住所选按键即可说话。可以是音量键，也可以是键盘、遥控器或对讲机上的按键。</string>
+    <string name="talk_button_none">无</string>
+    <string name="talk_button_volume">音量键</string>
+    <string name="talk_button_number">按键 %1$d</string>
+    <string name="talk_button_press">请按下你想用来说话的按键。</string>
+    <string name="talk_button_waiting">正在等待按键…</string>
+    <string name="talk_button_headset">这是耳机按钮，因此已改为开启耳机按钮选项。它在屏幕关闭时也能使用：按一次开始说话，再按一次停止。</string>
+    <string name="talk_button_use">使用</string>
+    <string name="talk_button_clear">清除</string>
 </resources>
