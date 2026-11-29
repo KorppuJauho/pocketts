@@ -15,7 +15,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ScreenShare
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -239,208 +249,244 @@ fun ServerScreen(
             window?.attributes = window?.attributes?.apply { screenBrightness = android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE }
         }
     }
+    // A short screen (a phone turned sideways, a network radio's landscape screen): the header and the buttons over the
+    // view would leave the channels and the chat no room, so the buttons go into a column on the left instead
+    val short = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
+    val ptt = state.voice.activation == io.github.korppujauho.pocketts.VoiceSettings.Activation.PTT
+    // Typing in the chat: the keyboard needs the room, so the buttons and the switch step aside until it closes
+    val typing = view == View.CHAT &&
+        androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    // Settings › UI › Buttons at the bottom: the buttons and the switch go under the view, closer to the thumb
+    val bottom = state.voice.controlsAtBottom
+    // Without the video's graphics (egl), only the screenshot tests' still picture can be shown
+    val video = egl != null || io.github.korppujauho.pocketts.ui.LocalVideoStill.current != null
+    val unread = state.unread.any { k ->
+        if (k is Chat.Key.Private) state.privateTabs.any { it.uid == k.uid } else k == Chat.Key.Channel(state.ownChannel)
+    }
+    val onShare: (() -> Unit)? = if (state.phase == Session.Phase.CONNECTED) ({ if (state.stream.sharing != null) actions.stopShare() else shareDialog = true }) else null
+    // WebTS's menu: the favourites (one tap switches), and adding the server you're on. Opened from the header's star,
+    // or from the side column's "more" menu on a short screen
+    val favouritesMenu: @Composable () -> Unit = {
+        androidx.compose.material3.DropdownMenu(
+            serversMenu, onDismissRequest = { serversMenu = false },
+            shape = RoundedCornerShape(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
+            border = androidx.compose.foundation.BorderStroke(1.dp, Pop.edge),
+        ) {
+            // By folder, in the connect screen's look: each folder a panel under its name, each favourite a
+            // row in it (the one we're on is marked, and isn't to be tapped)
+            for ((folder, inFolder) in io.github.korppujauho.pocketts.Favorites.byFolder(favorites)) {
+                Column(
+                    Modifier.padding(horizontal = 10.dp, vertical = 5.dp).width(264.dp).clip(RoundedCornerShape(10.dp))
+                        .background(Ts.panel).border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)),
+                ) {
+                    Text(
+                        folderName(folder), color = Ts.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 12.dp, vertical = 8.dp),
+                    )
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.separator))
+                    Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (f in inFolder) {
+                            val here = io.github.korppujauho.pocketts.Favorites.same(f.address, state.address)
+                            Row(
+                                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Ts.card)
+                                    .border(1.dp, if (here) Ts.green.copy(alpha = 0.6f) else Ts.boxBorder, RoundedCornerShape(8.dp))
+                                    .clickable(enabled = !here, role = androidx.compose.ui.semantics.Role.Button) {
+                                        serversMenu = false
+                                        actions.switchTo(f)
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    f.label, color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                                )
+                                if (here) androidx.compose.material3.Icon(
+                                    androidx.compose.material.icons.Icons.Filled.CheckCircle,
+                                    contentDescription = stringResource(R.string.connected), tint = Ts.green, modifier = Modifier.size(18.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (favorites.none { io.github.korppujauho.pocketts.Favorites.same(it.address, state.address) }) {
+                androidx.compose.material3.DropdownMenuItem(
+                    text = { Text(stringResource(R.string.favourite_add), color = Ts.text) },
+                    leadingIcon = {
+                        androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.StarBorder, contentDescription = null, tint = Ts.muted)
+                    },
+                    onClick = {
+                        serversMenu = false
+                        // With the identity connected with, when it isn't the default one
+                        val default = settingsActions?.identities()?.firstOrNull { it.isDefault }?.key
+                        addingFavorite = io.github.korppujauho.pocketts.Favorite(
+                            state.address, state.serverName, folder = favorites.firstOrNull()?.folder.orEmpty(),
+                            identity = state.identity.takeIf { it != default }.orEmpty(),
+                        )
+                    },
+                )
+            }
+        }
+    }
+    val whisperStrip: @Composable () -> Unit = {
+        WhisperStrip(
+            incoming = { voices.value.whispering.filter { it != state.ownId }.mapNotNull { state.client(it)?.nickname } },
+            list = state.whisperTo.people.mapNotNull { state.client(it)?.nickname } +
+                state.whisperTo.channels.mapNotNull { id -> state.channel(id)?.let { it.displayName.ifEmpty { it.name } } },
+            onList = { whisperList = true }, onClear = actions::clearWhisper,
+        )
+    }
+    // The shared camera's or screen's bar, and the stream being watched
+    val streams: @Composable () -> Unit = {
+        if (video) {
+            ShareBar(
+                state.stream, egl, actions::flipCamera, actions::stopShare, actions::setRotateLock, screenTurn = screenTurn,
+                light = if (frontCamera) ringLight else null, onLight = { ringLight = it },
+                torch = if (state.stream.shareFlash && !frontCamera) state.stream.torch else null, onTorch = actions::setTorch,
+                onZoom = actions::setZoom, onFocus = actions::focusAt, onLens = actions::nextLens,
+            )
+        }
+        if (state.stream.watching != 0 && video && !pip) {
+            val who = state.client(state.stream.watching)?.nickname
+            WatchCard(
+                state.stream, who?.let { stringResource(R.string.stream_title, it) } ?: stringResource(R.string.stream_title_unknown), egl, actions::stopWatching, actions::setWatchMuted, actions::setWatchVolume,
+                actions::pictureInPicture,
+                // In the full screen, which covers the controls bar and the floating button
+                talk = if (!ptt && state.whisperTo.isEmpty) null else ({ m ->
+                    Column(m, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (!state.whisperTo.isEmpty) WhisperButton(state.whisperHeld, onHold = actions::setWhisper)
+                        if (ptt) FloatingPtt(state.pttHeld, actions::setPtt, small = true)
+                    }
+                }),
+            )
+        }
+    }
+    // The channels or the chat
+    val viewContent: @Composable () -> Unit = {
+        when (view) {
+            View.CHANNELS -> Panel(Modifier.fillMaxSize(), compact = short, header = {
+                if (editMode) {
+                    ChannelEditHeader(
+                        onAdd = {
+                            // Next to the channel that was held, else at the end
+                            val h = held?.let { state.channel(it.id) }
+                            val after = h?.id ?: items.lastOrNull { it.node.channel.parent == 0 }?.node?.channel?.id ?: 0
+                            channelDialog = ChannelEditing(null, io.github.korppujauho.pocketts.proto.ChannelEdits.Settings("", parent = h?.parent ?: 0, after = after))
+                        },
+                        onDone = { editing = false },
+                    )
+                    return@Panel
+                }
+                // The server's own icon, else a plain server one (as channels have the note)
+                if (state.serverIcon > 0) TsIcon(state.serverIcon, state.serverKey, 18.dp)
+                else androidx.compose.material3.Icon(
+                    androidx.compose.material.icons.Icons.Filled.Dns, contentDescription = null, tint = Ts.accent, modifier = Modifier.size(18.dp),
+                )
+                androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
+                ServerName(state.serverName.ifEmpty { stringResource(R.string.connecting_to, state.address) }) { serverInfo = true }
+            }) {
+                if (state.phase == Session.Phase.CONNECTING) {
+                    Loading(
+                        when {
+                            state.waitingForOld -> stringResource(R.string.reconnecting_old)
+                            state.reconnecting > 0 -> stringResource(R.string.reconnecting_try, state.reconnecting)
+                            else -> stringResource(R.string.stream_connecting)
+                        }
+                    )
+                } else if (editMode) {
+                    ChannelEditList(
+                        items, state.serverKey,
+                        onTap = { ch ->
+                            actions.channelDescription(ch)
+                            channelDialog = ChannelEditing(ch.id, io.github.korppujauho.pocketts.proto.ChannelEdits.settingsOf(ch))
+                        },
+                        onReorder = actions::reorderChannel,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    ChannelTree(
+                        items,
+                        TreeContext(state.ownId, state.ownChannel, voices, state.serverKey, state.badges, actions::watch) { it.id !in state.cannotTalk },
+                        onChannel = { ch ->
+                            if (ch.id == state.ownChannel) return@ChannelTree
+                            // A spacer is a channel too (some servers' AFK channel), but easily tapped by mistake: only when allowed
+                            if (ch.spacer != null && !state.voice.joinSpacers) return@ChannelTree
+                            if (!ch.hasPassword) actions.join(ch)
+                            // A remembered password joins straight away. Without one, joining is first tried without a
+                            // password (as the TeamSpeak app does, for those allowed to skip it); a refusal asks for it
+                            else actions.savedPassword(ch)?.let { actions.join(ch, it, remember = true) }
+                                ?: actions.join(ch, quiet = true)
+                        },
+                        onPerson = { person = it },
+                        modifier = Modifier.fillMaxSize(),
+                        onLongChannel = if (state.phase == Session.Phase.CONNECTED) ({ ch -> actions.channelDescription(ch); infoChannel = ch.id }) else null,
+                    )
+                }
+            }
+            View.CHAT -> ChatPanel(
+                state, chatKey,
+                onView = { chatKey = it },
+                onCloseTab = actions::closePrivate,
+                onSend = actions::send,
+                onPicture = actions::sendPictures,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
+    }
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
         if (lightOn) {
             // On top of everything (zIndex), and it takes no taps
             Box(Modifier.zIndex(10f).fillMaxSize().border(22.dp, Color.White, RoundedCornerShape(28.dp)))
         }
-        Column(Modifier.fillMaxSize()) {
+        if (short) Row(Modifier.fillMaxSize()) {
+            SideColumn(
+                talk = if (ptt) ({ PttButton(state.pttHeld, SIDE_BUTTON, actions::setPtt) }) else null,
+                whisper = if (state.whisperTo.isEmpty) null else ({ WhisperButton(state.whisperHeld, SIDE_BUTTON, actions::setWhisper) }),
+                micOff = state.inputMuted || !state.micAllowed, soundOff = state.outputMuted,
+                onMic = actions::toggleMic, onSound = actions::toggleSound,
+                sharing = state.stream.sharing != null, onShare = onShare,
+                onFavourites = { serversMenu = true }, favouritesMenu = favouritesMenu,
+                onSettings = { settings = 0 }, onLeave = actions::disconnect,
+            )
+            Column(Modifier.weight(1f).fillMaxHeight().padding(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                whisperStrip()
+                streams()
+                if (!typing) ViewSwitch(view, unread = unread, compact = true) { view = it }
+                Box(Modifier.fillMaxWidth().weight(1f)) { viewContent() }
+            }
+        } else Column(Modifier.fillMaxSize()) {
             AppHeader {
                 HeaderButton(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red) { actions.disconnect() }
-                // WebTS's menu: the favourites (one tap switches), and adding the server you're on
                 androidx.compose.foundation.layout.Box {
                     HeaderButton(androidx.compose.material.icons.Icons.Filled.Star, stringResource(R.string.servers)) { serversMenu = true }
-                    androidx.compose.material3.DropdownMenu(
-                        serversMenu, onDismissRequest = { serversMenu = false },
-                        shape = RoundedCornerShape(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
-                        border = androidx.compose.foundation.BorderStroke(1.dp, Pop.edge),
-                    ) {
-                        // By folder, in the connect screen's look: each folder a panel under its name, each favourite a
-                        // row in it (the one we're on is marked, and isn't to be tapped)
-                        for ((folder, inFolder) in io.github.korppujauho.pocketts.Favorites.byFolder(favorites)) {
-                            Column(
-                                Modifier.padding(horizontal = 10.dp, vertical = 5.dp).width(264.dp).clip(RoundedCornerShape(10.dp))
-                                    .background(Ts.panel).border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)),
-                            ) {
-                                Text(
-                                    folderName(folder), color = Ts.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 12.dp, vertical = 8.dp),
-                                )
-                                Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.separator))
-                                Column(Modifier.padding(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    for (f in inFolder) {
-                                        val here = io.github.korppujauho.pocketts.Favorites.same(f.address, state.address)
-                                        Row(
-                                            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Ts.card)
-                                                .border(1.dp, if (here) Ts.green.copy(alpha = 0.6f) else Ts.boxBorder, RoundedCornerShape(8.dp))
-                                                .clickable(enabled = !here, role = androidx.compose.ui.semantics.Role.Button) {
-                                                    serversMenu = false
-                                                    actions.switchTo(f)
-                                                }
-                                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            Text(
-                                                f.label, color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-                                            )
-                                            if (here) androidx.compose.material3.Icon(
-                                                androidx.compose.material.icons.Icons.Filled.CheckCircle,
-                                                contentDescription = stringResource(R.string.connected), tint = Ts.green, modifier = Modifier.size(18.dp),
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        if (favorites.none { io.github.korppujauho.pocketts.Favorites.same(it.address, state.address) }) {
-                            androidx.compose.material3.DropdownMenuItem(
-                                text = { Text(stringResource(R.string.favourite_add), color = Ts.text) },
-                                leadingIcon = {
-                                    androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Filled.StarBorder, contentDescription = null, tint = Ts.muted)
-                                },
-                                onClick = {
-                                    serversMenu = false
-                                    // With the identity connected with, when it isn't the default one
-                                    val default = settingsActions?.identities()?.firstOrNull { it.isDefault }?.key
-                                    addingFavorite = io.github.korppujauho.pocketts.Favorite(
-                                        state.address, state.serverName, folder = favorites.firstOrNull()?.folder.orEmpty(),
-                                        identity = state.identity.takeIf { it != default }.orEmpty(),
-                                    )
-                                },
-                            )
-                        }                    }
+                    favouritesMenu()
                 }
                 SettingsGear { settings = 0 }
             }
             Column(Modifier.fillMaxSize().padding(15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                val ptt = state.voice.activation == io.github.korppujauho.pocketts.VoiceSettings.Activation.PTT
-                // Typing in the chat: the keyboard needs the room, so the buttons and the switch step aside until it closes
-                val typing = view == View.CHAT &&
-                    androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
-                // Settings › UI › Buttons at the bottom: the buttons and the switch go under the view, closer to the thumb
-                val bottom = state.voice.controlsAtBottom
                 val controls = @Composable {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ControlsBar(
                             micOff = state.inputMuted || !state.micAllowed, soundOff = state.outputMuted,
                             onMic = actions::toggleMic, onSound = actions::toggleSound,
-                            ptt = if (ptt) ({ PttButton(state.pttHeld, actions::setPtt) }) else null,
+                            ptt = if (ptt) ({ PttButton(state.pttHeld, onHold = actions::setPtt) }) else null,
                             sharing = state.stream.sharing != null,
-                            onShare = if (state.phase == Session.Phase.CONNECTED) ({ if (state.stream.sharing != null) actions.stopShare() else shareDialog = true }) else null,
-                            whisper = if (state.whisperTo.isEmpty) null else ({ WhisperButton(state.whisperHeld, actions::setWhisper) }),
+                            onShare = onShare,
+                            whisper = if (state.whisperTo.isEmpty) null else ({ WhisperButton(state.whisperHeld, onHold = actions::setWhisper) }),
                         )
-                        WhisperStrip(
-                            incoming = { voices.value.whispering.filter { it != state.ownId }.mapNotNull { state.client(it)?.nickname } },
-                            list = state.whisperTo.people.mapNotNull { state.client(it)?.nickname } +
-                                state.whisperTo.channels.mapNotNull { id -> state.channel(id)?.let { it.displayName.ifEmpty { it.name } } },
-                            onList = { whisperList = true }, onClear = actions::clearWhisper,
-                        )
+                        whisperStrip()
                     }
                 }
                 if (!typing && !bottom) controls()
-                // Without the video's graphics (egl), only the screenshot tests' still picture can be shown
-                val video = egl != null || io.github.korppujauho.pocketts.ui.LocalVideoStill.current != null
-                if (video) {
-                    ShareBar(
-                        state.stream, egl, actions::flipCamera, actions::stopShare, actions::setRotateLock, screenTurn = screenTurn,
-                        light = if (frontCamera) ringLight else null, onLight = { ringLight = it },
-                        torch = if (state.stream.shareFlash && !frontCamera) state.stream.torch else null, onTorch = actions::setTorch,
-                        onZoom = actions::setZoom, onFocus = actions::focusAt, onLens = actions::nextLens,
-                    )
-                }
-                if (state.stream.watching != 0 && video && !pip) {
-                    val who = state.client(state.stream.watching)?.nickname
-                    WatchCard(
-                        state.stream, who?.let { stringResource(R.string.stream_title, it) } ?: stringResource(R.string.stream_title_unknown), egl, actions::stopWatching, actions::setWatchMuted, actions::setWatchVolume,
-                        actions::pictureInPicture,
-                        // In the full screen, which covers the controls bar and the floating button
-                        talk = if (!ptt && state.whisperTo.isEmpty) null else ({ m ->
-                            Column(m, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                if (!state.whisperTo.isEmpty) WhisperButton(state.whisperHeld, actions::setWhisper)
-                                if (ptt) FloatingPtt(state.pttHeld, actions::setPtt, small = true)
-                            }
-                        }),
-                    )
-                }
-                val unread = state.unread.any { k ->
-                    if (k is Chat.Key.Private) state.privateTabs.any { it.uid == k.uid } else k == Chat.Key.Channel(state.ownChannel)
-                }
+                streams()
                 val switch = @Composable { ViewSwitch(view, unread = unread) { view = it } }
                 if (!typing && !bottom) switch()
                 // The view, with the round push-to-talk button over its bottom corner (so it stays above the buttons when
                 // they're at the bottom too)
                 Box(Modifier.fillMaxWidth().weight(1f)) {
-                    when (view) {
-                        View.CHANNELS -> Panel(Modifier.fillMaxSize(), header = {
-                            if (editMode) {
-                                ChannelEditHeader(
-                                    onAdd = {
-                                        // Next to the channel that was held, else at the end
-                                        val h = held?.let { state.channel(it.id) }
-                                        val after = h?.id ?: items.lastOrNull { it.node.channel.parent == 0 }?.node?.channel?.id ?: 0
-                                        channelDialog = ChannelEditing(null, io.github.korppujauho.pocketts.proto.ChannelEdits.Settings("", parent = h?.parent ?: 0, after = after))
-                                    },
-                                    onDone = { editing = false },
-                                )
-                                return@Panel
-                            }
-                            // The server's own icon, else a plain server one (as channels have the note)
-                            if (state.serverIcon > 0) TsIcon(state.serverIcon, state.serverKey, 18.dp)
-                            else androidx.compose.material3.Icon(
-                                androidx.compose.material.icons.Icons.Filled.Dns, contentDescription = null, tint = Ts.accent, modifier = Modifier.size(18.dp),
-                            )
-                            androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
-                            ServerName(state.serverName.ifEmpty { stringResource(R.string.connecting_to, state.address) }) { serverInfo = true }
-                        }) {
-                            if (state.phase == Session.Phase.CONNECTING) {
-                                Loading(
-                                    when {
-                                        state.waitingForOld -> stringResource(R.string.reconnecting_old)
-                                        state.reconnecting > 0 -> stringResource(R.string.reconnecting_try, state.reconnecting)
-                                        else -> stringResource(R.string.stream_connecting)
-                                    }
-                                )
-                            } else if (editMode) {
-                                ChannelEditList(
-                                    items, state.serverKey,
-                                    onTap = { ch ->
-                                        actions.channelDescription(ch)
-                                        channelDialog = ChannelEditing(ch.id, io.github.korppujauho.pocketts.proto.ChannelEdits.settingsOf(ch))
-                                    },
-                                    onReorder = actions::reorderChannel,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
-                            } else {
-                                ChannelTree(
-                                    items,
-                                    TreeContext(state.ownId, state.ownChannel, voices, state.serverKey, state.badges, actions::watch) { it.id !in state.cannotTalk },
-                                    onChannel = { ch ->
-                                        if (ch.id == state.ownChannel) return@ChannelTree
-                                        // A spacer is a channel too (some servers' AFK channel), but easily tapped by mistake: only when allowed
-                                        if (ch.spacer != null && !state.voice.joinSpacers) return@ChannelTree
-                                        if (!ch.hasPassword) actions.join(ch)
-                                        // A remembered password joins straight away. Without one, joining is first tried without a
-                                        // password (as the TeamSpeak app does, for those allowed to skip it); a refusal asks for it
-                                        else actions.savedPassword(ch)?.let { actions.join(ch, it, remember = true) }
-                                            ?: actions.join(ch, quiet = true)
-                                    },
-                                    onPerson = { person = it },
-                                    modifier = Modifier.fillMaxSize(),
-                                    onLongChannel = if (state.phase == Session.Phase.CONNECTED) ({ ch -> actions.channelDescription(ch); infoChannel = ch.id }) else null,
-                                )
-                            }
-                        }
-                        View.CHAT -> ChatPanel(
-                            state, chatKey,
-                            onView = { chatKey = it },
-                            onCloseTab = actions::closePrivate,
-                            onSend = actions::send,
-                            onPicture = actions::sendPictures,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                    }
+                    viewContent()
                     if (ptt && state.voice.floatingPtt && state.phase == Session.Phase.CONNECTED) {
                         // In the chat, above the message box; on the right in every language, as the bar's push-to-talk
                         FloatingPtt(
@@ -456,9 +502,11 @@ fun ServerScreen(
                 }
             }
         }
-        PokeCards(state.pokes, actions::dismissPoke, Modifier.align(Alignment.TopCenter).padding(top = 56.dp))
+        // Under the header, or at the top beside the side column on a short screen
+        val notes = if (short) Modifier.padding(start = SIDE_COLUMN, top = 6.dp) else Modifier.padding(top = 56.dp)
+        PokeCards(state.pokes, actions::dismissPoke, Modifier.align(Alignment.TopCenter).then(notes))
         (state.stream.message ?: state.error.takeIf { state.phase == Session.Phase.CONNECTED })?.let {
-            WarningBanner(it, actions::dismissError, Modifier.align(Alignment.TopCenter).padding(top = 52.dp))
+            WarningBanner(it, actions::dismissError, Modifier.align(Alignment.TopCenter).then(if (short) notes else Modifier.padding(top = 52.dp)))
         }
     }
     }
@@ -661,12 +709,71 @@ fun ServerScreen(
 
 }
 
-/** "Channels" and "Chat" on a phone. */
+/** Below this height (dp) the screen is short: the buttons go into [SideColumn], and there's no header. */
+private const val SHORT_SCREEN_DP = 480
+private val SIDE_COLUMN = 56.dp
+private val SIDE_BUTTON = 40.dp
+
+/**
+ * The buttons on a short screen, in a column on the left: talk (push-to-talk), whisper (with a whisper list), the
+ * microphone, the sound, more (sharing, the favourites and the settings) and leaving. It scrolls if they don't fit.
+ */
 @Composable
-private fun ViewSwitch(view: View, unread: Boolean, onView: (View) -> Unit) {
+private fun SideColumn(
+    talk: (@Composable () -> Unit)?,
+    whisper: (@Composable () -> Unit)?,
+    micOff: Boolean, soundOff: Boolean, onMic: () -> Unit, onSound: () -> Unit,
+    sharing: Boolean, onShare: (() -> Unit)?,
+    onFavourites: () -> Unit, favouritesMenu: @Composable () -> Unit,
+    onSettings: () -> Unit, onLeave: () -> Unit,
+) {
+    var more by remember { mutableStateOf(false) }
+    Column(
+        Modifier.width(SIDE_COLUMN).fillMaxHeight().background(Ts.card)
+            .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        talk?.invoke()
+        whisper?.invoke()
+        ControlButton(if (micOff) Icons.Filled.MicOff else Icons.Filled.Mic, stringResource(R.string.microphone), off = micOff, onOff = true, size = SIDE_BUTTON, onClick = onMic)
+        ControlButton(
+            if (soundOff) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+            stringResource(R.string.sound), off = soundOff, onOff = true, size = SIDE_BUTTON, onClick = onSound,
+        )
+        // The favourites' menu opens from here too, so it's anchored beside this button
+        Box {
+            ControlButton(Icons.Filled.MoreHoriz, stringResource(R.string.more), size = SIDE_BUTTON) { more = true }
+            androidx.compose.material3.DropdownMenu(
+                more, onDismissRequest = { more = false },
+                // Beside the column, so the talk and microphone buttons above it stay in sight
+                offset = androidx.compose.ui.unit.DpOffset(SIDE_COLUMN - 4.dp, -SIDE_BUTTON),
+                shape = RoundedCornerShape(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
+                border = androidx.compose.foundation.BorderStroke(1.dp, Pop.edge),
+            ) {
+                @Composable
+                fun item(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, tint: Color = Ts.text, onClick: () -> Unit) =
+                    androidx.compose.material3.DropdownMenuItem(
+                        text = { Text(text, color = Ts.text) },
+                        leadingIcon = { androidx.compose.material3.Icon(icon, contentDescription = null, tint = tint) },
+                        onClick = { more = false; onClick() },
+                    )
+                if (onShare != null) item(Icons.AutoMirrored.Filled.ScreenShare, stringResource(if (sharing) R.string.stop else R.string.share), if (sharing) Ts.share else Ts.text, onShare)
+                item(Icons.Filled.Star, stringResource(R.string.servers), onClick = onFavourites)
+                item(Icons.Filled.Settings, stringResource(R.string.settings), onClick = onSettings)
+            }
+            favouritesMenu()
+        }
+        ControlButton(Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red, size = SIDE_BUTTON, onClick = onLeave)
+    }
+}
+
+/** "Channels" and "Chat" on a phone ([compact]: lower, on a short screen). */
+@Composable
+private fun ViewSwitch(view: View, unread: Boolean, compact: Boolean = false, onView: (View) -> Unit) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Ts.card)
-            .border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)).padding(4.dp),
+            .border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)).padding(if (compact) 3.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         for ((v, label) in listOf(View.CHANNELS to stringResource(R.string.view_channels), View.CHAT to stringResource(R.string.chat))) {
@@ -676,11 +783,11 @@ private fun ViewSwitch(view: View, unread: Boolean, onView: (View) -> Unit) {
                 Modifier.weight(1f).clip(RoundedCornerShape(7.dp)).background(if (active) Ts.selected else Color.Transparent)
                     .selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { onView(v) }
                     .then(if (unreadLabel != null) Modifier.semantics { stateDescription = unreadLabel } else Modifier)
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = if (compact) 5.dp else 8.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(label, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text(label, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = if (compact) 13.sp else 14.sp)
                 if (v == View.CHAT && unread && !active) {
                     Box(Modifier.padding(start = 6.dp).size(8.dp).clip(CircleShape).background(Ts.red))
                 }

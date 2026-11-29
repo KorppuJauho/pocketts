@@ -805,4 +805,6 @@
     <string name="a11y_hide_controls">hide the buttons</string>
     <string name="a11y_preview_bigger">make the preview bigger</string>
     <string name="a11y_preview_smaller">make the preview smaller</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">More</string>
 </resources>

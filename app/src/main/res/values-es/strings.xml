@@ -778,4 +778,6 @@
     <string name="a11y_hide_controls">ocultar los botones</string>
     <string name="a11y_preview_bigger">agrandar la vista previa</string>
     <string name="a11y_preview_smaller">reducir la vista previa</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Más</string>
 </resources>

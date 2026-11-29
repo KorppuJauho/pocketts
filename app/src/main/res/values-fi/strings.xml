@@ -763,4 +763,6 @@
     <string name="a11y_hide_controls">piilota painikkeet</string>
     <string name="a11y_preview_bigger">suurenna esikatselu</string>
     <string name="a11y_preview_smaller">pienennä esikatselu</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Lisää</string>
 </resources>

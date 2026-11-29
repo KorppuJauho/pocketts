@@ -146,17 +146,20 @@ fun WarningBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modi
 
 /** A round control button; red when [off] (read out as off, or on with [onOff]). */
 @Composable
-fun ControlButton(icon: ImageVector, label: String, off: Boolean = false, enabled: Boolean = true, onOff: Boolean = false, onClick: () -> Unit) {
+fun ControlButton(
+    icon: ImageVector, label: String, off: Boolean = false, enabled: Boolean = true, onOff: Boolean = false,
+    size: androidx.compose.ui.unit.Dp = 48.dp, tint: Color = Ts.text, onClick: () -> Unit,
+) {
     val bg = if (off) Ts.redButton else Ts.button
     val state = if (off) stringResource(R.string.a11y_off) else if (onOff) stringResource(R.string.a11y_on) else null
     Box(
-        Modifier.size(48.dp).clip(CircleShape).background(bg)
+        Modifier.size(size).clip(CircleShape).background(bg)
             .border(1.dp, if (off) Ts.redButton else Ts.buttonBorder, CircleShape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .then(if (state != null) Modifier.semantics { stateDescription = state } else Modifier),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = label, tint = if (off) Ts.onFill else Ts.text.copy(alpha = if (enabled) 1f else 0.4f), modifier = Modifier.upright())
+        Icon(icon, contentDescription = label, tint = if (off) Ts.onFill else tint.copy(alpha = if (enabled) 1f else 0.4f), modifier = Modifier.upright())
     }
 }
 
@@ -190,10 +193,10 @@ private fun Modifier.pressToTalk(onHold: (Boolean) -> Unit): Modifier = pointerI
 
 /** WebTS's "Hold to talk" button (in the controls bar in push-to-talk mode). */
 @Composable
-fun PttButton(held: Boolean, onHold: (Boolean) -> Unit) {
+fun PttButton(held: Boolean, size: androidx.compose.ui.unit.Dp = 48.dp, onHold: (Boolean) -> Unit) {
     val color = if (held) Ts.talking else Ts.text
     Box(
-        Modifier.size(48.dp).clip(CircleShape).background(if (held) Ts.talking.copy(alpha = 0.2f) else Ts.button)
+        Modifier.size(size).clip(CircleShape).background(if (held) Ts.talking.copy(alpha = 0.2f) else Ts.button)
             .border(1.dp, if (held) Ts.talking else Ts.buttonBorder, CircleShape).holdToTalk(held, stringResource(R.string.hold_to_talk), onHold = onHold),
         contentAlignment = Alignment.Center,
     ) {
@@ -203,9 +206,9 @@ fun PttButton(held: Boolean, onHold: (Boolean) -> Unit) {
 
 /** Hold to whisper (in the controls bar while the whisper list has someone): only the list hears you. */
 @Composable
-fun WhisperButton(held: Boolean, onHold: (Boolean) -> Unit) {
+fun WhisperButton(held: Boolean, size: androidx.compose.ui.unit.Dp = 48.dp, onHold: (Boolean) -> Unit) {
     Box(
-        Modifier.size(48.dp).clip(CircleShape).background(if (held) Ts.whisper.copy(alpha = 0.25f) else Ts.button)
+        Modifier.size(size).clip(CircleShape).background(if (held) Ts.whisper.copy(alpha = 0.25f) else Ts.button)
             .border(1.dp, if (held) Ts.whisper else Ts.whisper.copy(alpha = 0.5f), CircleShape)
             .holdToTalk(held, stringResource(R.string.hold_to_whisper), whisper = true, onHold = onHold),
         contentAlignment = Alignment.Center,
@@ -303,10 +306,11 @@ fun ControlsBar(
     }
 }
 
-/** A WebTS box: a header strip and the contents below it. */
+/** A WebTS box: a header strip and the contents below it ([compact]: a lower strip, on a short screen). */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
+    compact: Boolean = false,
     header: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -314,7 +318,10 @@ fun Panel(
         modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel)
             .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)),
     ) {
-        Row(Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = if (compact) 12.dp else 16.dp, vertical = if (compact) 8.dp else 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             header()
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.separator))
