@@ -776,7 +776,7 @@
     <string name="a11y_hide_controls">ocultar os botões</string>
     <string name="a11y_preview_bigger">aumentar a prévia</string>
     <string name="a11y_preview_smaller">diminuir a prévia</string>
-    <string name="talk_button">Botão para falar</string>
+    <string name="talk_button">Botão físico para falar</string>
     <string name="talk_button_desc">No modo pressionar para falar, segurar o botão escolhido faz você falar enquanto o app está na tela. Pode ser um botão de volume ou um botão de teclado, controle remoto ou rádio.</string>
     <string name="talk_button_none">Nenhum</string>
     <string name="talk_button_volume">Botões de volume</string>

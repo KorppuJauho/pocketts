@@ -803,7 +803,7 @@
     <string name="a11y_hide_controls">hide the buttons</string>
     <string name="a11y_preview_bigger">make the preview bigger</string>
     <string name="a11y_preview_smaller">make the preview smaller</string>
-    <string name="talk_button">Talk button</string>
+    <string name="talk_button">Hardware talk button</string>
     <string name="talk_button_desc">In push-to-talk mode, holding the chosen button talks while the app is on screen. It can be a volume button, or a keyboard\'s, a remote\'s or a radio\'s button.</string>
     <string name="talk_button_none">None</string>
     <string name="talk_button_volume">Volume buttons</string>

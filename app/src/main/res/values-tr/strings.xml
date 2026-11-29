@@ -761,7 +761,7 @@
     <string name="a11y_hide_controls">düğmeleri gizle</string>
     <string name="a11y_preview_bigger">önizlemeyi büyüt</string>
     <string name="a11y_preview_smaller">önizlemeyi küçült</string>
-    <string name="talk_button">Konuşma düğmesi</string>
+    <string name="talk_button">Fiziksel konuşma düğmesi</string>
     <string name="talk_button_desc">Bas-konuş modunda, uygulama ekrandayken seçilen düğmeyi basılı tutunca konuşursun. Bir ses düğmesi ya da klavye, kumanda veya telsiz düğmesi olabilir.</string>
     <string name="talk_button_none">Yok</string>
     <string name="talk_button_volume">Ses düğmeleri</string>

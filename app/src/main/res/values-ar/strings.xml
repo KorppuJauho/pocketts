@@ -862,7 +862,7 @@
     <string name="a11y_hide_controls">إخفاء الأزرار</string>
     <string name="a11y_preview_bigger">تكبير المعاينة</string>
     <string name="a11y_preview_smaller">تصغير المعاينة</string>
-    <string name="talk_button">زر التحدث</string>
+    <string name="talk_button">زر التحدث الفعلي</string>
     <string name="talk_button_desc">في وضع «اضغط للتحدث»، الضغط باستمرار على الزر المختار يتيح لك التحدث ما دام التطبيق على الشاشة. يمكن أن يكون زر مستوى الصوت أو زرًا في لوحة مفاتيح أو جهاز تحكم عن بُعد أو جهاز لاسلكي.</string>
     <string name="talk_button_none">لا شيء</string>
     <string name="talk_button_volume">أزرار مستوى الصوت</string>

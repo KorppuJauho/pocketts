@@ -799,7 +799,7 @@
     <string name="a11y_hide_controls">پنهان کردن دکمه‌ها</string>
     <string name="a11y_preview_bigger">بزرگ‌تر کردن پیش‌نمایش</string>
     <string name="a11y_preview_smaller">کوچک‌تر کردن پیش‌نمایش</string>
-    <string name="talk_button">دکمه صحبت</string>
+    <string name="talk_button">دکمه فیزیکی صحبت</string>
     <string name="talk_button_desc">در حالت فشار برای صحبت، وقتی برنامه روی صفحه است، با نگه داشتن دکمه انتخاب‌شده صحبت می‌کنید. می‌تواند دکمه صدا یا دکمه صفحه‌کلید، کنترل از راه دور یا بی‌سیم باشد.</string>
     <string name="talk_button_none">هیچ</string>
     <string name="talk_button_volume">دکمه‌های صدا</string>

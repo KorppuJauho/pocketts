@@ -828,7 +828,7 @@
     <string name="a11y_hide_controls">skrýt tlačítka</string>
     <string name="a11y_preview_bigger">zvětšit náhled</string>
     <string name="a11y_preview_smaller">zmenšit náhled</string>
-    <string name="talk_button">Tlačítko pro mluvení</string>
+    <string name="talk_button">Fyzické tlačítko pro mluvení</string>
     <string name="talk_button_desc">V režimu mluvení po stisku můžete při zobrazené aplikaci mluvit podržením zvoleného tlačítka. Může to být tlačítko hlasitosti nebo tlačítko klávesnice, dálkového ovladače či vysílačky.</string>
     <string name="talk_button_none">Žádné</string>
     <string name="talk_button_volume">Tlačítka hlasitosti</string>

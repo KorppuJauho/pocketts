@@ -790,7 +790,7 @@
     <string name="a11y_hide_controls">nascondi i pulsanti</string>
     <string name="a11y_preview_bigger">ingrandisci l\'anteprima</string>
     <string name="a11y_preview_smaller">rimpicciolisci l\'anteprima</string>
-    <string name="talk_button">Tasto per parlare</string>
+    <string name="talk_button">Tasto fisico per parlare</string>
     <string name="talk_button_desc">In modalità push-to-talk, tenere premuto il tasto scelto ti fa parlare mentre l\'app è sullo schermo. Può essere un tasto del volume, o un tasto di una tastiera, di un telecomando o di una radio.</string>
     <string name="talk_button_none">Nessuno</string>
     <string name="talk_button_volume">Tasti del volume</string>

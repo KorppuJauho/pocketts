@@ -791,7 +791,7 @@
     <string name="a11y_hide_controls">скрыть кнопки</string>
     <string name="a11y_preview_bigger">увеличить превью</string>
     <string name="a11y_preview_smaller">уменьшить превью</string>
-    <string name="talk_button">Кнопка разговора</string>
+    <string name="talk_button">Физическая кнопка разговора</string>
     <string name="talk_button_desc">В режиме «Нажми и говори» удержание выбранной кнопки передаёт ваш голос, пока приложение на экране. Это может быть кнопка громкости или кнопка клавиатуры, пульта или рации.</string>
     <string name="talk_button_none">Нет</string>
     <string name="talk_button_volume">Кнопки громкости</string>

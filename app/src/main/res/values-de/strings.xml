@@ -761,7 +761,7 @@
     <string name="a11y_hide_controls">Schaltflächen ausblenden</string>
     <string name="a11y_preview_bigger">Vorschau vergrößern</string>
     <string name="a11y_preview_smaller">Vorschau verkleinern</string>
-    <string name="talk_button">Sprechtaste</string>
+    <string name="talk_button">Hardware-Sprechtaste</string>
     <string name="talk_button_desc">Im Push-to-Talk-Modus sprichst du, solange du die gewählte Taste hältst und die App auf dem Bildschirm ist. Das kann eine Lautstärketaste sein oder eine Taste einer Tastatur, einer Fernbedienung oder eines Funkgeräts.</string>
     <string name="talk_button_none">Keine</string>
     <string name="talk_button_volume">Lautstärketasten</string>

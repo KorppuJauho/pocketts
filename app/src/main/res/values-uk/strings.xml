@@ -832,7 +832,7 @@
     <string name="a11y_hide_controls">приховати кнопки</string>
     <string name="a11y_preview_bigger">збільшити попередній перегляд</string>
     <string name="a11y_preview_smaller">зменшити попередній перегляд</string>
-    <string name="talk_button">Кнопка розмови</string>
+    <string name="talk_button">Фізична кнопка розмови</string>
     <string name="talk_button_desc">У режимі push-to-talk утримання вибраної кнопки вмикає розмову, поки застосунок на екрані. Це може бути кнопка гучності або кнопка клавіатури, пульта чи рації.</string>
     <string name="talk_button_none">Немає</string>
     <string name="talk_button_volume">Кнопки гучності</string>

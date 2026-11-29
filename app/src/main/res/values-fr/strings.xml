@@ -776,7 +776,7 @@
     <string name="a11y_hide_controls">masquer les boutons</string>
     <string name="a11y_preview_bigger">agrandir l\'aperçu</string>
     <string name="a11y_preview_smaller">réduire l\'aperçu</string>
-    <string name="talk_button">Bouton pour parler</string>
+    <string name="talk_button">Bouton physique pour parler</string>
     <string name="talk_button_desc">En mode appuyer pour parler, maintenir le bouton choisi transmet votre voix quand l’app est à l’écran. Ce peut être un bouton de volume, ou un bouton de clavier, de télécommande ou de radio.</string>
     <string name="talk_button_none">Aucun</string>
     <string name="talk_button_volume">Boutons de volume</string>

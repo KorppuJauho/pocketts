@@ -746,7 +746,7 @@
     <string name="a11y_hide_controls">隐藏按钮</string>
     <string name="a11y_preview_bigger">放大预览</string>
     <string name="a11y_preview_smaller">缩小预览</string>
-    <string name="talk_button">说话按键</string>
+    <string name="talk_button">实体说话按键</string>
     <string name="talk_button_desc">在按键说话模式下，当应用显示在屏幕上时，按住所选按键即可说话。可以是音量键，也可以是键盘、遥控器或对讲机上的按键。</string>
     <string name="talk_button_none">无</string>
     <string name="talk_button_volume">音量键</string>

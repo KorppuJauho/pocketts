@@ -761,7 +761,7 @@
     <string name="a11y_hide_controls">piilota painikkeet</string>
     <string name="a11y_preview_bigger">suurenna esikatselu</string>
     <string name="a11y_preview_smaller">pienennä esikatselu</string>
-    <string name="talk_button">Puhepainike</string>
+    <string name="talk_button">Fyysinen puhepainike</string>
     <string name="talk_button_desc">Paina puhuaksesi -tilassa valitun painikkeen pitäminen pohjassa lähettää puhetta, kun sovellus on näytöllä. Se voi olla äänenvoimakkuuspainike tai näppäimistön, kaukosäätimen tai radion painike.</string>
     <string name="talk_button_none">Ei mitään</string>
     <string name="talk_button_volume">Äänenvoimakkuuspainikkeet</string>

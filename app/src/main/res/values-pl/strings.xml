@@ -828,7 +828,7 @@
     <string name="a11y_hide_controls">ukryj przyciski</string>
     <string name="a11y_preview_bigger">powiększ podgląd</string>
     <string name="a11y_preview_smaller">zmniejsz podgląd</string>
-    <string name="talk_button">Przycisk mówienia</string>
+    <string name="talk_button">Fizyczny przycisk mówienia</string>
     <string name="talk_button_desc">W trybie push-to-talk przytrzymanie wybranego przycisku włącza mówienie, gdy aplikacja jest na ekranie. Może to być przycisk głośności albo przycisk klawiatury, pilota lub radiotelefonu.</string>
     <string name="talk_button_none">Brak</string>
     <string name="talk_button_volume">Przyciski głośności</string>
