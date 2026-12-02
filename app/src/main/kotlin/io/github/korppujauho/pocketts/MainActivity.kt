@@ -69,12 +69,17 @@ class MainActivity : ComponentActivity() {
         return b.build()
     }
 
+    // Some devices have no small windows at all (network radios, some car units): there they're not asked for
+    private val pipSupported by lazy { packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) }
+
     /** Leaving the app while watching makes the stream a small window (Android 12 and later do it by themselves). */
     fun updatePip() {
+        if (!pipSupported) return
         try { setPictureInPictureParams(pipParams()) } catch (e: Exception) { AppLog.log("Small window: $e") }
     }
 
     fun enterPip() {
+        if (!pipSupported) return
         try { enterPictureInPictureMode(pipParams()) } catch (e: Exception) { AppLog.log("Small window: $e") }
     }
 
