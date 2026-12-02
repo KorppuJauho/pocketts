@@ -117,3 +117,94 @@ class TallScreenTest {
         compose.onNodeWithText("PocketTS").assertExists()
     }
 }
+
+/** The connect screen and Settings on the radio's 432 × 240 screen: tabs in one row, or in a column on the left. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w432dp-h240dp-land-mdpi", sdk = [30])
+class ShortConnectAndSettingsTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val favourites = listOf(
+        Favorite("ts.example.com", "Friends", auto = true),
+        Favorite("voice.example.org:9988"),
+        Favorite("192.0.2.10:9987", "Test server", folder = "Work"),
+    )
+
+    private fun connect(favs: List<Favorite> = favourites) = compose.setContent {
+        PocketTsTheme {
+            io.github.korppujauho.pocketts.ui.ConnectScreen("Jamie", "ts.example.com", "", favs, null, Example.noConnect, settingsActions = Example.noSettings)
+        }
+    }
+
+    private fun picture(name: String) {
+        compose.waitForIdle()
+        captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png")
+    }
+
+    private val connectTab = androidx.compose.ui.test.hasText("Connect") and androidx.compose.ui.test.isSelectable()
+
+    @Test
+    fun favouritesFirst() {
+        connect()
+        compose.onNodeWithText("Friends").assertExists()
+        compose.onAllNodesWithText("PocketTS").assertCountEquals(0) // no header
+        picture("short-radio-connect")
+    }
+
+    @Test
+    fun theConnectTab() {
+        connect()
+        compose.onNode(connectTab).performClick()
+        compose.onNodeWithText("Nickname").assertExists()
+        compose.onNodeWithText("Friends").assertDoesNotExist()
+        picture("short-radio-connect-form")
+    }
+
+    @Test
+    fun withoutFavouritesTheFormComesFirst() {
+        connect(emptyList())
+        compose.onNodeWithText("Nickname").assertExists()
+        compose.onAllNodesWithText("Favourites").assertCountEquals(0)
+    }
+
+    @Test
+    fun settings() {
+        compose.setContent { PocketTsTheme { io.github.korppujauho.pocketts.ui.SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 0) } }
+        compose.onNodeWithText("Playback").performClick()
+        compose.onNodeWithText("Use connected headphones").assertExists()
+        compose.onNodeWithText("General").performClick()
+        picture("short-radio-settings")
+    }
+}
+
+/** The same on a phone turned sideways. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w891dp-h411dp-land-xxhdpi", sdk = [36])
+class SidewaysConnectAndSettingsTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    @Test
+    fun connect() {
+        compose.setContent {
+            PocketTsTheme {
+                io.github.korppujauho.pocketts.ui.ConnectScreen(
+                    "Jamie", "ts.example.com", "", listOf(Favorite("ts.example.com", "Friends", auto = true), Favorite("voice.example.org:9988")),
+                    null, Example.noConnect, settingsActions = Example.noSettings,
+                )
+            }
+        }
+        compose.waitForIdle()
+        captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/short-phone-connect.png")
+    }
+
+    @Test
+    fun settings() {
+        compose.setContent { PocketTsTheme { io.github.korppujauho.pocketts.ui.SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 0) } }
+        compose.waitForIdle()
+        captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/short-phone-settings.png")
+    }
+}

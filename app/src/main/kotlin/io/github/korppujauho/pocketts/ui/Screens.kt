@@ -81,6 +81,16 @@ val LocalIconTurn = androidx.compose.runtime.compositionLocalOf { 0f }
 /** An icon kept upright to you (see [LocalIconTurn]). */
 fun Modifier.upright(): Modifier = composed { rotate(LocalIconTurn.current) }
 
+/**
+ * Below this height (dp) the screen is short: a phone turned sideways, or a network radio's landscape screen. The
+ * server screen, the connect screen and Settings then put their controls at the side or in one row instead of above,
+ * so their contents keep most of the height.
+ */
+internal const val SHORT_SCREEN_DP = 480
+
+@Composable
+internal fun isShortScreen() = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
+
 /** WebTS's header: the logo and name on the left, an action on the right. */
 @Composable
 fun AppHeader(right: @Composable () -> Unit = {}) {

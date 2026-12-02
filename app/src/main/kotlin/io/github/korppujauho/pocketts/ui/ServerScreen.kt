@@ -251,7 +251,7 @@ fun ServerScreen(
     }
     // A short screen (a phone turned sideways, a network radio's landscape screen): the header and the buttons over the
     // view would leave the channels and the chat no room, so the buttons go into a column on the left instead
-    val short = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
+    val short = isShortScreen()
     val ptt = state.voice.activation == io.github.korppujauho.pocketts.VoiceSettings.Activation.PTT
     // Typing in the chat: the keyboard needs the room, so the buttons and the switch step aside until it closes
     val typing = view == View.CHAT &&
@@ -709,8 +709,6 @@ fun ServerScreen(
 
 }
 
-/** Below this height (dp) the screen is short: the buttons go into [SideColumn], and there's no header. */
-private const val SHORT_SCREEN_DP = 480
 private val SIDE_COLUMN = 56.dp
 private val SIDE_BUTTON = 40.dp
 
