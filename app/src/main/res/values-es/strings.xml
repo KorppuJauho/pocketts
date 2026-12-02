@@ -786,4 +786,5 @@
     <string name="talk_button_headset">Es el botón de tus auriculares, así que se ha activado la opción del botón de los auriculares en su lugar. Funciona también con la pantalla apagada: pulsa una vez para empezar a hablar y otra para parar.</string>
     <string name="talk_button_use">Usar</string>
     <string name="talk_button_clear">Quitar</string>
+    <string name="talk_button_radio">El botón PTT de una radio también funciona con la pantalla apagada o con otra app delante.</string>
 </resources>

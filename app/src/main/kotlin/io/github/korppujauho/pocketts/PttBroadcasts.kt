@@ -11,25 +11,32 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
- * With the debug log on, notes the talk-button broadcasts that radios and PTT devices send for other apps (Zello's,
- * and Android's generic ones). Only noted, not acted on: a log from a radio shows whether its button could also talk
- * when PocketTS isn't on screen. Any app can send these, so acting on them would need its own opt-in.
+ * The talk-button broadcasts that network radios and PTT devices send for other apps (Zello's, and Android's generic
+ * ones), as well as their PTT key. A radio sends them also with the screen off or another app in front, which a key
+ * press doesn't reach.
+ *
+ * They talk when the hardware talk button is on and is the PTT key ([TalkKey.PTT]), connected in
+ * push-to-talk mode: any app can send these, so only someone who chose their radio's PTT key gets them acted on. With
+ * the debug log on, every one that arrives is noted, to see what a radio sends.
  */
 object PttBroadcasts {
-    private val ACTIONS = listOf(
-        "com.zello.ptt.down", "com.zello.ptt.up",
-        "android.intent.action.PTT.down", "android.intent.action.PTT.up",
-    )
+    private val DOWN = setOf("com.zello.ptt.down", "android.intent.action.PTT.down")
+    private val UP = setOf("com.zello.ptt.up", "android.intent.action.PTT.up")
     private var started = false
     private var receiver: BroadcastReceiver? = null
+    private var talking = false // talking that a radio's button started
 
-    /** Follows the debug log setting from now on (main thread). */
+    /** Whether a radio's broadcasts talk now. */
+    internal fun acting(s: Session.UiState) = s.voice.talkKeyOn && s.voice.talkKey == TalkKey.PTT &&
+        s.voice.activation == VoiceSettings.Activation.PTT && s.phase == Session.Phase.CONNECTED
+
+    /** Follows the settings and the connection from now on (main thread). */
     fun start(context: Context) {
         if (started) return
         started = true
         val app = context.applicationContext
         MainScope().launch {
-            Session.state.map { it.voice.debugLog }.distinctUntilChanged().collect { on -> if (on) listen(app) else stop(app) }
+            Session.state.map { it.voice.debugLog || acting(it) }.distinctUntilChanged().collect { on -> if (on) listen(app) else stop(app) }
         }
     }
 
@@ -37,10 +44,16 @@ object PttBroadcasts {
         if (receiver != null) return
         val r = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                AppLog.log("Talk button broadcast: ${intent.action}")
+                val s = Session.state.value
+                if (s.voice.debugLog) AppLog.log("Talk button broadcast: ${intent.action}")
+                if (!acting(s)) return
+                when (intent.action) {
+                    in DOWN -> { talking = true; Session.setPtt(true) }
+                    in UP -> { talking = false; Session.setPtt(false) }
+                }
             }
         }
-        val filter = IntentFilter().apply { ACTIONS.forEach(::addAction) }
+        val filter = IntentFilter().apply { (DOWN + UP).forEach(::addAction) }
         // Sent by the radio's own software, another app: so exported
         if (Build.VERSION.SDK_INT >= 33) app.registerReceiver(r, filter, Context.RECEIVER_EXPORTED) else app.registerReceiver(r, filter)
         receiver = r
@@ -50,5 +63,7 @@ object PttBroadcasts {
         val r = receiver ?: return
         receiver = null
         app.unregisterReceiver(r)
+        // Let go of talking that a radio's button started, in case its "up" doesn't come now
+        if (talking) { talking = false; Session.setPtt(false) }
     }
 }

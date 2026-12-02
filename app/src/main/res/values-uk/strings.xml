@@ -842,4 +842,5 @@
     <string name="talk_button_headset">Це кнопка гарнітури, тож натомість увімкнено налаштування кнопки гарнітури. Воно працює і з вимкненим екраном: натисніть один раз, щоб почати говорити, і ще раз, щоб закінчити.</string>
     <string name="talk_button_use">Використати</string>
     <string name="talk_button_clear">Очистити</string>
+    <string name="talk_button_radio">Кнопка PTT рації працює і з вимкненим екраном або коли відкрито інший застосунок.</string>
 </resources>

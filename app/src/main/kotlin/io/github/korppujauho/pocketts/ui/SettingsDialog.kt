@@ -374,6 +374,8 @@ private fun TalkButtonRow(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
         InfoButton(title, about) { about = !about }
     }
     if (about) Desc(stringResource(R.string.talk_button_desc))
+    // A radio's PTT key: its broadcasts talk too ([io.github.korppujauho.pocketts.PttBroadcasts]), so say so in view
+    if (v.talkKeyOn && v.talkKey == io.github.korppujauho.pocketts.TalkKey.PTT) Desc(stringResource(R.string.talk_button_radio))
     if (picking) TalkButtonPicker(
         v.talkKey,
         // A button chosen turns it on; cleared, it goes off

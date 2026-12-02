@@ -10,6 +10,9 @@ import android.view.KeyEvent
 object TalkKey {
     private val VOLUME = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN)
 
+    /** Network radios' talk button: Android names it KEYCODE_PTT but has no constant for it in the SDK. */
+    const val PTT = 293
+
     /** Headphones' buttons: the headset option (HeadsetButton) takes them, and works with the screen off too. */
     val HEADSET = setOf(
         KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE,
@@ -33,5 +36,6 @@ object TalkKey {
 
     /** The button's name as Android knows it ("F1", "CAMERA", from [lookup]), or null when it has only a number. */
     fun name(code: Int, lookup: (Int) -> String = KeyEvent::keyCodeToString): String? =
-        lookup(code).removePrefix("KEYCODE_").takeIf { n -> n.any { !it.isDigit() } }
+        if (code == PTT) "PTT" // not every Android has a name for it
+        else lookup(code).removePrefix("KEYCODE_").takeIf { n -> n.any { !it.isDigit() } }
 }

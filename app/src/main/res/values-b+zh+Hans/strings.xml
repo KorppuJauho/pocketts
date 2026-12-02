@@ -756,4 +756,5 @@
     <string name="talk_button_headset">这是耳机按钮，因此已改为开启耳机按钮选项。它在屏幕关闭时也能使用：按一次开始说话，再按一次停止。</string>
     <string name="talk_button_use">使用</string>
     <string name="talk_button_clear">清除</string>
+    <string name="talk_button_radio">对讲机的 PTT 键在屏幕关闭或其他应用在前台时也能说话。</string>
 </resources>

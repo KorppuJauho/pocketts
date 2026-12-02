@@ -786,4 +786,5 @@
     <string name="talk_button_headset">É o botão do seu fone, então a opção do botão do fone foi ativada no lugar. Ela funciona também com a tela desligada: pressione uma vez para começar a falar e de novo para parar.</string>
     <string name="talk_button_use">Usar</string>
     <string name="talk_button_clear">Limpar</string>
+    <string name="talk_button_radio">O botão PTT de um rádio também funciona com a tela desligada ou com outro app na frente.</string>
 </resources>

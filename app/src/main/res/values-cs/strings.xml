@@ -838,4 +838,5 @@
     <string name="talk_button_headset">To je tlačítko sluchátek, proto je místo toho zapnuta volba tlačítka na sluchátkách. Funguje i při vypnuté obrazovce: stiskněte jednou pro mluvení a znovu pro ukončení.</string>
     <string name="talk_button_use">Použít</string>
     <string name="talk_button_clear">Vymazat</string>
+    <string name="talk_button_radio">Tlačítko PTT vysílačky funguje i při vypnuté obrazovce nebo když je vpředu jiná aplikace.</string>
 </resources>

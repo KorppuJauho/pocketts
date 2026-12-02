@@ -786,4 +786,5 @@
     <string name="talk_button_headset">C’est le bouton de votre casque : l’option du bouton du casque est donc activée à la place. Elle fonctionne aussi écran éteint : appuyez une fois pour parler et encore pour arrêter.</string>
     <string name="talk_button_use">Utiliser</string>
     <string name="talk_button_clear">Effacer</string>
+    <string name="talk_button_radio">Le bouton PTT d’une radio fonctionne aussi écran éteint ou avec une autre app au premier plan.</string>
 </resources>

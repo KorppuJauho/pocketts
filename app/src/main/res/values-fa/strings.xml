@@ -809,4 +809,5 @@
     <string name="talk_button_headset">این دکمه هدست است، پس به‌جای آن گزینه دکمه هدست روشن شد. با صفحه خاموش هم کار می‌کند: یک بار برای شروع صحبت و دوباره برای پایان فشار دهید.</string>
     <string name="talk_button_use">استفاده</string>
     <string name="talk_button_clear">پاک کردن</string>
+    <string name="talk_button_radio">دکمه PTT بی‌سیم با صفحه خاموش یا وقتی برنامه دیگری جلوست هم کار می‌کند.</string>
 </resources>

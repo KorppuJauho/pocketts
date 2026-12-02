@@ -771,4 +771,5 @@
     <string name="talk_button_headset">Das ist die Taste deines Headsets, darum ist stattdessen die Headset-Taste-Einstellung jetzt an. Sie funktioniert auch bei ausgeschaltetem Bildschirm: einmal drücken zum Sprechen, nochmal zum Beenden.</string>
     <string name="talk_button_use">Verwenden</string>
     <string name="talk_button_clear">Entfernen</string>
+    <string name="talk_button_radio">Die PTT-Taste eines Funkgeräts funktioniert auch bei ausgeschaltetem Bildschirm oder wenn eine andere App vorne ist.</string>
 </resources>

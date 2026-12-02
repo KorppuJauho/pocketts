@@ -838,4 +838,5 @@
     <string name="talk_button_headset">To przycisk słuchawek, więc zamiast tego włączono opcję przycisku słuchawek. Działa też przy wyłączonym ekranie: naciśnij raz, aby zacząć mówić, i ponownie, aby skończyć.</string>
     <string name="talk_button_use">Użyj</string>
     <string name="talk_button_clear">Wyczyść</string>
+    <string name="talk_button_radio">Przycisk PTT radiotelefonu działa też przy wyłączonym ekranie lub gdy inna aplikacja jest na wierzchu.</string>
 </resources>

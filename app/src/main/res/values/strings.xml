@@ -813,4 +813,5 @@
     <string name="talk_button_headset">That\'s your headphones\' button, so the headset button option is now on instead. It works with the screen off too: press once to start talking and again to stop.</string>
     <string name="talk_button_use">Use</string>
     <string name="talk_button_clear">Clear</string>
+    <string name="talk_button_radio">A radio\'s PTT button also talks with the screen off or another app in front.</string>
 </resources>

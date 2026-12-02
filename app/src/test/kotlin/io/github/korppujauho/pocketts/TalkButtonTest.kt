@@ -136,3 +136,30 @@ class TalkButtonSettingTest {
         compose.onNodeWithText("Waiting for a button…").assertExists()
     }
 }
+
+/** A radio's talk-button broadcasts talk only for someone who chose its PTT key, connected in push-to-talk mode. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi", sdk = [36])
+class RadioBroadcastsTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val radio = VoiceSettings(activation = VoiceSettings.Activation.PTT, talkKeyOn = true, talkKey = TalkKey.PTT)
+    private val connected = Session.UiState(phase = Session.Phase.CONNECTED, voice = radio)
+
+    @Test
+    fun whenTheyTalk() {
+        assertTrue(PttBroadcasts.acting(connected))
+        assertFalse(PttBroadcasts.acting(connected.copy(voice = radio.copy(talkKeyOn = false)))) // the setting off
+        assertFalse(PttBroadcasts.acting(connected.copy(voice = radio.copy(talkKey = KeyEvent.KEYCODE_VOLUME_DOWN)))) // another button
+        assertFalse(PttBroadcasts.acting(connected.copy(voice = radio.copy(activation = VoiceSettings.Activation.VAD)))) // not push-to-talk
+        assertFalse(PttBroadcasts.acting(connected.copy(phase = Session.Phase.IDLE))) // not connected
+    }
+
+    @Test
+    fun theSettingSaysSo() {
+        compose.setContent { PocketTsTheme { io.github.korppujauho.pocketts.ui.SettingsContent(radio, Example.noSettings, {}, startTab = 0) } }
+        compose.onNodeWithText("PTT").assertExists()
+        compose.onNodeWithText("A radio's PTT button also talks with the screen off or another app in front.").assertExists()
+    }
+}

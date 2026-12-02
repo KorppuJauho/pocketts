@@ -801,4 +801,5 @@
     <string name="talk_button_headset">Это кнопка гарнитуры, поэтому вместо этого включена настройка кнопки гарнитуры. Она работает и при выключенном экране: нажмите один раз, чтобы начать говорить, и ещё раз, чтобы закончить.</string>
     <string name="talk_button_use">Использовать</string>
     <string name="talk_button_clear">Очистить</string>
+    <string name="talk_button_radio">Кнопка PTT рации работает и при выключенном экране или когда открыто другое приложение.</string>
 </resources>

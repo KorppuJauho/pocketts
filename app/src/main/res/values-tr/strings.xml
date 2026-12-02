@@ -771,4 +771,5 @@
     <string name="talk_button_headset">Bu kulaklığının düğmesi, bu yüzden onun yerine kulaklık düğmesi seçeneği açıldı. Ekran kapalıyken de çalışır: konuşmaya başlamak için bir kez, bitirmek için tekrar bas.</string>
     <string name="talk_button_use">Kullan</string>
     <string name="talk_button_clear">Temizle</string>
+    <string name="talk_button_radio">Bir telsizin PTT düğmesi ekran kapalıyken veya önde başka bir uygulama varken de çalışır.</string>
 </resources>
