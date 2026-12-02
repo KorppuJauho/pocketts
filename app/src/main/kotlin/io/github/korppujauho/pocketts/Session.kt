@@ -458,7 +458,7 @@ object Session : TsClient.Listener {
             }
             // The quiet try's other refusals (a full channel, no permission) are shown as any other
             join.code.startsWith("quiet-") -> {
-                AppLog.log("Server error $id: ${LogPrivacy.text(cmd["msg"])}")
+                AppLog.log("Server error $id: ${LogPrivacy.text(cmd["msg"])}${permission(cmd)}")
                 _state.update { it.copy(error = cmd["msg"]) }
             }
         }
@@ -1331,6 +1331,14 @@ object Session : TsClient.Listener {
         _state.update { it.copy(avatarStatus = app.getString(R.string.avatar_removed)) }
     }
 
+    /**
+     * For a refusal's log line: the permission the server found missing (its number), and what it answered (the
+     * return code, like "join-3"). A bug report about a refusal needs those; the server's message alone doesn't say.
+     */
+    internal fun permission(cmd: Command): String =
+        listOfNotNull(cmd["failed_permid"]?.let { "permission $it" }, cmd["return_code"]?.let { "answering $it" })
+            .joinToString(", ").let { if (it.isEmpty()) "" else " ($it)" }
+
     override fun onCommand(cmd: Command) {
         when (cmd.name) {
             // See everyone on the server, not only our own channel; a new channel gets subscribed too.
@@ -1354,7 +1362,7 @@ object Session : TsClient.Listener {
                     }
                 }
                 if (cmd["id"] != "0" && cmd["return_code"]?.let { it.startsWith("ft-") || it.startsWith("quiet-") || it.startsWith("admin-") } != true) {
-                    AppLog.log("Server error ${cmd["id"]}: ${LogPrivacy.text(cmd["msg"])}")
+                    AppLog.log("Server error ${cmd["id"]}: ${LogPrivacy.text(cmd["msg"])}${permission(cmd)}")
                     if (_state.value.phase == Phase.CONNECTED) _state.update { it.copy(error = cmd["msg"]) }
                 }
             }
