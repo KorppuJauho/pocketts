@@ -196,62 +196,101 @@ fun SettingsContent(
         onDispose { actions.micTest(false) }
     }
 
-    run {
-        Column(
-            modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel),
-        ) {
-            Row(Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.settings), color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, modifier = Modifier.weight(1f))
-                androidx.compose.material3.Icon(
-                    androidx.compose.material.icons.Icons.Filled.Close, contentDescription = stringResource(R.string.close), tint = Ts.muted,
-                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onDismiss).padding(4.dp),
+    val tabs = listOf(R.string.settings_general, R.string.settings_playback, R.string.settings_capture, R.string.settings_ui, R.string.advanced)
+        .map { stringResource(it) }
+    val title = @Composable { m: Modifier ->
+        Text(stringResource(R.string.settings), color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, maxLines = 1, modifier = m)
+    }
+    val close = @Composable {
+        androidx.compose.material3.Icon(
+            androidx.compose.material.icons.Icons.Filled.Close, contentDescription = stringResource(R.string.close), tint = Ts.muted,
+            modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onDismiss).padding(4.dp),
+        )
+    }
+    // A short screen (a phone turned sideways, a radio's): the title and the tabs in a column on the left, so the
+    // settings keep the height
+    if (isShortScreen()) Row(modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel)) {
+        Column(Modifier.width(132.dp).fillMaxHeight().background(Ts.card).verticalScroll(rememberScrollState()).padding(bottom = 6.dp)) {
+            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                title(Modifier.weight(1f))
+                close()
+            }
+            tabs.forEachIndexed { i, name ->
+                val active = i == tab
+                val accent = Ts.accent
+                Text(
+                    name, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth().selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { tab = i }
+                        .background(if (active) Ts.selected else Color.Transparent)
+                        .drawBehind { if (active) drawLine(accent, Offset(0f, 0f), Offset(0f, size.height), 2.dp.toPx()) }
+                        .padding(horizontal = 14.dp, vertical = 9.dp),
                 )
             }
-            // Scrolls sideways if a narrow screen can't fit them all
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp).padding(top = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                listOf(R.string.settings_general, R.string.settings_playback, R.string.settings_capture, R.string.settings_ui, R.string.advanced).map { stringResource(it) }.forEachIndexed { i, name ->
-                    val active = i == tab
-                    val accent = Ts.accent
-                    Text(
-                        name, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
-                        maxLines = 1, softWrap = false,
-                        modifier = Modifier.selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { tab = i }
-                            .drawBehind { if (active) drawLine(accent, Offset(0f, size.height), Offset(size.width, size.height), 2.dp.toPx()) }
-                            .padding(horizontal = 8.dp, vertical = 12.dp),
-                    )
-                }
+        }
+        Column(
+            Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) { TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it }) }
+    } else Column(
+        modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel),
+    ) {
+        Row(Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            title(Modifier.weight(1f))
+            close()
+        }
+        // Scrolls sideways if a narrow screen can't fit them all
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp).padding(top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            tabs.forEachIndexed { i, name ->
+                val active = i == tab
+                val accent = Ts.accent
+                Text(
+                    name, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
+                    maxLines = 1, softWrap = false,
+                    modifier = Modifier.selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { tab = i }
+                        .drawBehind { if (active) drawLine(accent, Offset(0f, size.height), Offset(size.width, size.height), 2.dp.toPx()) }
+                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                )
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.card))
-            Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                when (tab) {
-                    0 -> {
-                        Identities(actions)
-                        if (self != null) ProfilePicture(self, actions)
-                        General(v) { v = it }
-                        ChatHistory(actions)
-                    }
-                    1 -> Playback(v, voice, actions) { v = it }
-                    2 -> Capture(v, actions) { v = it }
-                    3 -> {
-                        Ui(v) { v = it }
-                        Language(language, applied = savedLanguage, onChange = { language = it }) {
-                            onDismiss()
-                            // The screen is made again in the new language
-                            actions.setLanguage(language)
-                        }
-                    }
-                    else -> {
-                        Advanced(v, relay, { relay = it }, { v = relay.into(v) }) { v = it }
-                        ChannelPasswordsGroup(actions)
-                    }
-                }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.card))
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) { TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it }) }
+    }
+}
+
+/** The chosen tab's settings. */
+@Composable
+private fun TabContents(
+    tab: Int, v: VoiceSettings, voice: VoiceSettings, actions: SettingsActions, self: SelfInfo?,
+    relay: Relay, language: String, savedLanguage: String, onDismiss: () -> Unit,
+    onChange: (VoiceSettings) -> Unit, onRelay: (Relay) -> Unit, onLanguage: (String) -> Unit,
+) {
+    when (tab) {
+        0 -> {
+            Identities(actions)
+            if (self != null) ProfilePicture(self, actions)
+            General(v, onChange)
+            ChatHistory(actions)
+        }
+        1 -> Playback(v, voice, actions, onChange)
+        2 -> Capture(v, actions, onChange)
+        3 -> {
+            Ui(v, onChange)
+            Language(language, applied = savedLanguage, onChange = onLanguage) {
+                onDismiss()
+                // The screen is made again in the new language
+                actions.setLanguage(language)
             }
+        }
+        else -> {
+            Advanced(v, relay, onRelay, { onChange(relay.into(v)) }, onChange)
+            ChannelPasswordsGroup(actions)
         }
     }
 }

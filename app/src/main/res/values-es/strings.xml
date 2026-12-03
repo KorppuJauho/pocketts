@@ -787,4 +787,6 @@
     <string name="talk_button_use">Usar</string>
     <string name="talk_button_clear">Quitar</string>
     <string name="talk_button_radio">El botón PTT de una radio también funciona con la pantalla apagada o con otra app delante.</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Más</string>
 </resources>

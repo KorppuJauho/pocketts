@@ -772,4 +772,6 @@
     <string name="talk_button_use">Käytä</string>
     <string name="talk_button_clear">Tyhjennä</string>
     <string name="talk_button_radio">Radion PTT-painike toimii myös näytön ollessa sammuksissa tai toisen sovelluksen ollessa edessä.</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Lisää</string>
 </resources>

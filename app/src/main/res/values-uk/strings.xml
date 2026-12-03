@@ -843,4 +843,6 @@
     <string name="talk_button_use">Використати</string>
     <string name="talk_button_clear">Очистити</string>
     <string name="talk_button_radio">Кнопка PTT рації працює і з вимкненим екраном або коли відкрито інший застосунок.</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Більше</string>
 </resources>

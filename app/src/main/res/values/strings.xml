@@ -814,4 +814,6 @@
     <string name="talk_button_use">Use</string>
     <string name="talk_button_clear">Clear</string>
     <string name="talk_button_radio">A radio\'s PTT button also talks with the screen off or another app in front.</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">More</string>
 </resources>
