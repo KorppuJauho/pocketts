@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -154,7 +153,7 @@ fun ChatPanel(
 private fun ChatTab(prefix: String, name: String, active: Boolean, unread: Boolean, onClose: (() -> Unit)? = null, onClick: () -> Unit) {
     val unreadLabel = stringResource(R.string.a11y_unread)
     Row(
-        Modifier.clip(RoundedCornerShape(6.dp)).background(if (active) Ts.selected else Color.Transparent)
+        Modifier.clip(TsShape.corner(6.dp)).background(if (active) Ts.selected else Color.Transparent)
             .selectable(selected = active, role = Role.Tab, onClick = onClick)
             .semantics { if (unread) stateDescription = unreadLabel }
             .padding(horizontal = 10.dp, vertical = 4.dp),
@@ -250,7 +249,7 @@ private fun ChatPicture(model: Any, sizeKey: String, description: String?, onOpe
         },
         onError = { failed = true },
         modifier = Modifier.heightIn(max = maxHeight).aspectRatio(ratio, matchHeightConstraintsFirst = true)
-            .clip(RoundedCornerShape(6.dp)).then(if (loaded) Modifier else Modifier.background(Ts.card))
+            .clip(TsShape.corner(6.dp)).then(if (loaded) Modifier else Modifier.background(Ts.card))
             .clickable { onOpen(Viewing(model, shown)) },
     )
 }
@@ -303,7 +302,7 @@ private fun MessageLine(time: String, e: Chat.Entry, sender: ServerModel.Client?
     val system = stringResource(R.string.chat_system)
     val accent = Ts.accent
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Ts.subtle)
+        Modifier.fillMaxWidth().clip(TsShape.corner(6.dp)).background(Ts.subtle)
             .drawBehind { drawLine(accent, Offset(1f, 0f), Offset(1f, size.height), strokeWidth = 2.dp.toPx()) }
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -352,7 +351,7 @@ private fun MessageLine(time: String, e: Chat.Entry, sender: ServerModel.Client?
                 val host = remember(link) { runCatching { java.net.URI(link).host }.getOrNull() }
                 if (host != null) {
                     Row(
-                        Modifier.clip(RoundedCornerShape(6.dp)).background(Ts.card).clickable { uri.openUri(link) }
+                        Modifier.clip(TsShape.corner(6.dp)).background(Ts.card).clickable { uri.openUri(link) }
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -444,7 +443,7 @@ private fun MessageBox(
                 Box(Modifier.size(if (keyboard) 56.dp else 84.dp)) {
                     AsyncImage(
                         uri, contentDescription = stringResource(R.string.chat_attached_picture), contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)).border(1.dp, Pop.edge, RoundedCornerShape(10.dp)),
+                        modifier = Modifier.fillMaxSize().clip(TsShape.corner(10.dp)).border(1.dp, Pop.edge, TsShape.corner(10.dp)),
                     )
                     Box(
                         Modifier.align(Alignment.TopEnd).padding(4.dp).size(24.dp).clip(CircleShape).background(Color(0xCC000000))
@@ -477,7 +476,7 @@ private fun MessageBox(
     ) {
         if (pictures) Box {
             Box(
-                Modifier.size(46.dp).clip(RoundedCornerShape(8.dp)).background(Ts.input)
+                Modifier.size(46.dp).clip(TsShape.corner(8.dp)).background(Ts.input)
                     .clickable(enabled = enabled && !sendingPicture) { menu = true },
                 contentAlignment = Alignment.Center,
             ) {
@@ -498,7 +497,7 @@ private fun MessageBox(
             }
         }
         Box(
-            Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(Ts.input).padding(horizontal = 16.dp, vertical = 13.dp),
+            Modifier.weight(1f).clip(TsShape.corner(8.dp)).background(Ts.input).padding(horizontal = 16.dp, vertical = 13.dp),
         ) {
             if (text.isEmpty()) Text(placeholder, color = Ts.placeholder, fontSize = 15.sp, maxLines = 1)
             BasicTextField(
@@ -512,7 +511,7 @@ private fun MessageBox(
             )
         }
         Box(
-            Modifier.size(46.dp).clip(RoundedCornerShape(8.dp)).background(if (canSend) Ts.accent else Ts.input)
+            Modifier.size(46.dp).clip(TsShape.corner(8.dp)).background(if (canSend) Ts.accent else Ts.input)
                 .clickable(enabled = canSend) { send() },
             contentAlignment = Alignment.Center,
         ) {

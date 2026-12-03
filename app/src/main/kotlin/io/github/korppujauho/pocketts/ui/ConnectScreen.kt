@@ -40,7 +40,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -156,8 +155,8 @@ fun ConnectScreen(
                 Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                val panel = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.panel)
-                    .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)).padding(12.dp)
+                val panel = Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.panel)
+                    .border(1.dp, Ts.hairline, TsShape.corner(12.dp)).padding(12.dp)
                 when (shortTab) {
                     ShortTab.FAVOURITES -> favouriteList()
                     ShortTab.CONNECT -> Column(panel, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -205,8 +204,8 @@ fun ConnectScreen(
             // A newer version is said in the form: folded shut, here instead
             if (hidden) UpdateCard()
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.panel)
-                    .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)),
+                Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.panel)
+                    .border(1.dp, Ts.hairline, TsShape.corner(12.dp)),
             ) {
                 PageSwitch(
                     pages.currentPage, open = !hidden,
@@ -290,7 +289,7 @@ private enum class ShortTab { FAVOURITES, CONNECT, COMMUNITY }
 @Composable
 private fun ShortTabs(tabs: List<ShortTab>, selected: ShortTab, modifier: Modifier, onSelect: (ShortTab) -> Unit) {
     Row(
-        modifier.clip(RoundedCornerShape(10.dp)).background(Ts.card).border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)).padding(3.dp),
+        modifier.clip(TsShape.corner(10.dp)).background(Ts.card).border(1.dp, Ts.hairline, TsShape.corner(10.dp)).padding(3.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         for (t in tabs) {
@@ -303,7 +302,7 @@ private fun ShortTabs(tabs: List<ShortTab>, selected: ShortTab, modifier: Modifi
                 }
             )
             Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(7.dp)).background(if (active) Ts.selected else Color.Transparent)
+                Modifier.weight(1f).clip(TsShape.corner(7.dp)).background(if (active) Ts.selected else Color.Transparent)
                     .selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(t) }
                     .padding(vertical = 6.dp),
                 contentAlignment = Alignment.Center,
@@ -328,8 +327,8 @@ private fun FolderPanel(
 ) {
     val rename = stringResource(R.string.folder_edit)
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.panel)
-            .border(1.dp, if (marked) Ts.accent else Ts.hairline, RoundedCornerShape(12.dp)),
+        modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.panel)
+            .border(1.dp, if (marked) Ts.accent else Ts.hairline, TsShape.corner(12.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().background(Ts.card)
@@ -397,7 +396,7 @@ private fun PageSwitch(page: Int, open: Boolean, onPage: (Int) -> Unit, onFold: 
         for ((i, label) in listOf(stringResource(R.string.connect), stringResource(R.string.community_tab)).withIndex()) {
             val active = open && i == page // folded shut, neither page is the one shown
             Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(7.dp)).background(if (active) Ts.selected else Color.Transparent)
+                Modifier.weight(1f).clip(TsShape.corner(7.dp)).background(if (active) Ts.selected else Color.Transparent)
                     .selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { onPage(i) }
                     .padding(vertical = 8.dp),
                 contentAlignment = Alignment.Center,
@@ -406,7 +405,7 @@ private fun PageSwitch(page: Int, open: Boolean, onPage: (Int) -> Unit, onFold: 
             }
         }
         Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(7.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onFold),
+            Modifier.size(40.dp).clip(TsShape.corner(7.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onFold),
             contentAlignment = Alignment.Center,
         ) {
             androidx.compose.material3.Icon(
@@ -427,8 +426,8 @@ private fun CommunityServers(nick: String, onJoin: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (s in io.github.korppujauho.pocketts.CommunityServers.list) {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Ts.card)
-                    .border(1.dp, Ts.boxBorder, RoundedCornerShape(8.dp))
+                Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).background(Ts.card)
+                    .border(1.dp, Ts.boxBorder, TsShape.corner(8.dp))
                     .clickable(enabled = nick.isNotBlank()) { onJoin(s.address) }.padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -602,8 +601,8 @@ private fun FavoriteRow(
     val tap by androidx.compose.runtime.rememberUpdatedState(onConnect)
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Column(
-            Modifier.weight(1f).clip(RoundedCornerShape(8.dp)).background(Ts.card)
-                .border(1.dp, if (lifted) Ts.accent else Ts.boxBorder, RoundedCornerShape(8.dp))
+            Modifier.weight(1f).clip(TsShape.corner(8.dp)).background(Ts.card)
+                .border(1.dp, if (lifted) Ts.accent else Ts.boxBorder, TsShape.corner(8.dp))
                 .semantics {
                     role = androidx.compose.ui.semantics.Role.Button
                     onClick(connect) { tap(); true }
@@ -633,8 +632,8 @@ private fun FavoriteRow(
 @Composable
 private fun FavButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
     androidx.compose.foundation.layout.Box(
-        Modifier.size(40.dp).clip(RoundedCornerShape(8.dp)).background(Ts.card)
-            .border(1.dp, Ts.buttonBorder, RoundedCornerShape(8.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
+        Modifier.size(40.dp).clip(TsShape.corner(8.dp)).background(Ts.card)
+            .border(1.dp, Ts.buttonBorder, TsShape.corner(8.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         androidx.compose.material3.Icon(icon, contentDescription = label, tint = Ts.muted, modifier = Modifier.size(18.dp))
@@ -714,7 +713,7 @@ fun FavoriteDialog(
                 CheckRow(stringResource(R.string.favourite_auto), auto) { auto = it }
                 // Advanced: folded away unless used
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).clickable { advanced = !advanced }.padding(vertical = 6.dp),
+                    Modifier.fillMaxWidth().clip(TsShape.corner(6.dp)).clickable { advanced = !advanced }.padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(stringResource(R.string.advanced), color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, modifier = Modifier.weight(1f))
@@ -746,7 +745,7 @@ private fun FolderChoice(folders: List<String>, folder: String, newFolder: Strin
             trailing = { androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Rounded.ExpandMore, contentDescription = null, tint = Ts.muted) },
         )
         Box(
-            Modifier.matchParentSize().clip(RoundedCornerShape(12.dp))
+            Modifier.matchParentSize().clip(TsShape.corner(12.dp))
                 .clickable(role = androidx.compose.ui.semantics.Role.DropdownList) { open = true },
         )
         androidx.compose.material3.DropdownMenu(open, onDismissRequest = { open = false }, containerColor = Ts.card) {

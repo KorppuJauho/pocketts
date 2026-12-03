@@ -47,7 +47,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -204,12 +203,12 @@ fun SettingsContent(
     val close = @Composable {
         androidx.compose.material3.Icon(
             androidx.compose.material.icons.Icons.Filled.Close, contentDescription = stringResource(R.string.close), tint = Ts.muted,
-            modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onDismiss).padding(4.dp),
+            modifier = Modifier.clip(TsShape.corner(6.dp)).clickable(onClick = onDismiss).padding(4.dp),
         )
     }
     // A short screen (a phone turned sideways, a radio's): the title and the tabs in a column on the left, so the
     // settings keep the height
-    if (isShortScreen()) Row(modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel)) {
+    if (isShortScreen()) Row(modifier.clip(TsShape.corner(12.dp)).background(Ts.panel)) {
         Column(Modifier.width(132.dp).fillMaxHeight().background(Ts.card).verticalScroll(rememberScrollState()).padding(bottom = 6.dp)) {
             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 title(Modifier.weight(1f))
@@ -233,7 +232,7 @@ fun SettingsContent(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) { TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it }) }
     } else Column(
-        modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel),
+        modifier.clip(TsShape.corner(12.dp)).background(Ts.panel),
     ) {
         Row(Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             title(Modifier.weight(1f))
@@ -406,8 +405,8 @@ private fun TalkButtonRow(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
         Text(
             talkButtonName(v.talkKey), color = if (v.talkKeyOn && v.talkKey != 0) Ts.bright else Ts.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
             maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(Pop.field)
-                .border(1.dp, Ts.groupBorder, RoundedCornerShape(50)).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
+            modifier = Modifier.padding(start = 8.dp).clip(TsShape.pill).background(Pop.field)
+                .border(1.dp, Ts.groupBorder, TsShape.pill).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
                 .padding(horizontal = 12.dp, vertical = 6.dp),
         )
         InfoButton(title, about) { about = !about }
@@ -443,7 +442,7 @@ internal fun TalkButtonPicker(current: Int, onUse: (Int) -> Unit, onHeadset: () 
         },
     ) {
         Box(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(16.dp))
+            Modifier.fillMaxWidth().clip(TsShape.corner(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.corner(16.dp))
                 .focusRequester(focus).focusable()
                 .onPreviewKeyEvent { e ->
                     val k = e.nativeKeyEvent
@@ -644,8 +643,8 @@ private fun Language(tag: String, applied: String, onChange: (String) -> Unit, o
     Group(stringResource(R.string.ui_language)) {
         Box {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.card)
-                    .border(1.dp, Ts.line, RoundedCornerShape(12.dp))
+                Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.card)
+                    .border(1.dp, Ts.line, TsShape.corner(12.dp))
                     .clickable(role = androidx.compose.ui.semantics.Role.DropdownList) { open = true }
                     .padding(horizontal = 16.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -747,14 +746,14 @@ private fun Advanced(
 @Composable
 internal fun Segmented(options: List<String>, selected: Int, oneLine: Boolean = false, onSelect: (Int) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Ts.card)
-            .border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)).padding(4.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(10.dp)).background(Ts.card)
+            .border(1.dp, Ts.hairline, TsShape.corner(10.dp)).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         options.forEachIndexed { i, label ->
             val active = i == selected
             Box(
-                Modifier.weight(1f).clip(RoundedCornerShape(7.dp)).background(if (active) Ts.selected else Color.Transparent)
+                Modifier.weight(1f).clip(TsShape.corner(7.dp)).background(if (active) Ts.selected else Color.Transparent)
                     .selectable(selected = active, role = androidx.compose.ui.semantics.Role.RadioButton) { onSelect(i) }
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center,
@@ -860,8 +859,8 @@ internal fun EventSounds(v: VoiceSettings, pack: SoundPackInfo?, onChange: (Voic
             val on = sounding.count { it.name !in v.mutedSounds }
             val title = stringResource(titleId)
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pop.field)
-                    .border(1.dp, Ts.groupBorder, RoundedCornerShape(16.dp)),
+                Modifier.fillMaxWidth().clip(TsShape.corner(16.dp)).background(Pop.field)
+                    .border(1.dp, Ts.groupBorder, TsShape.corner(16.dp)),
             ) {
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 56.dp),
@@ -873,7 +872,7 @@ internal fun EventSounds(v: VoiceSettings, pack: SoundPackInfo?, onChange: (Voic
                             .padding(start = 14.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Pop.field), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(28.dp).clip(TsShape.corner(8.dp)).background(Pop.field), contentAlignment = Alignment.Center) {
                             androidx.compose.material3.Icon(
                                 Icons.Rounded.ExpandMore, contentDescription = null, tint = Ts.muted,
                                 modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = if (opened) 0f else -90f },
@@ -924,7 +923,7 @@ private fun EventSoundRow(cue: Cue, v: VoiceSettings, has: Boolean, usingPack: B
     ) {
         val listen = stringResource(R.string.sound_listen)
         Box(
-            Modifier.size(28.dp).clip(RoundedCornerShape(8.dp))
+            Modifier.size(28.dp).clip(TsShape.corner(8.dp))
                 .background(if (has) Ts.accent.copy(alpha = 0.16f) else Pop.field)
                 .then(
                     if (has) Modifier.clickable { UiSounds.listen(cue, v) }
@@ -1165,7 +1164,7 @@ private fun AudioInUseGroup(v: VoiceSettings, saved: VoiceSettings, actions: Set
             return@Group
         }
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Ts.card).padding(horizontal = 12.dp, vertical = 8.dp),
+            Modifier.fillMaxWidth().clip(TsShape.corner(6.dp)).background(Ts.card).padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             InUseRow(stringResource(R.string.audio_mode), stringResource(if (a.call) R.string.audio_mode_call else R.string.audio_mode_media))
@@ -1283,7 +1282,7 @@ private fun LevelMeter(actions: SettingsActions, threshold: Float?) {
     var width by remember { mutableStateOf(0) }
     val density = LocalDensity.current
     Box(
-        Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(Ts.separator).onSizeChanged { width = it.width },
+        Modifier.fillMaxWidth().height(8.dp).clip(TsShape.corner(4.dp)).background(Ts.separator).onSizeChanged { width = it.width },
     ) {
         val fraction = (level / 0.1f).coerceIn(0f, 1f)
         Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(if (on) Ts.green else Ts.meterOff))

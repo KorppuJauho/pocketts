@@ -25,7 +25,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -88,7 +87,7 @@ fun ChannelEditHeader(onAdd: () -> Unit, onDone: () -> Unit) {
 @Composable
 private fun HeaderPill(icon: androidx.compose.ui.graphics.vector.ImageVector?, text: String, color: Color, onClick: () -> Unit, bg: Color = Ts.line) {
     Row(
-        Modifier.clip(RoundedCornerShape(16.dp)).background(bg).clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
+        Modifier.clip(TsShape.corner(16.dp)).background(bg).clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
@@ -172,7 +171,7 @@ fun ChannelEditList(
             val at = siblings.indexOf(item)
             val moveUp = stringResource(R.string.a11y_move_up)
             val moveDown = stringResource(R.string.a11y_move_down)
-            val shape = RoundedCornerShape(8.dp)
+            val shape = TsShape.corner(8.dp)
             Box(
                 Modifier.fillMaxWidth().padding(start = (item.depth * 15).dp).zIndex(if (moving) 1f else 0f)
                     .graphicsLayer {
@@ -340,7 +339,7 @@ fun ChannelDialog(
         val parentName = if (s.parent == 0) stringResource(R.string.channel_top_level)
         else flattenTree(tree).firstOrNull { it.node.channel.id == s.parent }?.node?.channel?.let { it.displayName.ifBlank { it.name } } ?: "?"
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { choosingParent = true }.padding(vertical = 8.dp),
+            Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).clickable { choosingParent = true }.padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.channel_parent), color = Ts.muted, fontSize = 14.sp)
@@ -413,7 +412,7 @@ internal fun LocationDialog(
 private fun LocationBar(
     name: String, depth: Int, top: Boolean = false, selected: Boolean, dim: Boolean = false, icon: Boolean = true, onClick: (() -> Unit)?,
 ) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = TsShape.corner(8.dp)
     Row(
         Modifier.fillMaxWidth().padding(start = (depth * 15).dp).clip(shape)
             .background(if (selected) Ts.accent.copy(alpha = 0.16f) else Ts.card)
@@ -441,7 +440,7 @@ private fun LocationBar(
 private fun PreviewBar(name: String, depth: Int) {
     val accent = Ts.accent
     Row(
-        Modifier.fillMaxWidth().padding(start = (depth * 15).dp).clip(RoundedCornerShape(8.dp)).background(accent.copy(alpha = 0.08f))
+        Modifier.fillMaxWidth().padding(start = (depth * 15).dp).clip(TsShape.corner(8.dp)).background(accent.copy(alpha = 0.08f))
             .drawBehind {
                 drawRoundRect(
                     accent, cornerRadius = androidx.compose.ui.geometry.CornerRadius(8.dp.toPx()),

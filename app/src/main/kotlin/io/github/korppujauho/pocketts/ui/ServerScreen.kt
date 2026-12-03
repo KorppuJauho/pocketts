@@ -37,7 +37,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -269,15 +268,15 @@ fun ServerScreen(
     val favouritesMenu: @Composable () -> Unit = {
         androidx.compose.material3.DropdownMenu(
             serversMenu, onDismissRequest = { serversMenu = false },
-            shape = RoundedCornerShape(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
+            shape = TsShape.corner(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
             border = androidx.compose.foundation.BorderStroke(1.dp, Pop.edge),
         ) {
             // By folder, in the connect screen's look: each folder a panel under its name, each favourite a
             // row in it (the one we're on is marked, and isn't to be tapped)
             for ((folder, inFolder) in io.github.korppujauho.pocketts.Favorites.byFolder(favorites)) {
                 Column(
-                    Modifier.padding(horizontal = 10.dp, vertical = 5.dp).width(264.dp).clip(RoundedCornerShape(10.dp))
-                        .background(Ts.panel).border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)),
+                    Modifier.padding(horizontal = 10.dp, vertical = 5.dp).width(264.dp).clip(TsShape.corner(10.dp))
+                        .background(Ts.panel).border(1.dp, Ts.hairline, TsShape.corner(10.dp)),
                 ) {
                     Text(
                         folderName(folder), color = Ts.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
@@ -289,8 +288,8 @@ fun ServerScreen(
                         for (f in inFolder) {
                             val here = io.github.korppujauho.pocketts.Favorites.same(f.address, state.address)
                             Row(
-                                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Ts.card)
-                                    .border(1.dp, if (here) Ts.green.copy(alpha = 0.6f) else Ts.boxBorder, RoundedCornerShape(8.dp))
+                                Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).background(Ts.card)
+                                    .border(1.dp, if (here) Ts.green.copy(alpha = 0.6f) else Ts.boxBorder, TsShape.corner(8.dp))
                                     .clickable(enabled = !here, role = androidx.compose.ui.semantics.Role.Button) {
                                         serversMenu = false
                                         actions.switchTo(f)
@@ -438,7 +437,7 @@ fun ServerScreen(
     Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
         if (lightOn) {
             // On top of everything (zIndex), and it takes no taps
-            Box(Modifier.zIndex(10f).fillMaxSize().border(22.dp, Color.White, RoundedCornerShape(28.dp)))
+            Box(Modifier.zIndex(10f).fillMaxSize().border(22.dp, Color.White, TsShape.corner(28.dp)))
         }
         if (short) Row(Modifier.fillMaxSize()) {
             SideColumn(
@@ -543,7 +542,7 @@ fun ServerScreen(
         ) {
             TsField(pw, { pw = it }, stringResource(R.string.channel_password), password = true)
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { keep = !keep },
+                Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).clickable { keep = !keep },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -746,7 +745,7 @@ private fun SideColumn(
                 more, onDismissRequest = { more = false },
                 // Beside the column, so the talk and microphone buttons above it stay in sight
                 offset = androidx.compose.ui.unit.DpOffset(SIDE_COLUMN - 4.dp, -SIDE_BUTTON),
-                shape = RoundedCornerShape(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
+                shape = TsShape.corner(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
                 border = androidx.compose.foundation.BorderStroke(1.dp, Pop.edge),
             ) {
                 @Composable
@@ -770,15 +769,15 @@ private fun SideColumn(
 @Composable
 private fun ViewSwitch(view: View, unread: Boolean, compact: Boolean = false, onView: (View) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Ts.card)
-            .border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)).padding(if (compact) 3.dp else 4.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(10.dp)).background(Ts.card)
+            .border(1.dp, Ts.hairline, TsShape.corner(10.dp)).padding(if (compact) 3.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         for ((v, label) in listOf(View.CHANNELS to stringResource(R.string.view_channels), View.CHAT to stringResource(R.string.chat))) {
             val active = v == view
             val unreadLabel = if (v == View.CHAT && unread && !active) stringResource(R.string.a11y_unread) else null
             Row(
-                Modifier.weight(1f).clip(RoundedCornerShape(7.dp)).background(if (active) Ts.selected else Color.Transparent)
+                Modifier.weight(1f).clip(TsShape.corner(7.dp)).background(if (active) Ts.selected else Color.Transparent)
                     .selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { onView(v) }
                     .then(if (unreadLabel != null) Modifier.semantics { stateDescription = unreadLabel } else Modifier)
                     .padding(vertical = if (compact) 5.dp else 8.dp),
