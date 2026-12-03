@@ -27,6 +27,8 @@ class MicSender(
     }
 
     @Volatile var pttHeld = false
+    /** A hardware talk button's click, left out of what's sent ([Session.setPtt]). */
+    val clickSkip = ClickSkip()
     /** Whisper held: what goes out is whispered, whatever the activation. */
     @Volatile var whisperHeld = false
     /** Microphone off: nothing is recorded (the phone's microphone indicator goes away too). */
@@ -174,6 +176,7 @@ class MicSender(
                 }
                 if (go) {
                     if (!sending) { sending = true; sentWhisper = whisper; onTalking(true, whisper) }
+                    clickSkip.apply(pcm)
                     encoder.encode(pcm) { send(it, whisper) }
                 } else if (sending) {
                     sending = false

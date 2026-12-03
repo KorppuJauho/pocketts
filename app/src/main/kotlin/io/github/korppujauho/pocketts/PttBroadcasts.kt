@@ -48,7 +48,7 @@ object PttBroadcasts {
                 if (s.voice.debugLog) AppLog.log("Talk button broadcast: ${intent.action}")
                 if (!acting(s)) return
                 when (intent.action) {
-                    in DOWN -> { talking = true; Session.setPtt(true) }
+                    in DOWN -> { talking = true; Session.setPtt(true, button = true) }
                     in UP -> { talking = false; Session.setPtt(false) }
                 }
             }

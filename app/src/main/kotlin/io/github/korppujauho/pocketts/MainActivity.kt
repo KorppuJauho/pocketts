@@ -122,7 +122,7 @@ class MainActivity : ComponentActivity() {
             s.voice.activation == VoiceSettings.Activation.PTT
         ) {
             when (event.action) {
-                KeyEvent.ACTION_DOWN -> if (event.repeatCount == 0) Session.setPtt(true)
+                KeyEvent.ACTION_DOWN -> if (event.repeatCount == 0) Session.setPtt(true, button = true)
                 KeyEvent.ACTION_UP -> Session.setPtt(false)
             }
             return true
