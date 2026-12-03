@@ -126,7 +126,70 @@ fun ConnectScreen(
         actions.setConnectHidden(to)
     }
 
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
+    val favouriteList = @Composable {
+        FavouriteFolders(
+            folders, shut, actions,
+            onToggle = { folder ->
+                shut = if (folder in shut) shut - folder else shut + folder
+                actions.setFolded(shut)
+            },
+            onRename = { renaming = it }, onEdit = { editing = it },
+        )
+    }
+    // A short screen (a phone turned sideways, a network radio's): the favourites, the connect form and the community
+    // servers are three tabs in one row with the settings gear, each with the whole height below it. The favourites'
+    // tab is there when there are some, and comes first then.
+    val tabs = buildList { if (folders.isNotEmpty()) add(ShortTab.FAVOURITES); add(ShortTab.CONNECT); add(ShortTab.COMMUNITY) }
+    var shortTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(tabs.first()) }
+    if (shortTab !in tabs) shortTab = tabs.first()
+    if (isShortScreen()) Column(
+        Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding().padding(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            ShortTabs(tabs, shortTab, Modifier.weight(1f)) { shortTab = it }
+            if (settingsActions != null) SettingsGear { settings = true }
+        }
+        error?.let { WarningBanner(it, onDismissError, inset = 0.dp) }
+        androidx.compose.runtime.key(shortTab) {
+            Column(
+                Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                val panel = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.panel)
+                    .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)).padding(12.dp)
+                when (shortTab) {
+                    ShortTab.FAVOURITES -> favouriteList()
+                    ShortTab.CONNECT -> Column(panel, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // Side by side in pairs: the form fits the height with little scrolling
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TsField(nick, { nick = it }, stringResource(R.string.nickname), Modifier.weight(1f))
+                            TsField(addr, { addr = it }, stringResource(R.string.server_address), Modifier.weight(1f), placeholder = "ts.example.com", keyboard = KeyboardType.Uri)
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            TsField(pw, { pw = it }, stringResource(R.string.server_password), Modifier.weight(1f), password = true, imeAction = ImeAction.Go)
+                            if (identities.size > 1) Box(Modifier.weight(1f)) {
+                                IdentityChoice(identities, identity) { key ->
+                                    identity = key
+                                    identities.firstOrNull { it.key == key }?.nickname?.takeIf { it.isNotBlank() }?.let { nick = it }
+                                }
+                            }
+                        }
+                        CheckRow(stringResource(R.string.remember_password), remember) { remember = it }
+                        CheckRow(stringResource(if (known) R.string.favourites_in else R.string.favourites_save), favorite || known, enabled = !known) { favorite = it }
+                        UpdateCard()
+                        PrimaryButton(
+                            stringResource(R.string.connect), enabled = nick.isNotBlank() && addr.isNotBlank(), modifier = Modifier.fillMaxWidth(),
+                        ) { actions.connect(addr.trim(), nick.trim(), pw, remember, favorite && !known, identity) }
+                    }
+                    ShortTab.COMMUNITY -> Column(panel, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TsField(nick, { nick = it }, stringResource(R.string.nickname))
+                        CommunityServers(nick.trim()) { actions.connect(it, nick.trim(), "", false, false, identity) }
+                    }
+                }
+            }
+        }
+    } else Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
         AppHeader { if (settingsActions != null) SettingsGear { settings = true } }
         // Above the scrolling part: in view whether the connect came from a favourite or the form
         error?.let { WarningBanner(it, onDismissError, Modifier.padding(top = 15.dp)) }
@@ -134,14 +197,7 @@ fun ConnectScreen(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(15.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
-            if (folders.isNotEmpty()) FavouriteFolders(
-                folders, shut, actions,
-                onToggle = { folder ->
-                    shut = if (folder in shut) shut - folder else shut + folder
-                    actions.setFolded(shut)
-                },
-                onRename = { renaming = it }, onEdit = { editing = it },
-            )
+            if (folders.isNotEmpty()) favouriteList()
             // Connecting by address, and TeamSpeak's community servers: two pages of one panel, its switch on top, and
             // a swipe goes between them too
             val pages = androidx.compose.foundation.pager.rememberPagerState { 2 }
@@ -224,6 +280,37 @@ fun ConnectScreen(
                 renaming = null
             },
         ) { renaming = null }
+    }
+}
+
+/** The connect screen's tabs on a short screen. */
+private enum class ShortTab { FAVOURITES, CONNECT, COMMUNITY }
+
+/** The short screen's tabs, in one row as the server screen's Channels/Chat switch. */
+@Composable
+private fun ShortTabs(tabs: List<ShortTab>, selected: ShortTab, modifier: Modifier, onSelect: (ShortTab) -> Unit) {
+    Row(
+        modifier.clip(RoundedCornerShape(10.dp)).background(Ts.card).border(1.dp, Ts.hairline, RoundedCornerShape(10.dp)).padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        for (t in tabs) {
+            val active = t == selected
+            val label = stringResource(
+                when (t) {
+                    ShortTab.FAVOURITES -> R.string.favourites
+                    ShortTab.CONNECT -> R.string.connect
+                    ShortTab.COMMUNITY -> R.string.community_tab
+                }
+            )
+            Box(
+                Modifier.weight(1f).clip(RoundedCornerShape(7.dp)).background(if (active) Ts.selected else Color.Transparent)
+                    .selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { onSelect(t) }
+                    .padding(vertical = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(label, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
     }
 }
 

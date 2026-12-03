@@ -793,4 +793,6 @@
     <string name="a11y_hide_controls">скрыть кнопки</string>
     <string name="a11y_preview_bigger">увеличить превью</string>
     <string name="a11y_preview_smaller">уменьшить превью</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Ещё</string>
 </resources>

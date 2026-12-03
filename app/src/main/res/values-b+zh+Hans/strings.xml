@@ -748,4 +748,6 @@
     <string name="a11y_hide_controls">隐藏按钮</string>
     <string name="a11y_preview_bigger">放大预览</string>
     <string name="a11y_preview_smaller">缩小预览</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">更多</string>
 </resources>

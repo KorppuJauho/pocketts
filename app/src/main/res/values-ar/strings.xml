@@ -864,4 +864,6 @@
     <string name="a11y_hide_controls">إخفاء الأزرار</string>
     <string name="a11y_preview_bigger">تكبير المعاينة</string>
     <string name="a11y_preview_smaller">تصغير المعاينة</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">المزيد</string>
 </resources>

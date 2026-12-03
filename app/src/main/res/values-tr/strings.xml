@@ -763,4 +763,6 @@
     <string name="a11y_hide_controls">düğmeleri gizle</string>
     <string name="a11y_preview_bigger">önizlemeyi büyüt</string>
     <string name="a11y_preview_smaller">önizlemeyi küçült</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Daha fazla</string>
 </resources>

@@ -778,4 +778,6 @@
     <string name="a11y_hide_controls">ocultar os botões</string>
     <string name="a11y_preview_bigger">aumentar a prévia</string>
     <string name="a11y_preview_smaller">diminuir a prévia</string>
+    <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
+    <string name="more">Mais</string>
 </resources>
