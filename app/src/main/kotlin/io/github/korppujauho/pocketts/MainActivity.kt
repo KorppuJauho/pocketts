@@ -69,14 +69,30 @@ class MainActivity : ComponentActivity() {
         return b.build()
     }
 
-    /** Leaving the app while watching makes the stream a small window (Android 12 and later do it by themselves). */
-    fun updatePip() {
-        try { setPictureInPictureParams(pipParams()) } catch (e: Exception) { AppLog.log("Small window: $e") }
+    // Some devices have no small windows at all (network radios, some car units): there they're not asked for. A
+    // low-memory device turns them off though it says it has them (issue #178's radio did), and one that still refuses
+    // is asked no more while the app runs
+    private val pipSupported by lazy {
+        packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE) &&
+            !getSystemService(android.app.ActivityManager::class.java).isLowRamDevice
     }
 
-    fun enterPip() {
-        try { enterPictureInPictureMode(pipParams()) } catch (e: Exception) { AppLog.log("Small window: $e") }
+    private fun pip(ask: () -> Unit) {
+        if (!pipSupported || pipRefused) return
+        try {
+            ask()
+        } catch (e: IllegalStateException) {
+            pipRefused = true
+            AppLog.log("Small windows refused here: ${e.message}")
+        } catch (e: Exception) {
+            AppLog.log("Small window: $e")
+        }
     }
+
+    /** Leaving the app while watching makes the stream a small window (Android 12 and later do it by themselves). */
+    fun updatePip() = pip { setPictureInPictureParams(pipParams()) }
+
+    fun enterPip() = pip { enterPictureInPictureMode(pipParams()) }
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
@@ -219,6 +235,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         var current: MainActivity? = null
         private var startLogged = false // the start time is logged once a process
+        private var pipRefused = false // Android refused a small window: not asked again while the app runs
     }
 }
 
