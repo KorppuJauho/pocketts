@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Badge
@@ -76,8 +75,8 @@ internal fun IdentityList(
     about: @Composable () -> Unit = {},
 ) {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.panel)
-            .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)),
+        Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.panel)
+            .border(1.dp, Ts.hairline, TsShape.corner(12.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().background(Ts.card)
@@ -310,7 +309,7 @@ internal fun IdentityChoice(identities: List<IdentityInfo>, key: String, withDef
             shown, {}, stringResource(R.string.identity_choice), readOnly = true,
             trailing = { Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = Ts.muted) },
         )
-        Box(Modifier.matchParentSize().clip(RoundedCornerShape(12.dp)).clickable(role = Role.DropdownList) { open = true })
+        Box(Modifier.matchParentSize().clip(TsShape.corner(12.dp)).clickable(role = Role.DropdownList) { open = true })
         DropdownMenu(open, onDismissRequest = { open = false }, containerColor = Ts.card) {
             if (withDefault) DropdownMenuItem(text = { Text(defaultLabel, color = Ts.text) }, onClick = { open = false; onChoose("") })
             for (e in identities) {

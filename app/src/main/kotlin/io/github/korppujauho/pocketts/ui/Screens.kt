@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -138,7 +137,7 @@ fun WarningBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modi
         kotlinx.coroutines.delay(accessibility?.calculateRecommendedTimeoutMillis(6000, containsIcons = true, containsText = true, containsControls = true) ?: 6000)
         onDismiss()
     }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = TsShape.corner(10.dp)
     Row(
         modifier.fillMaxWidth().padding(horizontal = inset).shadow(8.dp, shape).clip(shape).background(Ts.errorBg)
             .border(1.dp, Ts.red.copy(alpha = 0.6f), shape).semantics { liveRegion = LiveRegionMode.Polite }
@@ -163,8 +162,8 @@ fun ControlButton(
     val bg = if (off) Ts.redButton else Ts.button
     val state = if (off) stringResource(R.string.a11y_off) else if (onOff) stringResource(R.string.a11y_on) else null
     Box(
-        Modifier.size(size).clip(CircleShape).background(bg)
-            .border(1.dp, if (off) Ts.redButton else Ts.buttonBorder, CircleShape)
+        Modifier.size(size).clip(TsShape.button).background(bg)
+            .border(1.dp, if (off) Ts.redButton else Ts.buttonBorder, TsShape.button)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .then(if (state != null) Modifier.semantics { stateDescription = state } else Modifier),
         contentAlignment = Alignment.Center,
@@ -206,8 +205,8 @@ private fun Modifier.pressToTalk(onHold: (Boolean) -> Unit): Modifier = pointerI
 fun PttButton(held: Boolean, size: androidx.compose.ui.unit.Dp = 48.dp, onHold: (Boolean) -> Unit) {
     val color = if (held) Ts.talking else Ts.text
     Box(
-        Modifier.size(size).clip(CircleShape).background(if (held) Ts.talking.copy(alpha = 0.2f) else Ts.button)
-            .border(1.dp, if (held) Ts.talking else Ts.buttonBorder, CircleShape).holdToTalk(held, stringResource(R.string.hold_to_talk), onHold = onHold),
+        Modifier.size(size).clip(TsShape.button).background(if (held) Ts.talking.copy(alpha = 0.2f) else Ts.button)
+            .border(1.dp, if (held) Ts.talking else Ts.buttonBorder, TsShape.button).holdToTalk(held, stringResource(R.string.hold_to_talk), onHold = onHold),
         contentAlignment = Alignment.Center,
     ) {
         Icon(Icons.Filled.RecordVoiceOver, contentDescription = null, tint = color, modifier = Modifier.upright())
@@ -218,8 +217,8 @@ fun PttButton(held: Boolean, size: androidx.compose.ui.unit.Dp = 48.dp, onHold: 
 @Composable
 fun WhisperButton(held: Boolean, size: androidx.compose.ui.unit.Dp = 48.dp, onHold: (Boolean) -> Unit) {
     Box(
-        Modifier.size(size).clip(CircleShape).background(if (held) Ts.whisper.copy(alpha = 0.25f) else Ts.button)
-            .border(1.dp, if (held) Ts.whisper else Ts.whisper.copy(alpha = 0.5f), CircleShape)
+        Modifier.size(size).clip(TsShape.button).background(if (held) Ts.whisper.copy(alpha = 0.25f) else Ts.button)
+            .border(1.dp, if (held) Ts.whisper else Ts.whisper.copy(alpha = 0.5f), TsShape.button)
             .holdToTalk(held, stringResource(R.string.hold_to_whisper), whisper = true, onHold = onHold),
         contentAlignment = Alignment.Center,
     ) {
@@ -237,8 +236,8 @@ fun WhisperStrip(incoming: () -> List<String>, list: List<String>, onList: () ->
     val whisperers = incoming()
     if (whisperers.isEmpty() && list.isEmpty()) return
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.whisper.copy(alpha = 0.1f))
-            .border(1.dp, Ts.whisper.copy(alpha = 0.35f), RoundedCornerShape(12.dp)),
+        Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.whisper.copy(alpha = 0.1f))
+            .border(1.dp, Ts.whisper.copy(alpha = 0.35f), TsShape.corner(12.dp)),
     ) {
         for (name in whisperers) {
             Text(
@@ -267,9 +266,9 @@ fun WhisperStrip(incoming: () -> List<String>, list: List<String>, onList: () ->
 fun FloatingPtt(held: Boolean, onHold: (Boolean) -> Unit, modifier: Modifier = Modifier, small: Boolean = false) {
     val size = (if (small) 48.dp else 60.dp) + if (held) 6.dp else 0.dp
     Box(
-        modifier.size(size).shadow(10.dp, CircleShape).clip(CircleShape)
+        modifier.size(size).shadow(10.dp, TsShape.button).clip(TsShape.button)
             .background(if (held) Ts.talkHeld else Ts.talkButton)
-            .border(1.dp, if (held) Ts.talking else Ts.talkButtonBorder, CircleShape).holdToTalk(held, stringResource(R.string.hold_to_talk), onHold = onHold),
+            .border(1.dp, if (held) Ts.talking else Ts.talkButtonBorder, TsShape.button).holdToTalk(held, stringResource(R.string.hold_to_talk), onHold = onHold),
         contentAlignment = Alignment.Center,
     ) {
         // The same icon as the push-to-talk button in the bar: the microphone there means muting
@@ -290,8 +289,8 @@ fun ControlsBar(
     androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr,
 ) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.card)
-            .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)).padding(12.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.card)
+            .border(1.dp, Ts.hairline, TsShape.corner(12.dp)).padding(12.dp),
         horizontalArrangement = Arrangement.SpaceAround,
     ) {
         ControlButton(if (micOff) Icons.Filled.MicOff else Icons.Filled.Mic, stringResource(R.string.microphone), off = micOff, onOff = true, onClick = onMic)
@@ -302,8 +301,8 @@ fun ControlsBar(
         if (onShare != null) {
             val shareState = stringResource(if (sharing) R.string.a11y_on else R.string.a11y_off)
             Box(
-                Modifier.size(48.dp).clip(CircleShape).background(if (sharing) Ts.share else Ts.button)
-                    .border(1.dp, if (sharing) Ts.share else Ts.buttonBorder, CircleShape).clickable(role = Role.Button, onClick = onShare)
+                Modifier.size(48.dp).clip(TsShape.button).background(if (sharing) Ts.share else Ts.button)
+                    .border(1.dp, if (sharing) Ts.share else Ts.buttonBorder, TsShape.button).clickable(role = Role.Button, onClick = onShare)
                     .semantics { stateDescription = shareState },
                 contentAlignment = Alignment.Center,
             ) {
@@ -325,8 +324,8 @@ fun Panel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier.clip(RoundedCornerShape(12.dp)).background(Ts.panel)
-            .border(1.dp, Ts.hairline, RoundedCornerShape(12.dp)),
+        modifier.clip(TsShape.corner(12.dp)).background(Ts.panel)
+            .border(1.dp, Ts.hairline, TsShape.corner(12.dp)),
     ) {
         Row(
             Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = if (compact) 12.dp else 16.dp, vertical = if (compact) 8.dp else 14.dp),
@@ -374,7 +373,7 @@ fun TsField(
             focusedTextColor = Ts.bright, unfocusedTextColor = Ts.bright,
             focusedLabelColor = Ts.accent, unfocusedLabelColor = Ts.muted, cursorColor = Ts.accent,
         ),
-        shape = RoundedCornerShape(12.dp),
+        shape = TsShape.corner(12.dp),
         modifier = modifier.fillMaxWidth(),
     )
 }
@@ -383,7 +382,7 @@ fun TsField(
 @Composable
 fun PrimaryButton(text: String, enabled: Boolean = true, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
-        modifier.clip(RoundedCornerShape(8.dp)).background(if (enabled) Ts.accentFill else Ts.accentFill.copy(alpha = 0.4f))
+        modifier.clip(TsShape.corner(8.dp)).background(if (enabled) Ts.accentFill else Ts.accentFill.copy(alpha = 0.4f))
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(horizontal = 18.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -394,8 +393,8 @@ fun PrimaryButton(text: String, enabled: Boolean = true, modifier: Modifier = Mo
 @Composable
 fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
-        modifier.clip(RoundedCornerShape(6.dp)).background(Ts.card)
-            .border(1.dp, Ts.boxBorder, RoundedCornerShape(6.dp))
+        modifier.clip(TsShape.corner(6.dp)).background(Ts.card)
+            .border(1.dp, Ts.boxBorder, TsShape.corner(6.dp))
             .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {

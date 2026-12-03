@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.HeadsetOff
 import androidx.compose.material.icons.filled.Lock
@@ -121,7 +120,7 @@ private fun ChannelBox(
 ) {
     val ch = item.node.channel
     val own = ch.id == ctx.ownChannel
-    val shape = RoundedCornerShape(8.dp)
+    val shape = TsShape.corner(8.dp)
     var box = Modifier.fillMaxWidth()
     if (item.depth > 0) {
         box = box.padding(start = (item.depth * 15).dp)
@@ -352,7 +351,7 @@ fun Avatar(talking: Boolean, size: Int = 24) {
 fun Tag(text: String, color: Color, bg: Color, border: Color) {
     Text(
         text, color = color, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-        modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(bg)
-            .border(1.dp, border, RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
+        modifier = Modifier.clip(TsShape.corner(4.dp)).background(bg)
+            .border(1.dp, border, TsShape.corner(4.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
     )
 }

@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
@@ -230,7 +229,7 @@ fun FileBrowser(
         BackHandler { if (path != "/") up() else onDismiss() }
         Column(
             Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(8.dp)
-                .clip(RoundedCornerShape(12.dp)).background(Ts.panel),
+                .clip(TsShape.corner(12.dp)).background(Ts.panel),
         ) {
             Row(Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -239,11 +238,11 @@ fun FileBrowser(
                 }
                 Icon(
                     Icons.Rounded.Refresh, contentDescription = stringResource(R.string.files_refresh), tint = Ts.muted,
-                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { reload++ }.padding(6.dp),
+                    modifier = Modifier.clip(TsShape.corner(6.dp)).clickable { reload++ }.padding(6.dp),
                 )
                 Icon(
                     Icons.Filled.Close, contentDescription = stringResource(R.string.close), tint = Ts.muted,
-                    modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onDismiss).padding(6.dp),
+                    modifier = Modifier.clip(TsShape.corner(6.dp)).clickable(onClick = onDismiss).padding(6.dp),
                 )
             }
             // Where we are; the arrow goes up a folder
@@ -251,7 +250,7 @@ fun FileBrowser(
                 if (path != "/") {
                     Icon(
                         Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.files_up), tint = Ts.text,
-                        modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable { up() }.padding(8.dp),
+                        modifier = Modifier.clip(TsShape.corner(6.dp)).clickable { up() }.padding(8.dp),
                     )
                 } else {
                     Spacer(Modifier.width(8.dp))
@@ -394,7 +393,7 @@ private fun NameDialog(title: String, icon: ImageVector, start: String, action: 
 private fun BarButton(icon: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) {
     Icon(
         icon, contentDescription = label, tint = if (enabled) Ts.text else Ts.muted.copy(alpha = 0.4f),
-        modifier = Modifier.clip(RoundedCornerShape(6.dp)).clickable(enabled = enabled, onClick = onClick).padding(8.dp),
+        modifier = Modifier.clip(TsShape.corner(6.dp)).clickable(enabled = enabled, onClick = onClick).padding(8.dp),
     )
 }
 

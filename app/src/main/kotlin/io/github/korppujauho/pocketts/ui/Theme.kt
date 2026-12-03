@@ -12,6 +12,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 
 /**
  * The app's colours, one set per theme. The defaults are WebTS's, so the app looks like the web client. Screens take
@@ -85,7 +86,39 @@ data class TsColors(
     val watch: Color = Color(0xFF15803D), // dark enough for WATCH's white letters
 
     val pop: PopColors = PopColors(),
+    /** A light theme: Android's own parts (switches, text boxes) and the status bar's icons are drawn for it. */
+    val light: Boolean = false,
 )
+
+/**
+ * The app's shapes, one set per theme: its corners, its round buttons and its pills. The screens are drawn with
+ * today's corner sizes, and a theme turns each into its own ([radius]: square corners turn them all to 0); today's
+ * theme keeps them as they are.
+ */
+@Immutable
+class TsShapes(
+    private val radius: (androidx.compose.ui.unit.Dp) -> androidx.compose.ui.unit.Dp = { it },
+    /** Round controls: the microphone, sound, talk, whisper and share buttons. Pictures of people stay round. */
+    val button: androidx.compose.ui.graphics.Shape = androidx.compose.foundation.shape.CircleShape,
+    /** Ends fully rounded: pill buttons and labels. */
+    val pill: androidx.compose.ui.graphics.Shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
+) {
+    private val made = HashMap<androidx.compose.ui.unit.Dp, androidx.compose.ui.graphics.Shape>()
+
+    /** The corners the screens draw as [radius], in this theme. */
+    fun corner(radius: androidx.compose.ui.unit.Dp): androidx.compose.ui.graphics.Shape =
+        made.getOrPut(radius) { androidx.compose.foundation.shape.RoundedCornerShape(this.radius(radius)) }
+
+    /** Only the top corners as [radius] (a sheet rising from the bottom), in this theme. */
+    fun top(radius: androidx.compose.ui.unit.Dp): androidx.compose.ui.graphics.Shape =
+        androidx.compose.foundation.shape.RoundedCornerShape(topStart = this.radius(radius), topEnd = this.radius(radius))
+}
+
+val LocalTsShapes = staticCompositionLocalOf { TsShapes() }
+
+/** The current theme's shapes. */
+val TsShape: TsShapes
+    @Composable @ReadOnlyComposable get() = LocalTsShapes.current
 
 /** The popups' own colours: a card a little lighter than the page, fading down, with a faint edge. */
 @Immutable
@@ -110,8 +143,9 @@ val Pop: PopColors
     @Composable @ReadOnlyComposable get() = LocalTsColors.current.pop
 
 @Composable
-fun PocketTsTheme(colors: TsColors = TsColors(), content: @Composable () -> Unit) {
-    val scheme = darkColorScheme(
+fun PocketTsTheme(colors: TsColors = TsColors(), shapes: TsShapes = TsShapes(), content: @Composable () -> Unit) {
+    val base = if (colors.light) androidx.compose.material3.lightColorScheme() else darkColorScheme()
+    val scheme = base.copy(
         primary = colors.accent,
         onPrimary = colors.onFill,
         secondary = colors.talking,
@@ -126,7 +160,17 @@ fun PocketTsTheme(colors: TsColors = TsColors(), content: @Composable () -> Unit
         outline = colors.buttonBorder,
         error = colors.red,
     )
-    CompositionLocalProvider(LocalTsColors provides colors) {
+    // The window under the app (seen before it draws) and the status and navigation bars' icons follow the theme
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) androidx.compose.runtime.SideEffect {
+        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(colors.page.toArgb()))
+        androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = colors.light
+            isAppearanceLightNavigationBars = colors.light
+        }
+    }
+    CompositionLocalProvider(LocalTsColors provides colors, LocalTsShapes provides shapes) {
         MaterialTheme(colorScheme = scheme) {
             Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
         }

@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -65,7 +64,7 @@ fun TsDialog(
     // scrolled into view, and the window moved with it). With the keyboard up the card sits at the top, so a change in
     // the keyboard's height doesn't move it either.
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        val shape = RoundedCornerShape(24.dp)
+        val shape = TsShape.corner(24.dp)
         val keyboard = WindowInsets.ime.getBottom(LocalDensity.current) > 0
         Box(
             // A tap beside the card closes it, as it did when the window was only the card
@@ -113,7 +112,7 @@ fun TsDialog(
 @Composable
 fun IconBadge(icon: ImageVector, tint: Color = Ts.accent, size: Int = 44) {
     Box(
-        Modifier.size(size.dp).clip(RoundedCornerShape((size / 3).dp)).background(tint.copy(alpha = 0.16f)),
+        Modifier.size(size.dp).clip(TsShape.corner((size / 3).dp)).background(tint.copy(alpha = 0.16f)),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size((size * 0.55f).dp))
@@ -125,7 +124,7 @@ enum class PillKind { PRIMARY, SECONDARY, DANGER, DANGER_TEXT }
 /** A popup's button: a pill, filled for the main action, outlined for the rest, red for removing things. */
 @Composable
 fun PillButton(text: String, kind: PillKind = PillKind.SECONDARY, enabled: Boolean = true, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(22.dp)
+    val shape = TsShape.corner(22.dp)
     val (bg, fg) = when (kind) {
         PillKind.PRIMARY -> Ts.accentFill to Ts.onFill
         PillKind.SECONDARY -> Ts.pill to Ts.text
@@ -146,7 +145,7 @@ fun PillButton(text: String, kind: PillKind = PillKind.SECONDARY, enabled: Boole
 @Composable
 fun PopCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(16.dp))
+        modifier.fillMaxWidth().clip(TsShape.corner(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.corner(16.dp))
             .padding(horizontal = 16.dp, vertical = 12.dp),
         content = content,
     )
@@ -157,8 +156,8 @@ fun PopCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -
 fun ActionTile(icon: ImageVector, label: String, modifier: Modifier = Modifier, tint: Color = Ts.accent, selected: Boolean = false, onClick: () -> Unit) {
     // [selected]: on (such as on the whisper list), in its colour
     Column(
-        modifier.height(76.dp).clip(RoundedCornerShape(18.dp)).background(if (selected) tint.copy(alpha = 0.16f) else Pop.field)
-            .border(1.dp, if (selected) tint else Ts.groupBorder, RoundedCornerShape(18.dp))
+        modifier.height(76.dp).clip(TsShape.corner(18.dp)).background(if (selected) tint.copy(alpha = 0.16f) else Pop.field)
+            .border(1.dp, if (selected) tint else Ts.groupBorder, TsShape.corner(18.dp))
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,

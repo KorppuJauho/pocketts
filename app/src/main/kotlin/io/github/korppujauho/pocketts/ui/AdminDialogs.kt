@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
@@ -84,7 +83,7 @@ fun MoveDialog(
             for ((channel, depth) in rows) {
                 val here = channel.id == person.channel
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(enabled = !here) { onMove(channel.id) }
+                    Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).clickable(enabled = !here) { onMove(channel.id) }
                         .padding(start = (8 + depth * 16).dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -147,7 +146,7 @@ private val BAN_TIMES = listOf(
 @Composable
 private fun Choice(text: String, selected: Boolean, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = 6.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).clickable(onClick = onClick).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -247,7 +246,7 @@ private fun SectionLabel(text: String) =
 /** The rows of one kind of group, together in a box as the popups' other boxes. */
 @Composable
 private fun GroupCard(content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(16.dp)),
+    Modifier.fillMaxWidth().clip(TsShape.corner(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.corner(16.dp)),
     content = content,
 )
 
@@ -268,7 +267,7 @@ private fun GroupRow(
             .alpha(if (enabled) 1f else 0.45f),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Pop.field), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(28.dp).clip(TsShape.corner(8.dp)).background(Pop.field), contentAlignment = Alignment.Center) {
             if (g.iconId > 0) TsIcon(g.iconId, server, 18.dp)
             else Icon(Icons.Outlined.Shield, contentDescription = null, tint = Ts.faint, modifier = Modifier.size(16.dp))
         }

@@ -40,7 +40,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -98,7 +97,7 @@ fun PersonSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss, containerColor = Pop.bottom,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), dragHandle = { SheetHandle() },
+        shape = TsShape.top(28.dp), dragHandle = { SheetHandle() },
         // Open all the way (with the admin row it's taller than half the screen)
         sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
     ) {
@@ -182,7 +181,7 @@ fun PersonSheet(
 private fun Chip(text: String, color: Color) {
     Text(
         text, color = color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
-        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(color.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 3.dp),
+        modifier = Modifier.clip(TsShape.corner(8.dp)).background(color.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }
 
@@ -190,7 +189,7 @@ private fun Chip(text: String, color: Color) {
 fun ValueBadge(text: String) {
     Text(
         ltr(text), color = Ts.text, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(Ts.accent.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
+        modifier = Modifier.clip(TsShape.corner(8.dp)).background(Ts.accent.copy(alpha = 0.16f)).padding(horizontal = 8.dp, vertical = 3.dp),
     )
 }
 
@@ -225,8 +224,8 @@ fun PokeCards(pokes: List<Chat.Poke>, onDismiss: (Long) -> Unit, modifier: Modif
     Column(modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (p in pokes) {
             Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Ts.card)
-                    .border(1.dp, Ts.accent.copy(alpha = 0.6f), RoundedCornerShape(10.dp)).padding(14.dp),
+                Modifier.fillMaxWidth().clip(TsShape.corner(10.dp)).background(Ts.card)
+                    .border(1.dp, Ts.accent.copy(alpha = 0.6f), TsShape.corner(10.dp)).padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(stringResource(R.string.poked_you, p.fromName), color = Ts.title, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
@@ -265,7 +264,7 @@ fun ServerInfoDialog(state: Session.UiState, onDismiss: () -> Unit, onPrivilegeK
                     val link = v["virtualserver_hostbanner_url"].orEmpty().takeIf { it.startsWith("https://", ignoreCase = true) }
                     coil3.compose.AsyncImage(
                         banner, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
-                        modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(RoundedCornerShape(10.dp))
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(TsShape.corner(10.dp))
                             .then(if (link != null) Modifier.clickable { uri.openUri(link) } else Modifier),
                     )
                 }
@@ -289,8 +288,8 @@ fun ServerInfoDialog(state: Session.UiState, onDismiss: () -> Unit, onPrivilegeK
                 }
                 // The numbers side by side in one box, each over what it is
                 Row(
-                    Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).clip(RoundedCornerShape(14.dp)).background(Pop.field)
-                        .border(1.dp, Ts.groupBorder, RoundedCornerShape(14.dp)),
+                    Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min).clip(TsShape.corner(14.dp)).background(Pop.field)
+                        .border(1.dp, Ts.groupBorder, TsShape.corner(14.dp)),
                 ) {
                     stats.forEachIndexed { i, (k, value) ->
                         if (i > 0) Box(Modifier.width(1.dp).fillMaxHeight().background(Ts.hairline))
@@ -428,7 +427,7 @@ fun ChannelInfoDialog(
 @Composable
 internal fun InfoChip(text: String?, icon: androidx.compose.ui.graphics.vector.ImageVector? = null, label: String? = null) {
     Row(
-        Modifier.clip(RoundedCornerShape(50)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(50))
+        Modifier.clip(TsShape.pill).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.pill)
             .then(if (label != null) Modifier.semantics(mergeDescendants = true) { contentDescription = listOfNotNull(label, text).joinToString(": ") } else Modifier)
             .heightIn(min = 30.dp).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -441,7 +440,7 @@ internal fun InfoChip(text: String?, icon: androidx.compose.ui.graphics.vector.I
 /** A box of action rows, as the Groups window's boxes. */
 @Composable
 internal fun ActionCard(content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(16.dp)),
+    Modifier.fillMaxWidth().clip(TsShape.corner(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.corner(16.dp)),
     content = content,
 )
 
@@ -460,7 +459,7 @@ internal fun ActionRow(
             .padding(start = 14.dp, end = 10.dp).heightIn(min = 50.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(tint.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(28.dp).clip(TsShape.corner(8.dp)).background(tint.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
             androidx.compose.material3.Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
         }
         Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
@@ -476,7 +475,7 @@ internal fun ActionRow(
 
 @Composable
 private fun InfoBox(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Pop.field).padding(horizontal = 14.dp, vertical = 10.dp)) {
+    Column(modifier.fillMaxWidth().clip(TsShape.corner(14.dp)).background(Pop.field).padding(horizontal = 14.dp, vertical = 10.dp)) {
         content()
     }
 }
@@ -573,7 +572,7 @@ fun WhisperListDialog(entries: List<Pair<String, () -> Unit>>, onClear: () -> Un
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             for ((name, remove) in entries) {
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Pop.field).padding(start = 14.dp),
+                    Modifier.fillMaxWidth().clip(TsShape.corner(14.dp)).background(Pop.field).padding(start = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(name, color = Ts.text, fontSize = 15.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.weight(1f))

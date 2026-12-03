@@ -33,7 +33,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PictureInPicture
 import androidx.compose.material.icons.filled.PictureInPictureAlt
@@ -86,7 +85,7 @@ import io.github.korppujauho.pocketts.R
 fun WatchButton(onClick: () -> Unit) {
     Text(
         stringResource(R.string.stream_watch), color = Ts.onFill, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-        modifier = Modifier.clip(RoundedCornerShape(4.dp)).background(Ts.watch).clickable(role = Role.Button, onClick = onClick)
+        modifier = Modifier.clip(TsShape.corner(4.dp)).background(Ts.watch).clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 4.dp),
     )
 }
@@ -291,8 +290,8 @@ fun WatchCard(
         return
     }
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.accent.copy(alpha = 0.12f))
-            .border(1.dp, Ts.accent.copy(alpha = 0.8f), RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.accent.copy(alpha = 0.12f))
+            .border(1.dp, Ts.accent.copy(alpha = 0.8f), TsShape.corner(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         val screen = LocalConfiguration.current.screenHeightDp.toFloat()
@@ -304,8 +303,8 @@ fun WatchCard(
             val currentHeight by androidx.compose.runtime.rememberUpdatedState(height)
             Column {
                 Box(
-                    Modifier.fillMaxWidth().height(height.dp).clip(RoundedCornerShape(8.dp)).background(Color.Black)
-                        .border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(8.dp)),
+                    Modifier.fillMaxWidth().height(height.dp).clip(TsShape.corner(8.dp)).background(Color.Black)
+                        .border(1.dp, Color(0x26FFFFFF), TsShape.corner(8.dp)),
                 ) {
                     if (video != null && !full) {
                         VideoView(video, egl, Modifier.fillMaxSize(), onSize = { w, h -> aspect = w.toFloat() / h; StreamSize.set(w, h) })
@@ -313,7 +312,7 @@ fun WatchCard(
                     if (state.watchStatus.isNotEmpty()) {
                         Text(
                             state.watchStatus, color = Color.White, fontSize = 14.sp,
-                            modifier = Modifier.align(Alignment.Center).clip(RoundedCornerShape(8.dp)).background(Color(0x99000000))
+                            modifier = Modifier.align(Alignment.Center).clip(TsShape.corner(8.dp)).background(Color(0x99000000))
                                 .padding(horizontal = 14.dp, vertical = 8.dp),
                         )
                     }
@@ -402,8 +401,8 @@ private fun MiniPlayer(state: StreamEngine.State, video: VideoTrack?, egl: EglBa
         properties = androidx.compose.ui.window.PopupProperties(focusable = false),
     ) {
         Box(
-            Modifier.size(width.dp, height.dp).clip(RoundedCornerShape(10.dp)).background(Color.Black)
-                .border(2.dp, Ts.accent, RoundedCornerShape(10.dp))
+            Modifier.size(width.dp, height.dp).clip(TsShape.corner(10.dp)).background(Color.Black)
+                .border(2.dp, Ts.accent, TsShape.corner(10.dp))
                 .semantics { contentDescription = label }
                 .pointerInput(Unit) {
                     detectDragGestures { change, drag ->
@@ -456,7 +455,7 @@ private fun ThinSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifi
         state = state, onValueChange = onChange, modifier = modifier,
         thumb = { Box(Modifier.size(14.dp).clip(CircleShape).background(Color.White)) },
         track = { s ->
-            Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0x40FFFFFF))) {
+            Box(Modifier.fillMaxWidth().height(4.dp).clip(TsShape.corner(2.dp)).background(Color(0x40FFFFFF))) {
                 Box(Modifier.fillMaxWidth(s.value.coerceIn(0f, 1f)).height(4.dp).background(Ts.accent))
             }
         },
@@ -552,7 +551,7 @@ fun ShareDialog(
             @Composable
             fun SoundChoice(label: String, on: Boolean, desc: String, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(enabled = enabled) { onChange(!on) },
+                    Modifier.fillMaxWidth().clip(TsShape.corner(8.dp)).clickable(enabled = enabled) { onChange(!on) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
@@ -610,14 +609,14 @@ fun ShareDialog(
 @Composable
 internal fun Segments(options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(14.dp)).padding(4.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(14.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.corner(14.dp)).padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp),
     ) {
         options.forEachIndexed { i, o ->
             Text(
                 o, color = if (i == selected) Ts.onFill else Ts.muted, fontWeight = FontWeight.SemiBold, fontSize = 13.sp,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                modifier = Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(if (i == selected) Ts.accent.copy(alpha = 0.9f) else Color.Transparent)
+                modifier = Modifier.weight(1f).clip(TsShape.corner(10.dp)).background(if (i == selected) Ts.accent.copy(alpha = 0.9f) else Color.Transparent)
                     .clickable { onSelect(i) }.padding(vertical = 9.dp),
             )
         }
@@ -684,7 +683,7 @@ fun ShareBar(
     fun Preview(modifier: Modifier) {
         if (track == null) return
         val controls = big && touch
-        Box(modifier.clip(RoundedCornerShape(8.dp)).background(Color.Black).border(1.dp, Color(0x26FFFFFF), RoundedCornerShape(8.dp))) {
+        Box(modifier.clip(TsShape.corner(8.dp)).background(Color.Black).border(1.dp, Color(0x26FFFFFF), TsShape.corner(8.dp))) {
             // Small and big alike, the whole picture in its own shape (the small box already has that shape)
             PreviewVideo(track, egl, Modifier.fillMaxSize(), previewTurn, shownTurn) { w, h -> aspect = w.toFloat() / h }
             // Over the picture (a video surface doesn't take taps itself)
@@ -730,7 +729,7 @@ fun ShareBar(
                 if (zoomShown) {
                     Text(
                         "%.1f×".format(state.zoom), color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
-                        modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp).clip(RoundedCornerShape(10.dp))
+                        modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp).clip(TsShape.corner(10.dp))
                             .background(Color(0x99000000)).padding(horizontal = 10.dp, vertical = 4.dp),
                     )
                 }
@@ -800,8 +799,8 @@ fun ShareBar(
         }
         Text(
             stringResource(R.string.stop), color = Ts.redText, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1, softWrap = false,
-            modifier = Modifier.height(40.dp).clip(RoundedCornerShape(20.dp)).background(Ts.redButton.copy(alpha = 0.15f))
-                .border(1.dp, Ts.redButton, RoundedCornerShape(20.dp)).clickable(role = Role.Button, onClick = onStop)
+            modifier = Modifier.height(40.dp).clip(TsShape.corner(20.dp)).background(Ts.redButton.copy(alpha = 0.15f))
+                .border(1.dp, Ts.redButton, TsShape.corner(20.dp)).clickable(role = Role.Button, onClick = onStop)
                 .wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 18.dp),
         )
     }
@@ -818,8 +817,8 @@ fun ShareBar(
     }
 
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Ts.share.copy(alpha = 0.15f))
-            .border(1.dp, Ts.share, RoundedCornerShape(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.share.copy(alpha = 0.15f))
+            .border(1.dp, Ts.share, TsShape.corner(12.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (big) {
@@ -849,7 +848,7 @@ private fun RoundButton(
     size: androidx.compose.ui.unit.Dp = 40.dp, background: Color = Ts.button, onClick: () -> Unit,
 ) {
     Box(
-        Modifier.size(size).clip(CircleShape).background(background).border(1.dp, Ts.buttonBorder, CircleShape).clickable(role = Role.Button, onClick = onClick),
+        Modifier.size(size).clip(TsShape.button).background(background).border(1.dp, Ts.buttonBorder, TsShape.button).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(size / 2).upright())
@@ -860,7 +859,7 @@ private fun RoundButton(
 @Composable
 private fun LensButton(text: String, label: String, onClick: () -> Unit) {
     Box(
-        Modifier.size(40.dp).clip(CircleShape).background(Ts.button).border(1.dp, Ts.buttonBorder, CircleShape).clickable(role = Role.Button, onClick = onClick)
+        Modifier.size(40.dp).clip(TsShape.button).background(Ts.button).border(1.dp, Ts.buttonBorder, TsShape.button).clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {

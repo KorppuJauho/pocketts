@@ -2,6 +2,8 @@ package io.github.korppujauho.pocketts
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
 import io.github.korppujauho.pocketts.ui.Pop
 import io.github.korppujauho.pocketts.ui.PocketTsTheme
@@ -9,6 +11,8 @@ import io.github.korppujauho.pocketts.ui.PopColors
 import io.github.korppujauho.pocketts.ui.Ts
 import io.github.korppujauho.pocketts.ui.TsColors
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -45,5 +49,68 @@ class ThemeTest {
         }
         compose.waitForIdle()
         assertEquals(listOf(Color.Red, Color.Green, Color.Red, Color.Black), seen.take(4))
+    }
+
+    @Test
+    fun todaysCornersByDefault() {
+        var corner: androidx.compose.ui.graphics.Shape? = null
+        compose.setContent { PocketTsTheme { corner = io.github.korppujauho.pocketts.ui.TsShape.corner(12.dp) } }
+        compose.waitForIdle()
+        assertEquals(androidx.compose.foundation.shape.RoundedCornerShape(12.dp), corner)
+    }
+
+    @Test
+    fun squareCornersReachEveryone() {
+        // A theme with square corners and square buttons, as a classic light theme might have
+        val square = io.github.korppujauho.pocketts.ui.TsShapes(radius = { 0.dp }, button = androidx.compose.ui.graphics.RectangleShape)
+        val seen = mutableListOf<androidx.compose.ui.graphics.Shape>()
+        compose.setContent {
+            PocketTsTheme(shapes = square) {
+                seen += io.github.korppujauho.pocketts.ui.TsShape.corner(12.dp)
+                seen += io.github.korppujauho.pocketts.ui.TsShape.top(28.dp)
+                seen += io.github.korppujauho.pocketts.ui.TsShape.button
+            }
+        }
+        compose.waitForIdle()
+        assertEquals(
+            listOf(
+                androidx.compose.foundation.shape.RoundedCornerShape(0.dp),
+                androidx.compose.foundation.shape.RoundedCornerShape(topStart = 0.dp, topEnd = 0.dp),
+                androidx.compose.ui.graphics.RectangleShape,
+            ),
+            seen.take(3),
+        )
+    }
+}
+
+/** A light theme turns Android's own parts and the status bar's icons light-theme too; the window follows the page. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class LightThemeTest {
+    @get:Rule
+    val compose = androidx.compose.ui.test.junit4.createAndroidComposeRule<androidx.activity.ComponentActivity>()
+
+    private fun window() = compose.activity.window
+
+    private fun statusBarsLight() = androidx.core.view.WindowCompat.getInsetsController(window(), window().decorView).isAppearanceLightStatusBars
+
+    @Test
+    fun light() {
+        val page = Color(0xFFF4F5F7)
+        var scheme: androidx.compose.material3.ColorScheme? = null
+        compose.setContent { PocketTsTheme(TsColors(light = true, page = page)) { scheme = MaterialTheme.colorScheme } }
+        compose.waitForIdle()
+        assertTrue(statusBarsLight())
+        // Material's light defaults underneath ours: its inverse surface is dark
+        assertEquals(androidx.compose.material3.lightColorScheme().inverseSurface, scheme?.inverseSurface)
+        assertEquals(page.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
+    }
+
+    @Test
+    fun darkAsToday() {
+        compose.setContent { PocketTsTheme { } }
+        compose.waitForIdle()
+        assertFalse(statusBarsLight())
+        assertEquals(TsColors().page.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
     }
 }
