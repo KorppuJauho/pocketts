@@ -222,8 +222,6 @@
     <string name="general_floating_ptt_desc">W trybie push-to-talk na dole ekranu PocketTS jest okrągły przycisk, więc możesz mówić, przewijając czat. Przycisk nad innymi aplikacjami (poniżej) to osobne ustawienie.</string>
     <string name="general_overlay_ptt">Przycisk mówienia nad innymi aplikacjami</string>
     <string name="general_overlay_ptt_desc">W trybie push-to-talk okrągły przycisk pojawia się, gdy przechodzisz do innych aplikacji (nie w samym PocketTS). Przytrzymaj go, aby mówić, przeciągnij, aby go przesunąć. Android raz poprosi o zgodę na wyświetlanie PocketTS nad innymi aplikacjami.</string>
-    <string name="general_volume_ptt">Przyciski głośności jako push-to-talk</string>
-    <string name="general_volume_ptt_desc">W trybie push-to-talk przytrzymanie przycisku głośności włącza mówienie, gdy aplikacja jest na ekranie (zamiast zmieniać głośność).</string>
     <string name="general_headset_ptt">Przycisk słuchawek jako push-to-talk</string>
     <string name="general_headset_ptt_desc">W trybie push-to-talk naciśnij przycisk na słuchawkach, aby zacząć mówić, i naciśnij go ponownie, aby skończyć. Działa też przy wyłączonym ekranie. Gdy ta opcja jest włączona, przycisk nie odtwarza ani nie wstrzymuje muzyki.</string>
     <string name="general_call_mute">Wyciszaj podczas rozmów telefonicznych</string>
@@ -830,6 +828,17 @@
     <string name="a11y_hide_controls">ukryj przyciski</string>
     <string name="a11y_preview_bigger">powiększ podgląd</string>
     <string name="a11y_preview_smaller">zmniejsz podgląd</string>
+    <string name="talk_button">Fizyczny przycisk mówienia</string>
+    <string name="talk_button_desc">W trybie push-to-talk przytrzymanie wybranego przycisku włącza mówienie, gdy aplikacja jest na ekranie. Może to być przycisk głośności albo przycisk klawiatury, pilota lub radiotelefonu.</string>
+    <string name="talk_button_none">Brak</string>
+    <string name="talk_button_volume">Przyciski głośności</string>
+    <string name="talk_button_number">Przycisk %1$d</string>
+    <string name="talk_button_press">Naciśnij przycisk, którym chcesz mówić.</string>
+    <string name="talk_button_waiting">Czekam na przycisk…</string>
+    <string name="talk_button_headset">To przycisk słuchawek, więc zamiast tego włączono opcję przycisku słuchawek. Działa też przy wyłączonym ekranie: naciśnij raz, aby zacząć mówić, i ponownie, aby skończyć.</string>
+    <string name="talk_button_use">Użyj</string>
+    <string name="talk_button_clear">Wyczyść</string>
+    <string name="talk_button_radio">Przycisk PTT radiotelefonu działa też przy wyłączonym ekranie lub gdy inna aplikacja jest na wierzchu.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Więcej</string>
 </resources>

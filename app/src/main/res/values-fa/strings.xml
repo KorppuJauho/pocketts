@@ -221,8 +221,6 @@
     <string name="general_floating_ptt_desc">در حالت فشار برای صحبت، یک دکمه گرد پایین صفحه PocketTS می‌ماند تا هنگام پیمایش چت هم بتوانید صحبت کنید. دکمه روی برنامه‌های دیگر (پایین‌تر) تنظیم جداگانه‌ای است.</string>
     <string name="general_overlay_ptt">دکمه صحبت روی برنامه‌های دیگر</string>
     <string name="general_overlay_ptt_desc">در حالت فشار برای صحبت، وقتی به برنامه‌های دیگر می‌روید (نه در خود PocketTS) یک دکمه گرد نمایش داده می‌شود. برای صحبت نگهش دارید، برای جابه‌جایی بکشیدش. اندروید یک بار اجازه نمایش PocketTS روی برنامه‌های دیگر را می‌پرسد.</string>
-    <string name="general_volume_ptt">فشار برای صحبت با دکمه‌های صدا</string>
-    <string name="general_volume_ptt_desc">در حالت فشار برای صحبت، وقتی برنامه روی صفحه است، با نگه داشتن دکمه صدا صحبت می‌کنید (به‌جای تغییر بلندی صدا).</string>
     <string name="general_headset_ptt">فشار برای صحبت با دکمه هدست</string>
     <string name="general_headset_ptt_desc">در حالت فشار برای صحبت، دکمه هدفون را بزنید تا صحبت شروع شود و دوباره بزنید تا تمام شود. با صفحه خاموش هم کار می‌کند. تا وقتی این گزینه روشن است، این دکمه موسیقی را پخش یا متوقف نمی‌کند.</string>
     <string name="general_call_mute">بی‌صدا شدن هنگام تماس تلفنی</string>
@@ -801,6 +799,17 @@
     <string name="a11y_hide_controls">پنهان کردن دکمه‌ها</string>
     <string name="a11y_preview_bigger">بزرگ‌تر کردن پیش‌نمایش</string>
     <string name="a11y_preview_smaller">کوچک‌تر کردن پیش‌نمایش</string>
+    <string name="talk_button">دکمه فیزیکی صحبت</string>
+    <string name="talk_button_desc">در حالت فشار برای صحبت، وقتی برنامه روی صفحه است، با نگه داشتن دکمه انتخاب‌شده صحبت می‌کنید. می‌تواند دکمه صدا یا دکمه صفحه‌کلید، کنترل از راه دور یا بی‌سیم باشد.</string>
+    <string name="talk_button_none">هیچ</string>
+    <string name="talk_button_volume">دکمه‌های صدا</string>
+    <string name="talk_button_number">دکمه %1$d</string>
+    <string name="talk_button_press">دکمه‌ای را که می‌خواهید با آن صحبت کنید فشار دهید.</string>
+    <string name="talk_button_waiting">در انتظار یک دکمه…</string>
+    <string name="talk_button_headset">این دکمه هدست است، پس به‌جای آن گزینه دکمه هدست روشن شد. با صفحه خاموش هم کار می‌کند: یک بار برای شروع صحبت و دوباره برای پایان فشار دهید.</string>
+    <string name="talk_button_use">استفاده</string>
+    <string name="talk_button_clear">پاک کردن</string>
+    <string name="talk_button_radio">دکمه PTT بی‌سیم با صفحه خاموش یا وقتی برنامه دیگری جلوست هم کار می‌کند.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">بیشتر</string>
 </resources>

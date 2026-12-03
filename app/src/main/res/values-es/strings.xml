@@ -209,8 +209,6 @@
     <string name="general_floating_ptt_desc">En el modo pulsar para hablar, un botón redondo se queda en la parte inferior de la pantalla de PocketTS para que puedas hablar mientras te desplazas por el chat. El botón sobre otras apps (abajo) es un ajuste aparte.</string>
     <string name="general_overlay_ptt">Botón para hablar sobre otras apps</string>
     <string name="general_overlay_ptt_desc">En el modo pulsar para hablar, aparece un botón redondo cuando vas a otras apps (no en el propio PocketTS). Mantenlo pulsado para hablar y arrástralo para moverlo. Android pide una vez permiso para mostrar PocketTS sobre otras apps.</string>
-    <string name="general_volume_ptt">Los botones de volumen son pulsar para hablar</string>
-    <string name="general_volume_ptt_desc">En el modo pulsar para hablar, mantener pulsado un botón de volumen transmite tu voz mientras la app está en pantalla (en lugar de cambiar el volumen).</string>
     <string name="general_headset_ptt">El botón de los auriculares es pulsar para hablar</string>
     <string name="general_headset_ptt_desc">En el modo pulsar para hablar, pulsa el botón de tus auriculares para empezar a hablar y vuelve a pulsarlo para parar. Funciona también con la pantalla apagada. Mientras está activado, el botón no reproduce ni pausa música.</string>
     <string name="general_call_mute">Silenciar durante las llamadas</string>
@@ -778,6 +776,17 @@
     <string name="a11y_hide_controls">ocultar los botones</string>
     <string name="a11y_preview_bigger">agrandar la vista previa</string>
     <string name="a11y_preview_smaller">reducir la vista previa</string>
+    <string name="talk_button">Botón físico para hablar</string>
+    <string name="talk_button_desc">En el modo pulsar para hablar, mantener pulsado el botón elegido transmite tu voz mientras la app está en pantalla. Puede ser un botón de volumen o un botón de un teclado, un mando o una radio.</string>
+    <string name="talk_button_none">Ninguno</string>
+    <string name="talk_button_volume">Botones de volumen</string>
+    <string name="talk_button_number">Botón %1$d</string>
+    <string name="talk_button_press">Pulsa el botón con el que quieres hablar.</string>
+    <string name="talk_button_waiting">Esperando un botón…</string>
+    <string name="talk_button_headset">Es el botón de tus auriculares, así que se ha activado la opción del botón de los auriculares en su lugar. Funciona también con la pantalla apagada: pulsa una vez para empezar a hablar y otra para parar.</string>
+    <string name="talk_button_use">Usar</string>
+    <string name="talk_button_clear">Quitar</string>
+    <string name="talk_button_radio">El botón PTT de una radio también funciona con la pantalla apagada o con otra app delante.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Más</string>
 </resources>

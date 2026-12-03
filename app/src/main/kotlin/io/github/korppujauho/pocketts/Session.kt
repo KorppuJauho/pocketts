@@ -547,8 +547,16 @@ object Session : TsClient.Listener {
         client?.sendCommand(Commands.build("clientupdate", "client_nickname" to name))
     }
 
-    /** Push-to-talk held or let go (the button, or a volume button). */
-    fun setPtt(held: Boolean) {
+    /**
+     * Push-to-talk held or let go: an on-screen button, or a hardware one ([button]: the hardware talk button or a
+     * radio's, whose click is left out of what's sent).
+     */
+    fun setPtt(held: Boolean, button: Boolean = false) {
+        sender?.let { s ->
+            if (!held) s.clickSkip.released()
+            // Only a new press: a radio sends it twice (a key and a broadcast)
+            else if (button && !s.pttHeld) s.clickSkip.pressed()
+        }
         sender?.pttHeld = held
         if (_state.value.pttHeld != held) _state.update { it.copy(pttHeld = held) }
     }

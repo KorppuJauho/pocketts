@@ -226,8 +226,6 @@
     <string name="general_floating_ptt_desc">У режимі push-to-talk кругла кнопка лишається внизу екрана PocketTS, тож можна говорити, гортаючи чат. Кнопка поверх інших застосунків (нижче) — окреме налаштування.</string>
     <string name="general_overlay_ptt">Кнопка розмови поверх інших застосунків</string>
     <string name="general_overlay_ptt_desc">У режимі push-to-talk кругла кнопка зʼявляється, коли ви переходите в інші застосунки (не в самому PocketTS). Утримуйте її, щоб говорити, перетягуйте, щоб перемістити. Android один раз попросить дозволити PocketTS показуватися поверх інших застосунків.</string>
-    <string name="general_volume_ptt">Кнопки гучності як push-to-talk</string>
-    <string name="general_volume_ptt_desc">У режимі push-to-talk утримання кнопки гучності вмикає розмову, поки застосунок на екрані (замість зміни гучності).</string>
     <string name="general_headset_ptt">Кнопка гарнітури як push-to-talk</string>
     <string name="general_headset_ptt_desc">У режимі push-to-talk натисніть кнопку на навушниках, щоб почати говорити, і ще раз, щоб зупинитися. Працює й з вимкненим екраном. Поки це ввімкнено, кнопка не запускає й не зупиняє музику.</string>
     <string name="general_call_mute">Вимикати звук під час дзвінків</string>
@@ -834,6 +832,17 @@
     <string name="a11y_hide_controls">приховати кнопки</string>
     <string name="a11y_preview_bigger">збільшити попередній перегляд</string>
     <string name="a11y_preview_smaller">зменшити попередній перегляд</string>
+    <string name="talk_button">Фізична кнопка розмови</string>
+    <string name="talk_button_desc">У режимі push-to-talk утримання вибраної кнопки вмикає розмову, поки застосунок на екрані. Це може бути кнопка гучності або кнопка клавіатури, пульта чи рації.</string>
+    <string name="talk_button_none">Немає</string>
+    <string name="talk_button_volume">Кнопки гучності</string>
+    <string name="talk_button_number">Кнопка %1$d</string>
+    <string name="talk_button_press">Натисніть кнопку, якою хочете говорити.</string>
+    <string name="talk_button_waiting">Очікування кнопки…</string>
+    <string name="talk_button_headset">Це кнопка гарнітури, тож натомість увімкнено налаштування кнопки гарнітури. Воно працює і з вимкненим екраном: натисніть один раз, щоб почати говорити, і ще раз, щоб закінчити.</string>
+    <string name="talk_button_use">Використати</string>
+    <string name="talk_button_clear">Очистити</string>
+    <string name="talk_button_radio">Кнопка PTT рації працює і з вимкненим екраном або коли відкрито інший застосунок.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Більше</string>
 </resources>

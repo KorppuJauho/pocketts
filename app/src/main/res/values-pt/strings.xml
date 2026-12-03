@@ -209,8 +209,6 @@
     <string name="general_floating_ptt_desc">No modo pressionar para falar, um botão redondo fica na parte de baixo da tela do PocketTS, para você falar enquanto rola o chat. O botão sobre outros apps (abaixo) é uma configuração separada.</string>
     <string name="general_overlay_ptt">Botão de falar sobre outros apps</string>
     <string name="general_overlay_ptt_desc">No modo pressionar para falar, um botão redondo aparece quando você vai para outros apps (não no próprio PocketTS). Segure para falar, arraste para mover. O Android pede uma vez para deixar o PocketTS aparecer sobre outros apps.</string>
-    <string name="general_volume_ptt">Botões de volume para falar</string>
-    <string name="general_volume_ptt_desc">No modo pressionar para falar, segurar um botão de volume faz você falar enquanto o app está na tela (em vez de mudar o volume).</string>
     <string name="general_headset_ptt">Botão do fone para falar</string>
     <string name="general_headset_ptt_desc">No modo pressionar para falar, aperte o botão do seu fone de ouvido para começar a falar e aperte de novo para parar. Funciona também com a tela desligada. Enquanto isso estiver ligado, o botão não toca nem pausa música.</string>
     <string name="general_call_mute">Silenciar durante chamadas</string>
@@ -778,6 +776,17 @@
     <string name="a11y_hide_controls">ocultar os botões</string>
     <string name="a11y_preview_bigger">aumentar a prévia</string>
     <string name="a11y_preview_smaller">diminuir a prévia</string>
+    <string name="talk_button">Botão físico para falar</string>
+    <string name="talk_button_desc">No modo pressionar para falar, segurar o botão escolhido faz você falar enquanto o app está na tela. Pode ser um botão de volume ou um botão de teclado, controle remoto ou rádio.</string>
+    <string name="talk_button_none">Nenhum</string>
+    <string name="talk_button_volume">Botões de volume</string>
+    <string name="talk_button_number">Botão %1$d</string>
+    <string name="talk_button_press">Pressione o botão com que você quer falar.</string>
+    <string name="talk_button_waiting">Aguardando um botão…</string>
+    <string name="talk_button_headset">É o botão do seu fone, então a opção do botão do fone foi ativada no lugar. Ela funciona também com a tela desligada: pressione uma vez para começar a falar e de novo para parar.</string>
+    <string name="talk_button_use">Usar</string>
+    <string name="talk_button_clear">Limpar</string>
+    <string name="talk_button_radio">O botão PTT de um rádio também funciona com a tela desligada ou com outro app na frente.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Mais</string>
 </resources>

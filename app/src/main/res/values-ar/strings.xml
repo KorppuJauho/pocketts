@@ -227,8 +227,6 @@
     <string name="general_floating_ptt_desc">في وضع «اضغط للتحدث»، يبقى زر دائري أسفل شاشة PocketTS، لتتمكن من التحدث أثناء تمرير الدردشة. الزر فوق التطبيقات الأخرى (أدناه) إعداد منفصل.</string>
     <string name="general_overlay_ptt">زر التحدث فوق التطبيقات الأخرى</string>
     <string name="general_overlay_ptt_desc">في وضع «اضغط للتحدث»، يظهر زر دائري عند انتقالك إلى تطبيقات أخرى (وليس داخل PocketTS نفسه). اضغط عليه باستمرار للتحدث، واسحبه لنقله. يطلب Android مرة واحدة السماح لـ PocketTS بالظهور فوق التطبيقات الأخرى.</string>
-    <string name="general_volume_ptt">أزرار مستوى الصوت للتحدث</string>
-    <string name="general_volume_ptt_desc">في وضع «اضغط للتحدث»، الضغط باستمرار على زر مستوى الصوت يتيح لك التحدث ما دام التطبيق على الشاشة (بدلًا من تغيير مستوى الصوت).</string>
     <string name="general_headset_ptt">زر سماعة الرأس للتحدث</string>
     <string name="general_headset_ptt_desc">في وضع «اضغط للتحدث»، اضغط الزر على سماعتك لبدء التحدث واضغطه مرة أخرى للتوقف. يعمل والشاشة مطفأة أيضًا. أثناء تفعيله، لا يشغّل الزر الموسيقى ولا يوقفها مؤقتًا.</string>
     <string name="general_call_mute">الكتم أثناء المكالمات الهاتفية</string>
@@ -864,6 +862,17 @@
     <string name="a11y_hide_controls">إخفاء الأزرار</string>
     <string name="a11y_preview_bigger">تكبير المعاينة</string>
     <string name="a11y_preview_smaller">تصغير المعاينة</string>
+    <string name="talk_button">زر التحدث الفعلي</string>
+    <string name="talk_button_desc">في وضع «اضغط للتحدث»، الضغط باستمرار على الزر المختار يتيح لك التحدث ما دام التطبيق على الشاشة. يمكن أن يكون زر مستوى الصوت أو زرًا في لوحة مفاتيح أو جهاز تحكم عن بُعد أو جهاز لاسلكي.</string>
+    <string name="talk_button_none">لا شيء</string>
+    <string name="talk_button_volume">أزرار مستوى الصوت</string>
+    <string name="talk_button_number">الزر %1$d</string>
+    <string name="talk_button_press">اضغط الزر الذي تريد التحدث به.</string>
+    <string name="talk_button_waiting">في انتظار زر…</string>
+    <string name="talk_button_headset">هذا زر سماعة الرأس، لذا فُعّل خيار زر سماعة الرأس بدلًا من ذلك. يعمل أيضًا والشاشة مطفأة: اضغط مرة لبدء التحدث ومرة أخرى للتوقف.</string>
+    <string name="talk_button_use">استخدام</string>
+    <string name="talk_button_clear">مسح</string>
+    <string name="talk_button_radio">زر PTT في جهاز اللاسلكي يعمل أيضًا والشاشة مطفأة أو عند وجود تطبيق آخر في المقدمة.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">المزيد</string>
 </resources>

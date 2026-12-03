@@ -18,6 +18,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
+import androidx.compose.material.icons.rounded.SettingsRemote
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -370,6 +374,103 @@ internal fun Check(
     if (note != null) Desc(note) // always in view
 }
 
+/** The chosen talk button's name: none, the volume buttons, Android's name for it, or its number. */
+@Composable
+internal fun talkButtonName(code: Int): String = when {
+    code == 0 -> stringResource(R.string.talk_button_none)
+    io.github.korppujauho.pocketts.TalkKey.isVolume(code) -> stringResource(R.string.talk_button_volume)
+    else -> io.github.korppujauho.pocketts.TalkKey.name(code) ?: stringResource(R.string.talk_button_number, code)
+}
+
+/**
+ * Settings › General's hardware talk button: a checkbox as the other settings have, and the chosen button's name in
+ * a pill that opens [TalkButtonPicker]. Unticked, the button is kept for when it's ticked again; ticked with none
+ * chosen yet, the picker opens.
+ */
+@Composable
+private fun TalkButtonRow(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
+    val title = stringResource(R.string.talk_button)
+    var about by rememberSaveable(title) { mutableStateOf(false) }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val toggle = { on: Boolean -> if (on && v.talkKey == 0) picking = true else onChange(v.copy(talkKeyOn = on)) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.weight(1f).clickable { toggle(!v.talkKeyOn) }.padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
+                Checkbox(v.talkKeyOn, toggle, colors = CheckboxDefaults.colors(checkedColor = Ts.accent, uncheckedColor = Ts.muted))
+            }
+            Text(title, color = Ts.text, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(start = 10.dp))
+        }
+        Text(
+            talkButtonName(v.talkKey), color = if (v.talkKeyOn && v.talkKey != 0) Ts.bright else Ts.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(50)).background(Pop.field)
+                .border(1.dp, Ts.groupBorder, RoundedCornerShape(50)).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+        )
+        InfoButton(title, about) { about = !about }
+    }
+    if (about) Desc(stringResource(R.string.talk_button_desc))
+    // A radio's PTT key: its broadcasts talk too ([io.github.korppujauho.pocketts.PttBroadcasts]), so say so in view
+    if (v.talkKeyOn && v.talkKey == io.github.korppujauho.pocketts.TalkKey.PTT) Desc(stringResource(R.string.talk_button_radio))
+    if (picking) TalkButtonPicker(
+        v.talkKey,
+        // A button chosen turns it on; cleared, it goes off
+        onUse = { onChange(v.copy(talkKey = it, talkKeyOn = it != 0)); picking = false },
+        onHeadset = { onChange(v.copy(headsetPtt = true)) },
+        onDismiss = { picking = false },
+    )
+}
+
+/**
+ * Choosing the talk button: the next button pressed is shown, and Use keeps it. Back closes, as everywhere. A
+ * headphones' button turns the headset option on instead, which works with the screen off too.
+ */
+@Composable
+internal fun TalkButtonPicker(current: Int, onUse: (Int) -> Unit, onHeadset: () -> Unit, onDismiss: () -> Unit) {
+    var pressed by remember { mutableStateOf(0) }
+    var headset by remember { mutableStateOf(false) }
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    TsDialog(
+        onDismiss = onDismiss, title = stringResource(R.string.talk_button), icon = androidx.compose.material.icons.Icons.Rounded.SettingsRemote,
+        subtitle = stringResource(R.string.talk_button_press),
+        buttons = {
+            if (current != 0) PillButton(stringResource(R.string.talk_button_clear), PillKind.DANGER_TEXT) { onUse(0) }
+            PillButton(stringResource(R.string.cancel)) { onDismiss() }
+            PillButton(stringResource(R.string.talk_button_use), PillKind.PRIMARY, enabled = pressed != 0) { onUse(pressed) }
+        },
+    ) {
+        Box(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, RoundedCornerShape(16.dp))
+                .focusRequester(focus).focusable()
+                .onPreviewKeyEvent { e ->
+                    val k = e.nativeKeyEvent
+                    if (k.keyCode == android.view.KeyEvent.KEYCODE_BACK) return@onPreviewKeyEvent false
+                    if (k.action == android.view.KeyEvent.ACTION_DOWN && k.repeatCount == 0) {
+                        when {
+                            k.keyCode in io.github.korppujauho.pocketts.TalkKey.HEADSET -> { headset = true; onHeadset() }
+                            io.github.korppujauho.pocketts.TalkKey.canBe(k.keyCode, k.isPrintingKey) -> {
+                                headset = false
+                                pressed = io.github.korppujauho.pocketts.TalkKey.choose(k.keyCode)
+                            }
+                        }
+                    }
+                    true // every other button stays here: the volume ones don't change the volume meanwhile
+                }
+                .padding(vertical = 20.dp, horizontal = 16.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            // In the popup's own window, which has the keys while it's open
+            LaunchedEffect(Unit) { focus.requestFocus() }
+            if (pressed != 0) Text(talkButtonName(pressed), color = Ts.bright, fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+            else Text(stringResource(R.string.talk_button_waiting), color = Ts.muted, fontSize = 14.sp)
+        }
+        if (headset) Desc(stringResource(R.string.talk_button_headset))
+    }
+}
+
 @Composable
 internal fun Radio(text: String, selected: Boolean, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -501,7 +602,7 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
         Check(stringResource(R.string.general_overlay_ptt), v.overlayPtt, info = stringResource(R.string.general_overlay_ptt_desc)) { onChange(v.copy(overlayPtt = it)) }
     }
     Group {
-        Check(stringResource(R.string.general_volume_ptt), v.volumeKeysPtt, info = stringResource(R.string.general_volume_ptt_desc)) { onChange(v.copy(volumeKeysPtt = it)) }
+        TalkButtonRow(v, onChange)
     }
     Group {
         Check(stringResource(R.string.general_headset_ptt), v.headsetPtt, info = stringResource(R.string.general_headset_ptt_desc)) { onChange(v.copy(headsetPtt = it)) }

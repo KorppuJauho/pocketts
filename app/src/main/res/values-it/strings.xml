@@ -212,8 +212,6 @@
     <string name="general_floating_ptt_desc">In modalità push-to-talk, un pulsante rotondo resta in fondo alla schermata di PocketTS, così puoi parlare mentre scorri la chat. Il pulsante sopra le altre app (sotto) è un\'impostazione a parte.</string>
     <string name="general_overlay_ptt">Pulsante per parlare sopra le altre app</string>
     <string name="general_overlay_ptt_desc">In modalità push-to-talk, appare un pulsante rotondo quando passi ad altre app (non in PocketTS stessa). Tienilo premuto per parlare, trascinalo per spostarlo. Android chiede una volta di consentire a PocketTS di apparire sopra le altre app.</string>
-    <string name="general_volume_ptt">Tasti del volume come push-to-talk</string>
-    <string name="general_volume_ptt_desc">In modalità push-to-talk, tenere premuto un tasto del volume ti fa parlare mentre l\'app è sullo schermo (invece di cambiare il volume).</string>
     <string name="general_headset_ptt">Tasto delle cuffie come push-to-talk</string>
     <string name="general_headset_ptt_desc">In modalità push-to-talk, premi il tasto delle cuffie per iniziare a parlare e premilo di nuovo per smettere. Funziona anche a schermo spento. Mentre è attivo, il tasto non avvia né mette in pausa la musica.</string>
     <string name="general_call_mute">Silenzia durante le chiamate</string>
@@ -792,6 +790,17 @@
     <string name="a11y_hide_controls">nascondi i pulsanti</string>
     <string name="a11y_preview_bigger">ingrandisci l\'anteprima</string>
     <string name="a11y_preview_smaller">rimpicciolisci l\'anteprima</string>
+    <string name="talk_button">Tasto fisico per parlare</string>
+    <string name="talk_button_desc">In modalità push-to-talk, tenere premuto il tasto scelto ti fa parlare mentre l\'app è sullo schermo. Può essere un tasto del volume, o un tasto di una tastiera, di un telecomando o di una radio.</string>
+    <string name="talk_button_none">Nessuno</string>
+    <string name="talk_button_volume">Tasti del volume</string>
+    <string name="talk_button_number">Tasto %1$d</string>
+    <string name="talk_button_press">Premi il tasto con cui vuoi parlare.</string>
+    <string name="talk_button_waiting">In attesa di un tasto…</string>
+    <string name="talk_button_headset">È il tasto delle cuffie, quindi ora è attiva l\'opzione del tasto delle cuffie. Funziona anche a schermo spento: premi una volta per parlare e di nuovo per smettere.</string>
+    <string name="talk_button_use">Usa</string>
+    <string name="talk_button_clear">Rimuovi</string>
+    <string name="talk_button_radio">Il tasto PTT di una radio funziona anche a schermo spento o con un\'altra app in primo piano.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Altro</string>
 </resources>

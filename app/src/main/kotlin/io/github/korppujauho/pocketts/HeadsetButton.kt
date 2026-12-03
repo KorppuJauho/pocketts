@@ -39,7 +39,7 @@ object HeadsetButton {
             override fun onMediaButtonEvent(intent: Intent): Boolean {
                 @Suppress("DEPRECATION")
                 val key = intent.getParcelableExtra<KeyEvent>(Intent.EXTRA_KEY_EVENT) ?: return false
-                if (key.keyCode !in BUTTONS) return false
+                if (key.keyCode !in TalkKey.HEADSET) return false
                 // Talking toggles on the press; holding the button (wired headsets repeat it) changes nothing
                 if (key.action == KeyEvent.ACTION_DOWN && key.repeatCount == 0) Session.setPtt(!Session.state.value.pttHeld)
                 return true
@@ -65,8 +65,4 @@ object HeadsetButton {
         s.release()
         AppLog.log("Headset button: push-to-talk off")
     }
-
-    private val BUTTONS = setOf(
-        KeyEvent.KEYCODE_HEADSETHOOK, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE,
-    )
 }

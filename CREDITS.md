@@ -23,6 +23,10 @@ People who have helped make PocketTS. Thank you!
 - **[Alirelone](https://github.com/Alirelone)**: found why 1.9.0 crashed on Android 10 and 11 when the microphone
   started, down to the missing Android version check
   ([#168](https://github.com/KorppuJauho/pocketts/issues/168)).
+- **[mmolen84](https://github.com/mmolen84)**: asked for a radio's PTT button and a layout for small landscape screens,
+  and tested both on an Inrico TM-7 Plus network radio. His logs showed how its button can talk with the screen off,
+  and he found the button's click reaching the others
+  ([#178](https://github.com/KorppuJauho/pocketts/issues/178)).
 
 ## Translations
 
