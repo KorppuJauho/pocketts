@@ -25,3 +25,20 @@ class NoPictureInPictureTest {
         assertFalse(org.robolectric.shadows.ShadowLog.getLogsForTag("PocketTS").any { it.msg.startsWith("Small window") })
     }
 }
+
+/** A low-memory device has picture-in-picture turned off though it says it has it (issue #178's radio). */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [29])
+class LowMemoryPictureInPictureTest {
+    @Test
+    fun notAskedFor() {
+        val app = RuntimeEnvironment.getApplication()
+        shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE, true)
+        shadowOf(app.getSystemService(android.app.ActivityManager::class.java)).setIsLowRamDevice(true)
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        activity.updatePip()
+        activity.enterPip()
+        assertFalse(activity.isInPictureInPictureMode)
+        assertFalse(org.robolectric.shadows.ShadowLog.getLogsForTag("PocketTS").any { it.msg.startsWith("Small window") })
+    }
+}
