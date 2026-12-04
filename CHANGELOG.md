@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.10.0 (2026-12-04)
+
+- **Hardware talk button:** Settings › General's "Volume buttons are push-to-talk" is now Hardware talk button. Tick
+  it and press the button to talk with: a volume button, a keyboard's or a remote's key, or a network radio's PTT
+  button. In push-to-talk mode, holding it talks while the app is on screen. Whoever had the volume buttons on keeps
+  them, and unticked, the chosen button is remembered. Suggested by mmolen84.
+- **A radio's PTT button in the background:** with a network radio's PTT button chosen, it also talks with the screen
+  off or another app in front, and its click isn't sent to the others. Tried on an Inrico TM-7 Plus by mmolen84.
+- **Short screens:** on a phone turned sideways or a radio's small landscape screen, the server screen's buttons go
+  into a column on the left, the connect screen has Favourites, Connect and Community as tabs, and Settings has its
+  tabs on the left, so the channels, the chat and the settings keep the height. Suggested by mmolen84.
+- **Addresses as web links:** a server address typed or pasted as `https://ts.example.com`, or with `TS3SERVER://` in
+  capitals, connects. Suggested on Reddit.
+- **Debug log:** a server's refusal names the missing permission, and devices without small windows
+  (picture-in-picture) aren't asked for one any more.
+
 ## 1.9.1 (2026-11-21)
 
 - **No crash on Android 10 and 11:** 1.9.0 closed itself on Android 10 and 11 as soon as the microphone started, so
