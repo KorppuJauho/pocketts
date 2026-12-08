@@ -40,10 +40,62 @@ class ServerAddressTest {
     }
 
     @Test
-    fun portOrIpSkipsLookups() {
+    fun ipSkipsLookups() {
         val noDns = ServerAddress.SrvLookup { error("no lookups expected") }
-        assertEquals(9000, ServerAddress.resolve(Typed("ts.example.com", 9000), noDns).port)
         assertEquals("10.0.0.5", ServerAddress.resolve(Typed("10.0.0.5", null), noDns).host)
+        assertEquals(ServerAddress.Resolved("10.0.0.5", 9000, "as typed"), ServerAddress.resolve(Typed("10.0.0.5", 9000), noDns))
+    }
+
+    @Test
+    fun nameWithPortAsksOnlyTsdns() {
+        // Without a TSDNS server for it, the name and port as typed; its own DNS entry isn't asked (that has a port too)
+        val asked = mutableListOf<String>()
+        val r = ServerAddress.resolve(Typed("ts.example.com", 9000), { asked.add(it); emptyList() })
+        assertEquals(ServerAddress.Resolved("ts.example.com", 9000, "as typed"), r)
+        assertEquals(listOf("_tsdns._tcp.ts.example.com", "_tsdns._tcp.example.com"), asked)
+    }
+
+    /** A TSDNS server on this machine giving [answer] for any name, and DNS pointing example.com's TSDNS to it. */
+    private fun withTsdns(answer: String, check: (ServerAddress.SrvLookup) -> Unit) {
+        java.net.ServerSocket(0, 5, java.net.InetAddress.getLoopbackAddress()).use { server ->
+            val thread = Thread {
+                runCatching {
+                    while (true) server.accept().use { c ->
+                        c.getInputStream().read(ByteArray(256))
+                        c.getOutputStream().apply { write(answer.toByteArray()); flush() }
+                    }
+                }
+            }.apply { isDaemon = true; start() }
+            val dns = ServerAddress.SrvLookup { name ->
+                if (name == "_tsdns._tcp.example.com") listOf(Srv(0, 5, server.localPort, "127.0.0.1")) else emptyList()
+            }
+            check(dns)
+            server.close()
+            thread.join(2000)
+        }
+    }
+
+    @Test
+    fun tsdnsWithTypedPort() {
+        // A host whose domain is a web server: its TSDNS gives the real address, "$PORT" being the port typed
+        withTsdns("203.0.113.7:\$PORT") { dns ->
+            assertEquals(ServerAddress.Resolved("203.0.113.7", 9270, "TSDNS"), ServerAddress.resolve(Typed("ts.example.com", 9270), dns))
+        }
+        // A port of its own wins over the one typed
+        withTsdns("203.0.113.8:8019") { dns ->
+            assertEquals(ServerAddress.Resolved("203.0.113.8", 8019, "TSDNS"), ServerAddress.resolve(Typed("ts.example.com", 9270), dns))
+        }
+        // Not known to it: the address as typed
+        withTsdns("404") { dns ->
+            assertEquals(ServerAddress.Resolved("ts.example.com", 9270, "as typed"), ServerAddress.resolve(Typed("ts.example.com", 9270), dns))
+        }
+    }
+
+    @Test
+    fun tsdnsPortPlaceholderWithoutTypedPort() {
+        withTsdns("203.0.113.7:\$PORT") { dns ->
+            assertEquals(ServerAddress.Resolved("203.0.113.7", 9987, "TSDNS"), ServerAddress.resolve(Typed("ts.example.com", null), dns))
+        }
     }
 
     @Test
