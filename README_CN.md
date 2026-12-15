@@ -12,6 +12,7 @@
 - **语音**：语音激活或按键说话（PTT）、耳语（whisper），以及回声和噪声消除。熄屏后仍保持连接。
 - **视频**：观看他人的屏幕和摄像头直播，可以小窗叠在频道上方，也可以全屏；也能分享自己的摄像头或屏幕。
 - **聊天**：频道聊天和私聊，支持图片和戳一戳（poke）。
+- **连接信息**：官方客户端（如 PC 版）的人查看你的连接信息时，能看到你的延迟、丢包和带宽等实时数据。
 - **频道与文件**：谁在哪个频道，以及每个频道的文件。
 - **连接方式**：地址、服务器昵称、TeamSpeak 链接或邀请链接，收藏服务器可分文件夹管理。
 - **管理功能**（可选）：移动、踢出、封禁成员，以及编辑频道。
@@ -69,7 +70,7 @@ PocketTS 需要 Android 10 或更高版本。
 ```powershell
 # 需要 JDK 17+、Android SDK（platform 37.2、NDK 29.0.14206865、CMake 3.31.5）
 $env:JAVA_HOME = 'D:\Code\jdk-17.0.21.1+2'
-$env:ANDROID_HOME = 'D:\Code\android-sdk'
+$env:ANDROID_HOME = 'D:\Code\Android\Sdk'
 $env:GRADLE_OPTS = '-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT'   # 网络经过代理/证书拦截时需要
 .\gradlew.bat :app:assembleDebug
 ```
