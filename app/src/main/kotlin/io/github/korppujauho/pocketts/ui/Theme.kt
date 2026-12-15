@@ -166,7 +166,7 @@ fun PocketTsTheme(
     colors: TsColors = TsColors(),
     shapes: TsShapes = TsShapes(),
     /** The person's background picture, when there is one: it's drawn behind the screens, under [colors]' page. */
-    picture: Any? = null,
+    picture: io.github.korppujauho.pocketts.Wallpaper.Background? = null,
     content: @Composable () -> Unit,
 ) {
     val base = if (colors.light) androidx.compose.material3.lightColorScheme() else darkColorScheme()
@@ -200,14 +200,24 @@ fun PocketTsTheme(
     }
     CompositionLocalProvider(LocalTsColors provides colors, LocalTsShapes provides shapes) {
         MaterialTheme(colorScheme = scheme) {
-            if (picture == null) {
+            // Every picture is the same file, so Coil's caches are left out: the one that was there before would show
+            val request = androidx.compose.runtime.remember(picture) {
+                picture?.let {
+                    coil3.request.ImageRequest.Builder(view.context)
+                        .data(it.file)
+                        .memoryCachePolicy(coil3.request.CachePolicy.DISABLED)
+                        .diskCachePolicy(coil3.request.CachePolicy.DISABLED)
+                        .build()
+                }
+            }
+            if (request == null) {
                 Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
             } else {
                 // The picture fills the screen (cropped, not stretched); the page's colour darkens it, so the text in
                 // the gaps and on the see-through boxes reads
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
                     coil3.compose.AsyncImage(
-                        picture, contentDescription = null, contentScale = ContentScale.Crop,
+                        request, contentDescription = null, contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )
                     Surface(Modifier.fillMaxSize(), color = colors.page, content = content)

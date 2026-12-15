@@ -183,7 +183,7 @@ class MainActivity : ComponentActivity() {
         current = this
         favorites.value = Favorites.load(this)
         // The picture behind the screens, when one was chosen (Settings › UI)
-        backgroundPicture.value = Wallpaper.file(this)
+        backgroundPicture.value = Wallpaper.background(this)
         Session.load(this)
         // A TeamSpeak link that opened the app: asked first, and no favourite connects by itself meanwhile
         val linked = savedInstanceState == null && openLink(intent)
@@ -305,8 +305,9 @@ private val canBoth by lazy { MainActivity.current?.let { DualCamera.pair(it) !=
 /** The favourites, shared by the screens (they change from both). */
 private val favorites = kotlinx.coroutines.flow.MutableStateFlow<List<Favorite>>(emptyList())
 
-/** The picture behind the screens (Settings › UI), shared by the theme: null when there's none. */
-private val backgroundPicture = kotlinx.coroutines.flow.MutableStateFlow<java.io.File?>(null)
+/** The picture behind the screens (Settings › UI), shared by the theme: null when there's none. Its version changes
+ * whenever it's replaced, so the screens redraw with the new one at once. */
+private val backgroundPicture = kotlinx.coroutines.flow.MutableStateFlow<Wallpaper.Background?>(null)
 
 @Composable
 private fun App() {
@@ -582,12 +583,21 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
 
     override fun wallpaperOn() = backgroundPicture.value != null
 
-    override fun setWallpaper(uri: android.net.Uri, done: (Boolean) -> Unit) {
+    override fun readPicture(uri: android.net.Uri, done: (android.graphics.Bitmap?) -> Unit) {
         val app = context.applicationContext
-        // A photo is large: it's read and made smaller off the screen's thread, then the screens are drawn again
+        // A photo is large: it's read and made smaller off the screen's thread, then the frame opens over it
         kotlin.concurrent.thread(name = "background", isDaemon = true) {
-            val kept = Wallpaper.save(app, uri)
-            if (kept) backgroundPicture.value = Wallpaper.file(app)
+            val picture = Wallpaper.read(app, uri)
+            MainActivity.current?.runOnUiThread { done(picture) }
+        }
+    }
+
+    override fun setWallpaper(picture: android.graphics.Bitmap, done: (Boolean) -> Unit) {
+        val app = context.applicationContext
+        // A new picture has the same file name as the old: the new version is what makes the screens draw it
+        kotlin.concurrent.thread(name = "background", isDaemon = true) {
+            val kept = Wallpaper.save(app, picture) // takes the picture with it
+            if (kept) backgroundPicture.value = Wallpaper.background(app)
             MainActivity.current?.runOnUiThread { done(kept) }
         }
     }

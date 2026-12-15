@@ -377,6 +377,10 @@
     <string name="background_desc">Une image de votre téléphone derrière les écrans. Les panneaux la laissent un peu voir et elle est assombrie pour que le texte reste lisible. Elle reste sur ce téléphone.</string>
     <string name="background_choose">Choisir une image</string>
     <string name="background_failed">L’image n’a pas pu être utilisée.</string>
+    <string name="background_reading">Lecture de l’image…</string>
+    <string name="background_place_title">Placer l’image</string>
+    <string name="background_place_desc">Faites glisser l’image et pincez pour zoomer : le cadre est la partie que montrent les écrans.</string>
+    <string name="background_use">Utiliser cette partie</string>
     <string name="ui_admin">Afficher les fonctions d’administration</string>
     <string name="ui_controls_bottom">Boutons en bas</string>
     <string name="ui_controls_bottom_desc">Les boutons micro, son et partage et le sélecteur Canaux/Chat se trouvent en bas de l’écran, à portée de votre pouce.</string>

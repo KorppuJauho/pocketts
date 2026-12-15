@@ -135,7 +135,8 @@ class LightThemeTest {
     @Test
     fun aPictureLeavesTheWindowBlackUnderIt() {
         // The page is see-through under a picture: what's under it is black, so no white flashes before it's drawn
-        compose.setContent { PocketTsTheme(TsColors().overPicture(), picture = java.io.File("/no/such/picture.jpg")) { } }
+        val picture = io.github.korppujauho.pocketts.Wallpaper.Background(java.io.File("/no/such/picture.jpg"), 1L)
+        compose.setContent { PocketTsTheme(TsColors().overPicture(), picture = picture) { } }
         compose.waitForIdle()
         assertEquals(Color.Black.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
     }

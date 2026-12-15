@@ -393,6 +393,10 @@
     <string name="background_desc">Obrázek z telefonu za obrazovkami. Pole ho trochu prosvítí a je ztmavený, aby se text dobře četl. Zůstane v tomto telefonu.</string>
     <string name="background_choose">Vybrat obrázek</string>
     <string name="background_failed">Obrázek se nepodařilo použít.</string>
+    <string name="background_reading">Načítání obrázku…</string>
+    <string name="background_place_title">Umístění obrázku</string>
+    <string name="background_place_desc">Obrázek přetáhněte a přiblížte dvěma prsty: rámeček je část, kterou ukazují všechny obrazovky.</string>
+    <string name="background_use">Použít tuto část</string>
     <string name="ui_admin">Zobrazovat funkce správce</string>
     <string name="ui_controls_bottom">Tlačítka dole</string>
     <string name="ui_controls_bottom_desc">Tlačítka mikrofonu, zvuku a sdílení i přepínač Kanály/Chat se zobrazují dole na obrazovce, v dosahu palce.</string>

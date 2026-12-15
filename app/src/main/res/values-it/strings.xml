@@ -381,6 +381,10 @@
     <string name="background_desc">Un\'immagine del telefono dietro le schermate. I riquadri la lasciano intravedere e viene scurita perché il testo resti leggibile. Resta su questo telefono.</string>
     <string name="background_choose">Scegli immagine</string>
     <string name="background_failed">Impossibile usare l\'immagine.</string>
+    <string name="background_reading">Lettura dell\'immagine…</string>
+    <string name="background_place_title">Posiziona l\'immagine</string>
+    <string name="background_place_desc">Trascina l\'immagine e pizzica per ingrandire: la cornice è la parte che mostrano le schermate.</string>
+    <string name="background_use">Usa questa parte</string>
     <string name="ui_admin">Mostra le funzioni admin</string>
     <string name="ui_controls_bottom">Pulsanti in basso</string>
     <string name="ui_controls_bottom_desc">I pulsanti di microfono, audio e condivisione e lo scambio Canali/Chat stanno in fondo allo schermo, a portata di pollice.</string>

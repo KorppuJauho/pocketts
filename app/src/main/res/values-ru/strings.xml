@@ -380,6 +380,10 @@
     <string name="background_desc">Картинка с телефона за экранами. Панели немного её пропускают, а сама она затемнена, чтобы текст оставался читаемым. Хранится на этом телефоне.</string>
     <string name="background_choose">Выбрать картинку</string>
     <string name="background_failed">Не удалось использовать картинку.</string>
+    <string name="background_reading">Чтение картинки…</string>
+    <string name="background_place_title">Разместить картинку</string>
+    <string name="background_place_desc">Двигайте картинку и сводите пальцы, чтобы увеличить: рамка — та часть, которую показывают экраны.</string>
+    <string name="background_use">Использовать эту часть</string>
     <string name="ui_admin">Показывать функции администратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>
     <string name="ui_controls_bottom_desc">Кнопки микрофона, звука и трансляции и переключатель Каналы/Чат находятся внизу экрана, под большим пальцем.</string>

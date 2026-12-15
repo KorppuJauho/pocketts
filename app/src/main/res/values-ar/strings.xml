@@ -403,6 +403,10 @@
     <string name="background_desc">صورة من هاتفك خلف الشاشات. تُظهرها الصناديق قليلًا وتُعتَّم كي يبقى النص سهل القراءة. تبقى على هذا الهاتف.</string>
     <string name="background_choose">اختيار صورة</string>
     <string name="background_failed">تعذّر استخدام الصورة.</string>
+    <string name="background_reading">جارٍ قراءة الصورة…</string>
+    <string name="background_place_title">وضع الصورة</string>
+    <string name="background_place_desc">اسحب الصورة وقرّب بإصبعين: الإطار هو الجزء الذي تعرضه الشاشات.</string>
+    <string name="background_use">استخدام هذا الجزء</string>
     <string name="ui_admin">إظهار وظائف الإدارة</string>
     <string name="ui_controls_bottom">الأزرار في الأسفل</string>
     <string name="ui_controls_bottom_desc">تكون أزرار الميكروفون والصوت والمشاركة ومبدّل القنوات/الدردشة أسفل الشاشة، في متناول إبهامك.</string>
