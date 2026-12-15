@@ -29,6 +29,7 @@ import io.github.korppujauho.pocketts.ui.ServerActions
 import io.github.korppujauho.pocketts.ui.ServerScreen
 import io.github.korppujauho.pocketts.ui.IdentityInfo
 import io.github.korppujauho.pocketts.ui.SettingsActions
+import io.github.korppujauho.pocketts.ui.TsColors
 
 class MainActivity : ComponentActivity() {
     private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -181,6 +182,8 @@ class MainActivity : ComponentActivity() {
         }
         current = this
         favorites.value = Favorites.load(this)
+        // The picture behind the screens, when one was chosen (Settings › UI)
+        backgroundPicture.value = Wallpaper.file(this)
         Session.load(this)
         // A TeamSpeak link that opened the app: asked first, and no favourite connects by itself meanwhile
         val linked = savedInstanceState == null && openLink(intent)
@@ -199,7 +202,12 @@ class MainActivity : ComponentActivity() {
             // The small window closed (not opened full again): watching ends, as in a video app
             if (!info.isInPictureInPictureMode && lifecycle.currentState == androidx.lifecycle.Lifecycle.State.CREATED) Session.stopWatching()
         }
-        setContent { PocketTsTheme { App() } }
+        setContent {
+            val picture by backgroundPicture.collectAsState()
+            // With a picture, the page darkens it and the boxes are a little see-through: chosen once, as it changes
+            val colors = remember(picture) { if (picture == null) TsColors() else TsColors().overPicture() }
+            PocketTsTheme(colors, picture = picture) { App() }
+        }
         // How long a start took, from the app's process starting to the first screen drawn (only a fresh start: the
         // process's own): to see what the baseline profile and later changes do
         if (savedInstanceState == null && !startLogged) {
@@ -296,6 +304,9 @@ private val canBoth by lazy { MainActivity.current?.let { DualCamera.pair(it) !=
 
 /** The favourites, shared by the screens (they change from both). */
 private val favorites = kotlinx.coroutines.flow.MutableStateFlow<List<Favorite>>(emptyList())
+
+/** The picture behind the screens (Settings › UI), shared by the theme: null when there's none. */
+private val backgroundPicture = kotlinx.coroutines.flow.MutableStateFlow<java.io.File?>(null)
 
 @Composable
 private fun App() {
@@ -570,6 +581,23 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
     override fun playTestSound() = TestSound.play(Session.state.value.voice)
     override fun setAvatar(uri: android.net.Uri) = Session.setAvatar(context, uri)
     override fun removeAvatar() = Session.removeAvatar()
+
+    override fun wallpaperOn() = backgroundPicture.value != null
+
+    override fun setWallpaper(uri: android.net.Uri, done: (Boolean) -> Unit) {
+        val app = context.applicationContext
+        // A photo is large: it's read and made smaller off the screen's thread, then the screens are drawn again
+        kotlin.concurrent.thread(name = "background", isDaemon = true) {
+            val kept = Wallpaper.save(app, uri)
+            if (kept) backgroundPicture.value = Wallpaper.file(app)
+            MainActivity.current?.runOnUiThread { done(kept) }
+        }
+    }
+
+    override fun removeWallpaper() {
+        Wallpaper.clear(context.applicationContext)
+        backgroundPicture.value = null
+    }
     override fun identities(): List<IdentityInfo> {
         val s = Settings(context)
         val default = s.defaultIdentity

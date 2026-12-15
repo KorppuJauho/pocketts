@@ -377,6 +377,10 @@
     <string name="echo_refused">Questo telefono non può riprodurre l\'audio di chiamata dall\'altoparlante, quindi le voci sono riprodotte come media. Push-to-talk o cuffie evitano l\'eco.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Immagine di sfondo</string>
+    <string name="background_desc">Un\'immagine del telefono dietro le schermate. I riquadri la lasciano intravedere e viene scurita perché il testo resti leggibile. Resta su questo telefono.</string>
+    <string name="background_choose">Scegli immagine</string>
+    <string name="background_failed">Impossibile usare l\'immagine.</string>
     <string name="ui_admin">Mostra le funzioni admin</string>
     <string name="ui_controls_bottom">Pulsanti in basso</string>
     <string name="ui_controls_bottom_desc">I pulsanti di microfono, audio e condivisione e lo scambio Canali/Chat stanno in fondo allo schermo, a portata di pollice.</string>

@@ -100,6 +100,11 @@ interface SettingsActions {
     fun audioInUse(): io.github.korppujauho.pocketts.AudioInUse? = null
     fun setAvatar(uri: android.net.Uri) {}
     fun removeAvatar() {}
+
+    /** The person's own picture behind the screens (Settings › UI); [done] says whether it was kept. */
+    fun wallpaperOn(): Boolean = false
+    fun setWallpaper(uri: android.net.Uri, done: (Boolean) -> Unit) {}
+    fun removeWallpaper() {}
     /** The identities kept on this phone. */
     fun identities(): List<IdentityInfo> = emptyList()
     /** An identity's name and nickname changed (connected with it, the server hears the new nickname). */
@@ -280,7 +285,7 @@ private fun TabContents(
         1 -> Playback(v, voice, actions, onChange)
         2 -> Capture(v, actions, onChange)
         3 -> {
-            Ui(v, onChange)
+            Ui(v, actions, onChange)
             Language(language, applied = savedLanguage, onChange = onLanguage) {
                 onDismiss()
                 // The screen is made again in the new language
@@ -620,9 +625,46 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     }
 }
 
+/**
+ * Settings › UI's picture behind the screens: Choose opens the phone's pictures, Remove goes back to the plain
+ * background. The picture is kept on the phone, made smaller ([io.github.korppujauho.pocketts.Wallpaper]), and the
+ * colours let it show through the boxes.
+ */
+@Composable
+private fun Background(actions: SettingsActions) {
+    var shown by remember { mutableStateOf(actions.wallpaperOn()) }
+    var failed by remember { mutableStateOf(false) }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
+    ) { uri ->
+        if (uri != null) actions.setWallpaper(uri) { kept ->
+            shown = kept
+            failed = !kept
+        }
+    }
+    Group(stringResource(R.string.background_title), info = stringResource(R.string.background_desc)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton(stringResource(R.string.background_choose)) {
+                failed = false
+                pick.launch(
+                    androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            }
+            // Only when there's one to remove
+            if (shown) SecondaryButton(stringResource(R.string.remove)) {
+                actions.removeWallpaper()
+                shown = false
+                failed = false
+            }
+        }
+        if (failed) Desc(stringResource(R.string.background_failed))
+    }
+}
+
 /** How the app looks and what it offers. */
 @Composable
-private fun Ui(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
+private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
+    Background(actions)
     Group {
         Check(stringResource(R.string.ui_admin), v.adminTools, note = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
     }

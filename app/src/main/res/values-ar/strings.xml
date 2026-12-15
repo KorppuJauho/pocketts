@@ -399,6 +399,10 @@
     <string name="echo_refused">لا يستطيع هذا الهاتف تشغيل صوت المكالمات عبر مكبر الصوت، لذا تُشغَّل الأصوات كوسائط. «اضغط للتحدث» أو السماعات تمنع الصدى.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">صورة الخلفية</string>
+    <string name="background_desc">صورة من هاتفك خلف الشاشات. تُظهرها الصناديق قليلًا وتُعتَّم كي يبقى النص سهل القراءة. تبقى على هذا الهاتف.</string>
+    <string name="background_choose">اختيار صورة</string>
+    <string name="background_failed">تعذّر استخدام الصورة.</string>
     <string name="ui_admin">إظهار وظائف الإدارة</string>
     <string name="ui_controls_bottom">الأزرار في الأسفل</string>
     <string name="ui_controls_bottom_desc">تكون أزرار الميكروفون والصوت والمشاركة ومبدّل القنوات/الدردشة أسفل الشاشة، في متناول إبهامك.</string>
