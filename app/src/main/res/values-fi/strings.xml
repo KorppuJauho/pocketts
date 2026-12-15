@@ -370,6 +370,10 @@
     <string name="echo_refused">Tämä puhelin ei voi toistaa puhelun ääntä kaiuttimesta, joten äänet toistetaan mediana. Paina puhuaksesi -tila tai kuulokkeet estävät kaiun.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Taustakuva</string>
+    <string name="background_desc">Puhelimesi kuva näyttöjen takana. Laatikot näyttävät sitä hieman läpi, ja se on tummennettu, jotta teksti pysyy helposti luettavana. Se jää tähän puhelimeen.</string>
+    <string name="background_choose">Valitse kuva</string>
+    <string name="background_failed">Kuvaa ei voitu käyttää.</string>
     <string name="ui_admin">Näytä ylläpitotoiminnot</string>
     <string name="ui_controls_bottom">Painikkeet alareunassa</string>
     <string name="ui_controls_bottom_desc">Mikrofoni-, ääni- ja jakopainikkeet sekä Kanavat/Keskustelu-valitsin ovat näytön alareunassa, peukalosi ulottuvilla.</string>

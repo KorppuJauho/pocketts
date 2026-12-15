@@ -373,6 +373,10 @@
     <string name="echo_refused">Ce téléphone ne peut pas jouer le son d’appel par son haut-parleur : les voix jouent donc comme multimédia. Appuyer pour parler ou un casque évitent l’écho.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Image d’arrière-plan</string>
+    <string name="background_desc">Une image de votre téléphone derrière les écrans. Les panneaux la laissent un peu voir et elle est assombrie pour que le texte reste lisible. Elle reste sur ce téléphone.</string>
+    <string name="background_choose">Choisir une image</string>
+    <string name="background_failed">L’image n’a pas pu être utilisée.</string>
     <string name="ui_admin">Afficher les fonctions d’administration</string>
     <string name="ui_controls_bottom">Boutons en bas</string>
     <string name="ui_controls_bottom_desc">Les boutons micro, son et partage et le sélecteur Canaux/Chat se trouvent en bas de l’écran, à portée de votre pouce.</string>

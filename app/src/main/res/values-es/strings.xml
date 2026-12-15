@@ -373,6 +373,10 @@
     <string name="echo_refused">Este teléfono no puede reproducir el sonido de llamada por el altavoz, así que las voces suenan como multimedia. Pulsar para hablar o unos auriculares evitan el eco.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Imagen de fondo</string>
+    <string name="background_desc">Una imagen de tu teléfono detrás de las pantallas. Los paneles la dejan ver un poco y está oscurecida para que el texto se lea bien. Se guarda en este teléfono.</string>
+    <string name="background_choose">Elegir imagen</string>
+    <string name="background_failed">No se ha podido usar la imagen.</string>
     <string name="ui_admin">Mostrar funciones de administración</string>
     <string name="ui_controls_bottom">Botones abajo</string>
     <string name="ui_controls_bottom_desc">Los botones de micrófono, sonido y compartir y el selector Canales/Chat están en la parte inferior de la pantalla, al alcance de tu pulgar.</string>

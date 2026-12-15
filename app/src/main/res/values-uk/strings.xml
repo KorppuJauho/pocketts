@@ -393,6 +393,10 @@
     <string name="echo_refused">Цей телефон не може відтворювати звук дзвінка через гучномовець, тому голоси відтворюються як медіа. Push-to-talk чи навушники допоможуть уникнути відлуння.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Фонове зображення</string>
+    <string name="background_desc">Зображення з телефона за екранами. Панелі трохи його пропускають, а саме воно затемнене, щоб текст лишався читабельним. Зберігається на цьому телефоні.</string>
+    <string name="background_choose">Вибрати зображення</string>
+    <string name="background_failed">Не вдалося використати зображення.</string>
     <string name="ui_admin">Показувати функції адміністратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>
     <string name="ui_controls_bottom_desc">Кнопки мікрофона, звуку й трансляції та перемикач Канали/Чат розміщуються внизу екрана, під великим пальцем.</string>

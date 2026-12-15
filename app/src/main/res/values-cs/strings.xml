@@ -389,6 +389,10 @@
     <string name="echo_refused">Tento telefon neumí přehrávat zvuk hovoru přes reproduktor, proto hlasy hrají jako média. Ozvěně zabrání mluvení po stisku nebo sluchátka.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Obrázek na pozadí</string>
+    <string name="background_desc">Obrázek z telefonu za obrazovkami. Pole ho trochu prosvítí a je ztmavený, aby se text dobře četl. Zůstane v tomto telefonu.</string>
+    <string name="background_choose">Vybrat obrázek</string>
+    <string name="background_failed">Obrázek se nepodařilo použít.</string>
     <string name="ui_admin">Zobrazovat funkce správce</string>
     <string name="ui_controls_bottom">Tlačítka dole</string>
     <string name="ui_controls_bottom_desc">Tlačítka mikrofonu, zvuku a sdílení i přepínač Kanály/Chat se zobrazují dole na obrazovce, v dosahu palce.</string>

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Background picture:** Settings › UI's Background picture puts a picture from the phone behind the screens. The
+  boxes turn a little see-through so it shows, and it's darkened so the text stays easy to read. The picture stays on
+  the phone, made smaller than the photo it came from.
+
 ## 1.10.0 (2026-12-04)
 
 - **Hardware talk button:** Settings › General's "Volume buttons are push-to-talk" is now Hardware talk button. Tick

@@ -384,6 +384,10 @@
     <string name="echo_refused">این گوشی نمی‌تواند صدای تماس را از بلندگو پخش کند، پس صداها به‌صورت رسانه پخش می‌شوند. فشار برای صحبت یا هدفون از اکو جلوگیری می‌کند.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">تصویر پس‌زمینه</string>
+    <string name="background_desc">تصویری از گوشی شما در پس همه صفحه‌ها. کادرها کمی آن را نشان می‌دهند و تصویر تیره می‌شود تا متن خوانا بماند. در همین گوشی می‌ماند.</string>
+    <string name="background_choose">انتخاب تصویر</string>
+    <string name="background_failed">این تصویر استفاده نشد.</string>
     <string name="ui_admin">نمایش امکانات ادمین</string>
     <string name="ui_controls_bottom">دکمه‌ها در پایین</string>
     <string name="ui_controls_bottom_desc">دکمه‌های میکروفون، صدا و اشتراک‌گذاری و کلید کانال‌ها/چت پایین صفحه قرار می‌گیرند، در دسترس انگشت شست شما.</string>

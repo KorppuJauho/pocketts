@@ -389,6 +389,10 @@
     <string name="echo_refused">Ten telefon nie może odtwarzać dźwięku rozmowy przez głośnik, więc głosy są odtwarzane jako multimedia. Push-to-talk lub słuchawki pozwalają uniknąć echa.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Obraz w tle</string>
+    <string name="background_desc">Obraz z telefonu za ekranami. Panele przepuszczają go trochę, a obraz jest przyciemniony, żeby tekst pozostał czytelny. Zostaje w tym telefonie.</string>
+    <string name="background_choose">Wybierz obraz</string>
+    <string name="background_failed">Nie udało się użyć obrazu.</string>
     <string name="ui_admin">Pokazuj funkcje administratora</string>
     <string name="ui_controls_bottom">Przyciski na dole</string>
     <string name="ui_controls_bottom_desc">Przyciski mikrofonu, dźwięku i udostępniania oraz przełącznik Kanały/Czat są na dole ekranu, w zasięgu kciuka.</string>

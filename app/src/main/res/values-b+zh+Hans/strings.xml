@@ -367,6 +367,10 @@
     <string name="echo_refused">这部手机无法通过扬声器播放通话声音，因此语音以媒体方式播放。使用按键说话或耳机可避免回声。</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">背景图片</string>
+    <string name="background_desc">用手机里的图片作为界面背景。面板会略微透出它，图片也会压暗，文字仍然清晰可读。图片只保存在本机。</string>
+    <string name="background_choose">选择图片</string>
+    <string name="background_failed">无法使用这张图片。</string>
     <string name="ui_admin">显示管理功能</string>
     <string name="ui_controls_bottom">按钮置于底部</string>
     <string name="ui_controls_bottom_desc">麦克风、声音和分享按钮以及「频道/聊天」切换位于屏幕底部，拇指即可够到。</string>
