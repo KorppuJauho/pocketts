@@ -101,9 +101,12 @@ interface SettingsActions {
     fun setAvatar(uri: android.net.Uri) {}
     fun removeAvatar() {}
 
-    /** The person's own picture behind the screens (Settings › UI); [done] says whether it was kept. */
+    /** The person's own picture behind the screens (Settings › UI). */
     fun wallpaperOn(): Boolean = false
-    fun setWallpaper(uri: android.net.Uri, done: (Boolean) -> Unit) {}
+    /** The picture at [uri], for choosing the part that shows; null when it can't be read. */
+    fun readPicture(uri: android.net.Uri, done: (android.graphics.Bitmap?) -> Unit) {}
+    /** Keeps the chosen part as the background; [done] says whether it was kept. */
+    fun setWallpaper(picture: android.graphics.Bitmap, done: (Boolean) -> Unit) {}
     fun removeWallpaper() {}
     /** The identities kept on this phone. */
     fun identities(): List<IdentityInfo> = emptyList()
@@ -626,20 +629,33 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
 }
 
 /**
- * Settings › UI's picture behind the screens: Choose opens the phone's pictures, Remove goes back to the plain
- * background. The picture is kept on the phone, made smaller ([io.github.korppujauho.pocketts.Wallpaper]), and the
- * colours let it show through the boxes.
+ * Settings › UI's picture behind the screens: Choose opens the phone's pictures and then [BackgroundCropper] for the
+ * part that shows, Remove goes back to the plain background. The picture is kept on the phone, made smaller
+ * ([io.github.korppujauho.pocketts.Wallpaper]), and the colours let it show through the boxes.
  */
 @Composable
 private fun Background(actions: SettingsActions) {
     var shown by remember { mutableStateOf(actions.wallpaperOn()) }
     var failed by remember { mutableStateOf(false) }
+    var reading by remember { mutableStateOf(false) }
+    // The picture being looked through: the phone's own picture, until the part that shows is chosen
+    var placing by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val aspect = if (configuration.screenHeightDp <= 0) {
+        1f
+    } else {
+        configuration.screenWidthDp.toFloat() / configuration.screenHeightDp
+    }
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
-        if (uri != null) actions.setWallpaper(uri) { kept ->
-            shown = kept
-            failed = !kept
+        if (uri != null) {
+            failed = false
+            reading = true
+            actions.readPicture(uri) { picture ->
+                reading = false
+                if (picture == null) failed = true else placing = picture
+            }
         }
     }
     Group(stringResource(R.string.background_title), info = stringResource(R.string.background_desc)) {
@@ -657,7 +673,22 @@ private fun Background(actions: SettingsActions) {
                 failed = false
             }
         }
+        if (reading) Desc(stringResource(R.string.background_reading))
         if (failed) Desc(stringResource(R.string.background_failed))
+    }
+    placing?.let { picture ->
+        BackgroundCropper(
+            picture, aspect,
+            onCancel = { placing = null },
+        ) { part ->
+            placing = null
+            reading = true
+            actions.setWallpaper(part) { kept ->
+                reading = false
+                shown = kept
+                failed = !kept
+            }
+        }
     }
 }
 

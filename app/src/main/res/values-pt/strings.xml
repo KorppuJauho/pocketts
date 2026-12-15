@@ -377,6 +377,10 @@
     <string name="background_desc">Uma imagem do celular atrás das telas. Os painéis a deixam aparecer um pouco e ela fica escurecida para o texto continuar legível. Fica neste celular.</string>
     <string name="background_choose">Escolher imagem</string>
     <string name="background_failed">Não foi possível usar a imagem.</string>
+    <string name="background_reading">Lendo a imagem…</string>
+    <string name="background_place_title">Posicionar a imagem</string>
+    <string name="background_place_desc">Arraste a imagem e faça o gesto de pinça para ampliar: a moldura é a parte que as telas mostram.</string>
+    <string name="background_use">Usar esta parte</string>
     <string name="ui_admin">Mostrar funções de administrador</string>
     <string name="ui_controls_bottom">Botões embaixo</string>
     <string name="ui_controls_bottom_desc">Os botões de microfone, som e compartilhar e a troca Canais/Chat ficam na parte de baixo da tela, ao alcance do polegar.</string>

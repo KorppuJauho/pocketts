@@ -377,6 +377,10 @@
     <string name="background_desc">Una imagen de tu teléfono detrás de las pantallas. Los paneles la dejan ver un poco y está oscurecida para que el texto se lea bien. Se guarda en este teléfono.</string>
     <string name="background_choose">Elegir imagen</string>
     <string name="background_failed">No se ha podido usar la imagen.</string>
+    <string name="background_reading">Leyendo la imagen…</string>
+    <string name="background_place_title">Colocar la imagen</string>
+    <string name="background_place_desc">Arrastra la imagen y pellizca para acercarla: el marco es la parte que muestran las pantallas.</string>
+    <string name="background_use">Usar esta parte</string>
     <string name="ui_admin">Mostrar funciones de administración</string>
     <string name="ui_controls_bottom">Botones abajo</string>
     <string name="ui_controls_bottom_desc">Los botones de micrófono, sonido y compartir y el selector Canales/Chat están en la parte inferior de la pantalla, al alcance de tu pulgar.</string>

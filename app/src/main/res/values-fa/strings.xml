@@ -388,6 +388,10 @@
     <string name="background_desc">تصویری از گوشی شما در پس همه صفحه‌ها. کادرها کمی آن را نشان می‌دهند و تصویر تیره می‌شود تا متن خوانا بماند. در همین گوشی می‌ماند.</string>
     <string name="background_choose">انتخاب تصویر</string>
     <string name="background_failed">این تصویر استفاده نشد.</string>
+    <string name="background_reading">در حال خواندن تصویر…</string>
+    <string name="background_place_title">جای‌گذاری تصویر</string>
+    <string name="background_place_desc">تصویر را بکشید و برای بزرگ‌نمایی دو انگشت بگذارید: کادر همان بخشی است که همه صفحه‌ها نشان می‌دهند.</string>
+    <string name="background_use">استفاده از این بخش</string>
     <string name="ui_admin">نمایش امکانات ادمین</string>
     <string name="ui_controls_bottom">دکمه‌ها در پایین</string>
     <string name="ui_controls_bottom_desc">دکمه‌های میکروفون، صدا و اشتراک‌گذاری و کلید کانال‌ها/چت پایین صفحه قرار می‌گیرند، در دسترس انگشت شست شما.</string>

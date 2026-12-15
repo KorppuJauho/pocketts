@@ -397,6 +397,10 @@
     <string name="background_desc">Зображення з телефона за екранами. Панелі трохи його пропускають, а саме воно затемнене, щоб текст лишався читабельним. Зберігається на цьому телефоні.</string>
     <string name="background_choose">Вибрати зображення</string>
     <string name="background_failed">Не вдалося використати зображення.</string>
+    <string name="background_reading">Читання зображення…</string>
+    <string name="background_place_title">Розмістити зображення</string>
+    <string name="background_place_desc">Перетягуйте зображення й зводьте пальці, щоб збільшити: рамка — це частина, яку показують екрани.</string>
+    <string name="background_use">Використати цю частину</string>
     <string name="ui_admin">Показувати функції адміністратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>
     <string name="ui_controls_bottom_desc">Кнопки мікрофона, звуку й трансляції та перемикач Канали/Чат розміщуються внизу екрана, під великим пальцем.</string>
