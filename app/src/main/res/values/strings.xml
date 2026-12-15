@@ -394,7 +394,7 @@
     <string name="background_failed">The picture couldn\'t be used.</string>
     <string name="background_reading">Reading the picture…</string>
     <string name="background_place_title">Place the picture</string>
-    <string name="background_place_desc">Drag the picture, and pinch to zoom: the frame is the part every screen shows.</string>
+    <string name="background_place_desc">Drag the frame, and pull its corners: the part inside it is what every screen shows.</string>
     <string name="background_use">Use this part</string>
     <string name="ui_admin">Show admin functions</string>
     <string name="ui_controls_bottom">Buttons at the bottom</string>

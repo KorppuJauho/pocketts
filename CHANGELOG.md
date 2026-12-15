@@ -3,9 +3,9 @@
 ## Unreleased
 
 - **Background picture:** Settings › UI's Background picture puts a picture from the phone behind the screens. A
-  frame over the picture chooses the part that shows: drag it and pinch to zoom. The boxes turn a little see-through
-  so it shows, and it's darkened so the text stays easy to read. The picture stays on the phone, made smaller than
-  the photo it came from.
+  frame over the picture chooses the part that shows: drag it, and pull its corners. The boxes turn a little
+  see-through so it shows, and it's darkened so the text stays easy to read. The picture stays on the phone, made
+  smaller than the photo it came from, and a new picture shows at once.
 
 ## 1.10.1 (2026-12-17)
 

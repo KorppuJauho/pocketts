@@ -373,7 +373,7 @@
     <string name="background_failed">无法使用这张图片。</string>
     <string name="background_reading">正在读取图片…</string>
     <string name="background_place_title">选择显示区域</string>
-    <string name="background_place_desc">拖动图片移动、双指缩放：框内的部分就是各个界面显示的区域。</string>
+    <string name="background_place_desc">拖动边框、拉伸四角：框内的部分就是各个界面显示的区域。</string>
     <string name="background_use">使用这个区域</string>
     <string name="ui_admin">显示管理功能</string>
     <string name="ui_controls_bottom">按钮置于底部</string>

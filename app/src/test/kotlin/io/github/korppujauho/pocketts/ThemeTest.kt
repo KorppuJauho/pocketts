@@ -2,6 +2,7 @@ package io.github.korppujauho.pocketts
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -135,7 +136,7 @@ class LightThemeTest {
     @Test
     fun aPictureLeavesTheWindowBlackUnderIt() {
         // The page is see-through under a picture: what's under it is black, so no white flashes before it's drawn
-        val picture = io.github.korppujauho.pocketts.Wallpaper.Background(java.io.File("/no/such/picture.jpg"), 1L)
+        val picture = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
         compose.setContent { PocketTsTheme(TsColors().overPicture(), picture = picture) { } }
         compose.waitForIdle()
         assertEquals(Color.Black.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)

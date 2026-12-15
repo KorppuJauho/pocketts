@@ -376,7 +376,7 @@
     <string name="background_failed">Das Bild konnte nicht verwendet werden.</string>
     <string name="background_reading">Bild wird gelesen…</string>
     <string name="background_place_title">Bild platzieren</string>
-    <string name="background_place_desc">Ziehe das Bild und zoome mit zwei Fingern: Der Rahmen ist der Teil, den alle Bildschirme zeigen.</string>
+    <string name="background_place_desc">Ziehe den Rahmen und seine Ecken: Was darin liegt, zeigen alle Bildschirme.</string>
     <string name="background_use">Diesen Teil verwenden</string>
     <string name="ui_admin">Admin-Funktionen anzeigen</string>
     <string name="ui_controls_bottom">Tasten unten</string>

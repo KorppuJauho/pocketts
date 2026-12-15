@@ -379,7 +379,7 @@
     <string name="background_failed">No se ha podido usar la imagen.</string>
     <string name="background_reading">Leyendo la imagen…</string>
     <string name="background_place_title">Colocar la imagen</string>
-    <string name="background_place_desc">Arrastra la imagen y pellizca para acercarla: el marco es la parte que muestran las pantallas.</string>
+    <string name="background_place_desc">Arrastra el marco o tira de sus esquinas: la parte de dentro es la que muestran las pantallas.</string>
     <string name="background_use">Usar esta parte</string>
     <string name="ui_admin">Mostrar funciones de administración</string>
     <string name="ui_controls_bottom">Botones abajo</string>

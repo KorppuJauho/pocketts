@@ -399,7 +399,7 @@
     <string name="background_failed">Не вдалося використати зображення.</string>
     <string name="background_reading">Читання зображення…</string>
     <string name="background_place_title">Розмістити зображення</string>
-    <string name="background_place_desc">Перетягуйте зображення й зводьте пальці, щоб збільшити: рамка — це частина, яку показують екрани.</string>
+    <string name="background_place_desc">Перетягуйте рамку або тягніть за кути: те, що всередині, показують екрани.</string>
     <string name="background_use">Використати цю частину</string>
     <string name="ui_admin">Показувати функції адміністратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>

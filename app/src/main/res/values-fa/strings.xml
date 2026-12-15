@@ -390,7 +390,7 @@
     <string name="background_failed">این تصویر استفاده نشد.</string>
     <string name="background_reading">در حال خواندن تصویر…</string>
     <string name="background_place_title">جای‌گذاری تصویر</string>
-    <string name="background_place_desc">تصویر را بکشید و برای بزرگ‌نمایی دو انگشت بگذارید: کادر همان بخشی است که همه صفحه‌ها نشان می‌دهند.</string>
+    <string name="background_place_desc">کادر را بکشید یا گوشه‌هایش را بکشید: بخش درون آن همان است که همه صفحه‌ها نشان می‌دهند.</string>
     <string name="background_use">استفاده از این بخش</string>
     <string name="ui_admin">نمایش امکانات ادمین</string>
     <string name="ui_controls_bottom">دکمه‌ها در پایین</string>

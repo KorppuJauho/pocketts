@@ -382,7 +382,7 @@
     <string name="background_failed">Не удалось использовать картинку.</string>
     <string name="background_reading">Чтение картинки…</string>
     <string name="background_place_title">Разместить картинку</string>
-    <string name="background_place_desc">Двигайте картинку и сводите пальцы, чтобы увеличить: рамка — та часть, которую показывают экраны.</string>
+    <string name="background_place_desc">Перетащите рамку или потяните за углы: то, что внутри, показывают экраны.</string>
     <string name="background_use">Использовать эту часть</string>
     <string name="ui_admin">Показывать функции администратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>
