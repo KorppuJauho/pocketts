@@ -165,8 +165,10 @@ val Pop: PopColors
 fun PocketTsTheme(
     colors: TsColors = TsColors(),
     shapes: TsShapes = TsShapes(),
-    /** The person's background picture, when there is one: it's drawn behind the screens, under [colors]' page. */
-    picture: io.github.korppujauho.pocketts.Wallpaper.Background? = null,
+    /** The person's background picture, when there is one: it's drawn behind the screens, under [colors]' page.
+     *  It arrives decoded (an [androidx.compose.ui.graphics.ImageBitmap]), not as a file: the screens draw what they
+     *  were given, so a new picture shows at once, with no image loader's caches in between. */
+    picture: androidx.compose.ui.graphics.ImageBitmap? = null,
     content: @Composable () -> Unit,
 ) {
     val base = if (colors.light) androidx.compose.material3.lightColorScheme() else darkColorScheme()
@@ -200,24 +202,14 @@ fun PocketTsTheme(
     }
     CompositionLocalProvider(LocalTsColors provides colors, LocalTsShapes provides shapes) {
         MaterialTheme(colorScheme = scheme) {
-            // Every picture is the same file, so Coil's caches are left out: the one that was there before would show
-            val request = androidx.compose.runtime.remember(picture) {
-                picture?.let {
-                    coil3.request.ImageRequest.Builder(view.context)
-                        .data(it.file)
-                        .memoryCachePolicy(coil3.request.CachePolicy.DISABLED)
-                        .diskCachePolicy(coil3.request.CachePolicy.DISABLED)
-                        .build()
-                }
-            }
-            if (request == null) {
+            if (picture == null) {
                 Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
             } else {
                 // The picture fills the screen (cropped, not stretched); the page's colour darkens it, so the text in
                 // the gaps and on the see-through boxes reads
                 androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                    coil3.compose.AsyncImage(
-                        request, contentDescription = null, contentScale = ContentScale.Crop,
+                    androidx.compose.foundation.Image(
+                        picture, contentDescription = null, contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )
                     Surface(Modifier.fillMaxSize(), color = colors.page, content = content)

@@ -395,7 +395,7 @@
     <string name="background_failed">Nie udało się użyć obrazu.</string>
     <string name="background_reading">Wczytywanie obrazu…</string>
     <string name="background_place_title">Ustaw obraz</string>
-    <string name="background_place_desc">Przeciągnij obraz i zsuń palce, aby powiększyć: ramka to część pokazywana na ekranach.</string>
+    <string name="background_place_desc">Przeciągnij ramkę lub jej narożniki: część wewnątrz pokazywana jest na ekranach.</string>
     <string name="background_use">Użyj tej części</string>
     <string name="ui_admin">Pokazuj funkcje administratora</string>
     <string name="ui_controls_bottom">Przyciski na dole</string>

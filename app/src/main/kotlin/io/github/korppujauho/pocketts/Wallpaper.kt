@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.ColorSpace
 import android.graphics.ImageDecoder
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.RectF
 import android.net.Uri
 import java.io.File
@@ -22,20 +23,11 @@ object Wallpaper {
     /** The longest side a picture is read at: sharp on any phone's screen, and small enough to hold in memory. */
     const val MAX_SIDE = 2048
 
-    /**
-     * The picture on the phone, and a [version] that changes whenever it's replaced: the same file name is used for
-     * every picture, so the screens and Coil's caches would otherwise keep showing the one before.
-     */
-    data class Background(val file: File, val version: Long)
-
-    /** The part of a picture its frame shows, in the picture's own pixels. */
+    /** The part of a picture the frame shows, in the picture's own pixels. */
     data class Crop(val left: Float, val top: Float, val width: Float, val height: Float)
 
     /** The picture, when there is one. */
-    fun background(context: Context): Background? {
-        val file = File(context.filesDir, NAME)
-        return if (file.isFile && file.length() > 0) Background(file, file.lastModified()) else null
-    }
+    fun file(context: Context): File? = File(context.filesDir, NAME).takeIf { it.isFile && it.length() > 0 }
 
     /**
      * [uri]'s picture, made smaller ([MAX_SIDE]); null when it can't be read as a picture (a broken file, a video, a
@@ -79,22 +71,29 @@ object Wallpaper {
     }
 
     /**
-     * The part of a picture the frame shows: the picture is drawn [scale] times its own size, its middle in the
-     * frame's middle and moved by [offsetX] and [offsetY] (pixels). Kept inside the picture, so the frame is never
-     * empty.
+     * The frame's part of a picture: a frame at [left, top] of [width] × [height] over a picture shown at
+     * [dispW] × [dispH], as the picture's own pixels. The frame is held inside its room and the part inside the
+     * picture, so it's always a real part of it.
      */
-    fun crop(imageW: Int, imageH: Int, frameW: Float, frameH: Float, scale: Float, offsetX: Float, offsetY: Float): Crop {
-        val width = (frameW / scale).coerceAtMost(imageW.toFloat())
-        val height = (frameH / scale).coerceAtMost(imageH.toFloat())
-        val left = (((imageW * scale - frameW) / 2 - offsetX) / scale).coerceIn(0f, (imageW - width).coerceAtLeast(0f))
-        val top = (((imageH * scale - frameH) / 2 - offsetY) / scale).coerceIn(0f, (imageH - height).coerceAtLeast(0f))
-        return Crop(left, top, width, height)
+    fun cropFromDisplay(imageW: Int, imageH: Int, dispW: Float, dispH: Float, left: Float, top: Float, width: Float, height: Float): Crop {
+        val shownW = width.coerceIn(0f, dispW)
+        val shownH = height.coerceIn(0f, dispH)
+        val shownLeft = left.coerceIn(0f, (dispW - shownW).coerceAtLeast(0f))
+        val shownTop = top.coerceIn(0f, (dispH - shownH).coerceAtLeast(0f))
+        // The picture is drawn bigger or smaller than itself by dispW / imageW: the frame back into the picture's pixels
+        val toImage = if (imageW <= 0 || dispW <= 0f || imageH <= 0 || dispH <= 0f) 1f else imageW.toFloat() / dispW
+        val toImageY = if (imageH <= 0 || dispH <= 0f) 1f else imageH.toFloat() / dispH
+        val w = (shownW * toImage).coerceIn(1f, imageW.toFloat())
+        val h = (shownH * toImageY).coerceIn(1f, imageH.toFloat())
+        val leftPix = (shownLeft * toImage).coerceIn(0f, (imageW - w).coerceAtLeast(0f))
+        val topPix = (shownTop * toImageY).coerceIn(0f, (imageH - h).coerceAtLeast(0f))
+        return Crop(leftPix, topPix, w, h)
     }
 
     /** [picture]'s [crop], as a picture of [outW] × [outH]. */
     fun cut(picture: Bitmap, crop: Crop, outW: Int, outH: Int): Bitmap {
         val out = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
-        val src = android.graphics.Rect(
+        val src = Rect(
             crop.left.roundToInt().coerceIn(0, picture.width - 1),
             crop.top.roundToInt().coerceIn(0, picture.height - 1),
             (crop.left + crop.width).roundToInt().coerceIn(1, picture.width),

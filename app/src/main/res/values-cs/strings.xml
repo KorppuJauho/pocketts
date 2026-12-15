@@ -395,7 +395,7 @@
     <string name="background_failed">Obrázek se nepodařilo použít.</string>
     <string name="background_reading">Načítání obrázku…</string>
     <string name="background_place_title">Umístění obrázku</string>
-    <string name="background_place_desc">Obrázek přetáhněte a přiblížte dvěma prsty: rámeček je část, kterou ukazují všechny obrazovky.</string>
+    <string name="background_place_desc">Přetáhněte rámeček nebo táhněte za jeho rohy: část uvnitř ukazují všechny obrazovky.</string>
     <string name="background_use">Použít tuto část</string>
     <string name="ui_admin">Zobrazovat funkce správce</string>
     <string name="ui_controls_bottom">Tlačítka dole</string>

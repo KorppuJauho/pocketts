@@ -1,47 +1,48 @@
 package io.github.korppujauho.pocketts
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
-/** The part of a picture the frame shows, and what tells a new background picture from the one before it. */
+/** The frame over a picture shown whole: where it lands, as the picture's own pixels. */
 class WallpaperTest {
-    // A 2000 × 1000 picture covering a 1080 × 2400 frame: it's drawn 2.4 times its size, and the frame takes the
-    // 450 × 1000 part in its middle
-    private val frame = Wallpaper.crop(2000, 1000, 1080f, 2400f, scale = 2.4f, offsetX = 0f, offsetY = 0f)
+    // A 2000 × 1000 picture shown at 1000 × 500: half its size, so one shown pixel is two of the picture's
+    private fun crop(left: Float, top: Float, width: Float, height: Float) =
+        Wallpaper.cropFromDisplay(2000, 1000, 1000f, 500f, left, top, width, height)
 
     @Test
-    fun theMiddleOfThePicture() {
-        assertEquals(450f, frame.width, 0.01f)
-        assertEquals(1000f, frame.height, 0.01f)
-        assertEquals(775f, frame.left, 0.01f)
-        assertEquals(0f, frame.top, 0.01f)
+    fun aFrameInTheMiddleTakesThePartUnderIt() {
+        // A frame at 250, 100 of 300 × 200 shown is at 500, 200 of 600 × 400 in the picture
+        val c = crop(250f, 100f, 300f, 200f)
+        assertEquals(500f, c.left, 0.01f)
+        assertEquals(200f, c.top, 0.01f)
+        assertEquals(600f, c.width, 0.01f)
+        assertEquals(400f, c.height, 0.01f)
     }
 
     @Test
-    fun movedToItsEdgeTheFrameStopsAtTheEdge() {
-        // Dragged to the right, the picture shows its left part; dragged further, the frame stays on the picture
-        val right = Wallpaper.crop(2000, 1000, 1080f, 2400f, scale = 2.4f, offsetX = 5000f, offsetY = 0f)
-        assertEquals(0f, right.left, 0.01f)
-        val left = Wallpaper.crop(2000, 1000, 1080f, 2400f, scale = 2.4f, offsetX = -5000f, offsetY = 0f)
-        assertEquals(1550f, left.left, 0.01f)
+    fun aFrameOffThePictureIsHeldInsideIt() {
+        // Wider than the picture shown, and started past its edge: it's held inside
+        val c = crop(-50f, -50f, 1200f, 700f)
+        assertEquals(0f, c.left, 0.01f)
+        assertEquals(0f, c.top, 0.01f)
+        assertEquals(2000f, c.width, 0.01f)
+        assertEquals(1000f, c.height, 0.01f)
     }
 
     @Test
-    fun zoomedInTheFrameTakesLess() {
-        val closer = Wallpaper.crop(2000, 1000, 1080f, 2400f, scale = 4.8f, offsetX = 0f, offsetY = 0f)
-        assertEquals(225f, closer.width, 0.01f)
-        assertEquals(500f, closer.height, 0.01f)
-        // Still in the middle of the picture
-        assertEquals(887.5f, closer.left, 0.01f)
-        assertEquals(250f, closer.top, 0.01f)
+    fun aFrameIsNeverSmallerThanAPixel() {
+        val c = crop(100f, 100f, 0.2f, 0.2f)
+        assertEquals(1f, c.width, 0.01f)
+        assertEquals(1f, c.height, 0.01f)
     }
 
     @Test
-    fun aNewPictureIsNotTheOneBefore() {
-        // Same file, new picture: the version is what makes the screens draw it again
-        val file = java.io.File("/no/such/background.jpg")
-        assertNotEquals(Wallpaper.Background(file, 1L), Wallpaper.Background(file, 2L))
-        assertEquals(Wallpaper.Background(file, 2L), Wallpaper.Background(file, 2L))
+    fun aTallPictureIsShownAtItsOwnScale() {
+        // A 1000 × 2000 picture at 500 × 1000: the frame's height follows the picture's own share, not its width's
+        val c = Wallpaper.cropFromDisplay(1000, 2000, 500f, 1000f, 100f, 250f, 200f, 400f)
+        assertEquals(200f, c.left, 0.01f)
+        assertEquals(500f, c.top, 0.01f)
+        assertEquals(400f, c.width, 0.01f)
+        assertEquals(800f, c.height, 0.01f)
     }
 }

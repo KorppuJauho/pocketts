@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.asImageBitmap
 import io.github.korppujauho.pocketts.proto.Chat
 import io.github.korppujauho.pocketts.proto.JoinLink
 import io.github.korppujauho.pocketts.proto.ServerModel
@@ -183,7 +184,8 @@ class MainActivity : ComponentActivity() {
         current = this
         favorites.value = Favorites.load(this)
         // The picture behind the screens, when one was chosen (Settings › UI)
-        backgroundPicture.value = Wallpaper.background(this)
+        Wallpaper.file(this)?.let { decodeBackground(it) }
+        backgroundOn.value = backgroundImage.value != null || Wallpaper.file(this) != null
         Session.load(this)
         // A TeamSpeak link that opened the app: asked first, and no favourite connects by itself meanwhile
         val linked = savedInstanceState == null && openLink(intent)
@@ -203,9 +205,10 @@ class MainActivity : ComponentActivity() {
             if (!info.isInPictureInPictureMode && lifecycle.currentState == androidx.lifecycle.Lifecycle.State.CREATED) Session.stopWatching()
         }
         setContent {
-            val picture by backgroundPicture.collectAsState()
-            // With a picture, the page darkens it and the boxes are a little see-through: chosen once, as it changes
-            val colors = remember(picture) { if (picture == null) TsColors() else TsColors().overPicture() }
+            val picture by backgroundImage.collectAsState()
+            // With a picture, the page darkens it and the boxes are a little see-through: chosen once, as it turns on
+            val on by backgroundOn.collectAsState()
+            val colors = remember(on) { if (on) TsColors().overPicture() else TsColors() }
             PocketTsTheme(colors, picture = picture) { App() }
         }
         // How long a start took, from the app's process starting to the first screen drawn (only a fresh start: the
@@ -305,9 +308,21 @@ private val canBoth by lazy { MainActivity.current?.let { DualCamera.pair(it) !=
 /** The favourites, shared by the screens (they change from both). */
 private val favorites = kotlinx.coroutines.flow.MutableStateFlow<List<Favorite>>(emptyList())
 
-/** The picture behind the screens (Settings › UI), shared by the theme: null when there's none. Its version changes
- * whenever it's replaced, so the screens redraw with the new one at once. */
-private val backgroundPicture = kotlinx.coroutines.flow.MutableStateFlow<Wallpaper.Background?>(null)
+/** The background picture (Settings › UI) in two parts, so nothing is cached in between:
+ *  - [backgroundOn]: whether there is one, known as soon as the app starts, so the colours darken for it at once;
+ *  - [backgroundImage]: the picture itself, decoded from the file off the screen's thread. A new picture is decoded
+ *    again and arrives as a new bitmap, so the screens redraw with it at once. */
+private val backgroundOn = kotlinx.coroutines.flow.MutableStateFlow(false)
+private val backgroundImage = kotlinx.coroutines.flow.MutableStateFlow<androidx.compose.ui.graphics.ImageBitmap?>(null)
+
+/** [file]'s picture, decoded off the screen's thread and handed to the screens. */
+private fun decodeBackground(file: java.io.File) {
+    kotlin.concurrent.thread(name = "background", isDaemon = true) {
+        val bitmap = android.graphics.BitmapFactory.decodeFile(file.absolutePath) ?: return@thread
+        val image = bitmap.asImageBitmap()
+        MainActivity.current?.runOnUiThread { backgroundImage.value = image }
+    }
+}
 
 @Composable
 private fun App() {
@@ -581,7 +596,7 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
     override fun setAvatar(uri: android.net.Uri) = Session.setAvatar(context, uri)
     override fun removeAvatar() = Session.removeAvatar()
 
-    override fun wallpaperOn() = backgroundPicture.value != null
+    override fun wallpaperOn() = backgroundOn.value
 
     override fun readPicture(uri: android.net.Uri, done: (android.graphics.Bitmap?) -> Unit) {
         val app = context.applicationContext
@@ -594,17 +609,21 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
 
     override fun setWallpaper(picture: android.graphics.Bitmap, done: (Boolean) -> Unit) {
         val app = context.applicationContext
-        // A new picture has the same file name as the old: the new version is what makes the screens draw it
         kotlin.concurrent.thread(name = "background", isDaemon = true) {
             val kept = Wallpaper.save(app, picture) // takes the picture with it
-            if (kept) backgroundPicture.value = Wallpaper.background(app)
+            if (kept) {
+                // What the screens show is what was written to the file, decoded anew: a new picture always arrives
+                Wallpaper.file(app)?.let { decodeBackground(it) }
+                backgroundOn.value = true
+            }
             MainActivity.current?.runOnUiThread { done(kept) }
         }
     }
 
     override fun removeWallpaper() {
         Wallpaper.clear(context.applicationContext)
-        backgroundPicture.value = null
+        backgroundImage.value = null
+        backgroundOn.value = false
     }
     override fun identities(): List<IdentityInfo> {
         val s = Settings(context)

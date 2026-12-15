@@ -383,7 +383,7 @@
     <string name="background_failed">Impossibile usare l\'immagine.</string>
     <string name="background_reading">Lettura dell\'immagine…</string>
     <string name="background_place_title">Posiziona l\'immagine</string>
-    <string name="background_place_desc">Trascina l\'immagine e pizzica per ingrandire: la cornice è la parte che mostrano le schermate.</string>
+    <string name="background_place_desc">Trascina la cornice o tirane gli angoli: la parte dentro è quella che mostrano le schermate.</string>
     <string name="background_use">Usa questa parte</string>
     <string name="ui_admin">Mostra le funzioni admin</string>
     <string name="ui_controls_bottom">Pulsanti in basso</string>

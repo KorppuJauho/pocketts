@@ -379,7 +379,7 @@
     <string name="background_failed">Não foi possível usar a imagem.</string>
     <string name="background_reading">Lendo a imagem…</string>
     <string name="background_place_title">Posicionar a imagem</string>
-    <string name="background_place_desc">Arraste a imagem e faça o gesto de pinça para ampliar: a moldura é a parte que as telas mostram.</string>
+    <string name="background_place_desc">Arraste a moldura ou puxe os cantos: a parte de dentro é a que as telas mostram.</string>
     <string name="background_use">Usar esta parte</string>
     <string name="ui_admin">Mostrar funções de administrador</string>
     <string name="ui_controls_bottom">Botões embaixo</string>

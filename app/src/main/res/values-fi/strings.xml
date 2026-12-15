@@ -376,7 +376,7 @@
     <string name="background_failed">Kuvaa ei voitu käyttää.</string>
     <string name="background_reading">Kuvaa luetaan…</string>
     <string name="background_place_title">Aseta kuva</string>
-    <string name="background_place_desc">Vedä kuvaa ja nipistä lähentääksesi: kehys on se osa, jonka näytöt näyttävät.</string>
+    <string name="background_place_desc">Vedä kehystä tai sen kulmia: sisällä oleva osa näkyy kaikilla näytöillä.</string>
     <string name="background_use">Käytä tätä osaa</string>
     <string name="ui_admin">Näytä ylläpitotoiminnot</string>
     <string name="ui_controls_bottom">Painikkeet alareunassa</string>
