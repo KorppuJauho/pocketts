@@ -33,6 +33,9 @@ scripts/dev.sh test                            # the TeamSpeak connection (tspro
 scripts/dev.sh gradle :app:testDebugUnitTest   # the app
 ```
 
+GitHub runs the same tests and the release build on every pull request (the "Checks" check), and it has to pass
+before the pull request can be merged.
+
 Try the change on a real phone as well. [docs/TESTING.md](docs/TESTING.md) lists what to try by hand. Sound
 especially behaves differently from one phone maker to another.
 
