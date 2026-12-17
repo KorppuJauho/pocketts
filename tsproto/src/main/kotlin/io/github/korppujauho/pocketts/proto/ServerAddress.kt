@@ -110,9 +110,13 @@ object ServerAddress {
     data class Resolved(val host: String, val port: Int, val how: String)
 
     fun resolve(typed: Typed, dns: SrvLookup, nicknames: NicknameLookup? = null, log: (String) -> Unit = {}): Resolved {
-        typed.port?.let { return Resolved(typed.host, it, "as typed") }
-        if (isIpLiteral(typed.host)) return Resolved(typed.host, DEFAULT_PORT, "as typed")
+        if (isIpLiteral(typed.host)) return Resolved(typed.host, typed.port ?: DEFAULT_PORT, "as typed")
         val name = typed.host.trimEnd('.').lowercase()
+        // A name with a port: its host's TSDNS still says where the server is, as the TeamSpeak apps ask it. Some hosts'
+        // own domain is a web server, and TSDNS points elsewhere ("ip:$PORT", the port as typed)
+        typed.port?.let { port ->
+            return askTsdns(name, dns, port, log) ?: Resolved(typed.host, port, "as typed")
+        }
 
         // 0. A server nickname: TeamSpeak's nickname service knows where it is (an unknown one goes on as a name)
         if (nicknames != null && isNickname(Typed(name, null))) {
@@ -144,19 +148,25 @@ object ServerAddress {
         }
 
         // 2. TeamSpeak's name service, for the name and the domains above it
+        askTsdns(name, dns, null, log)?.let { return it }
+
+        // 3. The name itself
+        return Resolved(name, DEFAULT_PORT, "name")
+    }
+
+    /** Asks the TSDNS servers of [name] and the domains above it; [port] is the one typed, if any. */
+    private fun askTsdns(name: String, dns: SrvLookup, port: Int?, log: (String) -> Unit): Resolved? {
         for (domain in parents(name)) {
             val services = try { dns.srv("_tsdns._tcp.$domain") } catch (e: Exception) { emptyList() }
             for (s in services.sortedWith(srvOrder)) {
                 try {
-                    tsdns(s.target, s.port, name)?.let { return it }
+                    tsdns(s.target, s.port, name, port)?.let { return it }
                 } catch (e: Exception) {
                     log("TSDNS at ${LogPrivacy.server(s.target)}:${s.port} failed: ${LogPrivacy.text(e.message)}")
                 }
             }
         }
-
-        // 3. The name itself
-        return Resolved(name, DEFAULT_PORT, "name")
+        return null
     }
 
     /** "a.b.example.com" → itself, "b.example.com", "example.com". */
@@ -171,8 +181,11 @@ object ServerAddress {
     private fun pick(records: List<Srv>): Srv? =
         records.filter { it.target.isNotEmpty() && it.target != "." && it.port > 0 }.sortedWith(srvOrder).firstOrNull()
 
-    /** Asks a TSDNS server: send the name, get "address:port" back (or "404"). */
-    private fun tsdns(host: String, port: Int, name: String): Resolved? {
+    /**
+     * Asks a TSDNS server: send the name, get "address:port" back (or "404"). The answer's port can be "$PORT": the port
+     * the person typed ([typedPort]), else the default one.
+     */
+    private fun tsdns(host: String, port: Int, name: String, typedPort: Int?): Resolved? {
         Socket().use { s ->
             s.connect(InetSocketAddress(host.trimEnd('.'), port), 3000)
             s.soTimeout = 3000
@@ -184,10 +197,11 @@ object ServerAddress {
                 if (n <= 0) break
                 out.write(buf, 0, n)
             }
-            val answer = out.toString("US-ASCII").trim()
+            val answer = out.toString("US-ASCII").trim().replace("\$PORT", (typedPort ?: DEFAULT_PORT).toString())
             if (answer.startsWith("404") || answer.contains("No Match", ignoreCase = true)) return null
-            val typed = parse(answer) ?: return null
-            return Resolved(typed.host, typed.port ?: DEFAULT_PORT, "TSDNS")
+            val found = parse(answer) ?: return null
+            // An answer without a port keeps the one typed
+            return Resolved(found.host, found.port ?: typedPort ?: DEFAULT_PORT, "TSDNS")
         }
     }
 }
