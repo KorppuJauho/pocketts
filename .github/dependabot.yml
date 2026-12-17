@@ -9,8 +9,12 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Kotlin (the compiler and its Gradle plugins) on its own, as code scanning may not read a new version yet
+      kotlin:
+        patterns: ["org.jetbrains.kotlin.*", "org.jetbrains.kotlin:*"]
       libraries:
         update-types: [minor, patch]
+        exclude-patterns: ["org.jetbrains.kotlin.*", "org.jetbrains.kotlin:*"]
 
   # The actions the workflows use
   - package-ecosystem: github-actions
