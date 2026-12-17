@@ -1,3 +1,5 @@
+@file:OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+
 package io.github.korppujauho.pocketts
 
 import androidx.compose.foundation.Image
@@ -78,7 +80,6 @@ class PlayStoreTest {
     }
 
     // The person menu opens in a window of its own over the channels: the whole screen is captured
-    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
     @Test
     fun person() {
         compose.setContent {

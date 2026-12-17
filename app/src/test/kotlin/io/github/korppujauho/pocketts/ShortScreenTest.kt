@@ -1,3 +1,5 @@
+@file:OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+
 package io.github.korppujauho.pocketts
 
 import androidx.compose.ui.test.assertCountEquals

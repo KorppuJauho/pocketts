@@ -1,3 +1,5 @@
+@file:OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+
 package io.github.korppujauho.pocketts
 
 import androidx.compose.foundation.layout.height
@@ -259,8 +261,10 @@ class ScreenshotTest {
     @get:Rule
     val compose = androidx.compose.ui.test.junit4.createComposeRule()
 
+    /** The example server's creation time: a fixed day (October 2025), so its pictures don't change with the month. */
+    private val CREATED = "1760000000"
+
     // Popups open in windows of their own: the whole screen is captured
-    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
     private fun popup(name: String, content: @Composable () -> Unit) {
         compose.setContent { PocketTsTheme { content() } }
         compose.waitForIdle()
@@ -302,7 +306,7 @@ class ScreenshotTest {
             server = hashMapOf(
                 "virtualserver_welcomemessage" to "Welcome! Be nice, and read the [b]rules[/b] channel.",
                 "virtualserver_maxclients" to "32", "virtualserver_uptime" to "${3 * 86400 + 4 * 3600}", "received_at" to "$now",
-                "virtualserver_created" to "${now / 1000 - 400 * 86400}",
+                "virtualserver_created" to CREATED,
                 "virtualserver_hostbutton_url" to "https://example.com", "virtualserver_hostbutton_tooltip" to "Our website",
                 "virtualserver_version" to "6.0.0-beta5 [Build: 1730000000]", "virtualserver_platform" to "Linux",
             ),
@@ -318,7 +322,7 @@ class ScreenshotTest {
             serverName = "TeamSpeak 6 Server", address = "ts.example.com", clientCount = 7, channelCount = 12,
             server = hashMapOf(
                 "virtualserver_maxclients" to "32", "virtualserver_uptime" to "${3 * 86400}", "received_at" to "$now",
-                "virtualserver_created" to "${now / 1000 - 400 * 86400}", "virtualserver_version" to "6.0.0-beta5", "virtualserver_platform" to "Linux",
+                "virtualserver_created" to CREATED, "virtualserver_version" to "6.0.0-beta5", "virtualserver_platform" to "Linux",
             ),
         )
         io.github.korppujauho.pocketts.ui.ServerInfoDialog(s, onDismiss = {})

@@ -6,6 +6,7 @@ import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.TimeUnit
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /** Connecting to an address where no TeamSpeak server answers says so, not that a connection was lost. */
@@ -44,9 +45,9 @@ class ConnectFailTest {
 
     @Test
     fun anUnknownName() {
-        val e = endFor("no-such-server.invalid", 9987)
-        assertTrue(e?.reason?.startsWith("Couldn't connect: no server found at \"no-such-server.invalid\"") == true, "was: ${e?.reason}")
-        assertEquals(TsClient.End.NO_SUCH_HOST, e?.end)
-        assertEquals("no-such-server.invalid", e?.detail)
+        val e = assertNotNull(endFor("no-such-server.invalid", 9987))
+        assertTrue(e.reason.startsWith("Couldn't connect: no server found at \"no-such-server.invalid\""), "was: ${e.reason}")
+        assertEquals(TsClient.End.NO_SUCH_HOST, e.end)
+        assertEquals("no-such-server.invalid", e.detail)
     }
 }
