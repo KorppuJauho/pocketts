@@ -2,7 +2,7 @@
 agp = "9.5.3"
 # Held at 2.4 until GitHub's code scanning (CodeQL) can read Kotlin 2.5: Dependabot's own pull request for
 # Kotlin shows it, its CodeQL check passing once it can.
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 composeBom = "2026.12.00"
 activityCompose = "1.13.0"
 junit = "6.1.3"
