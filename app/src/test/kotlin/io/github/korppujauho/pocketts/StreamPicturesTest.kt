@@ -1,3 +1,5 @@
+@file:OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+
 package io.github.korppujauho.pocketts
 
 import android.graphics.BitmapFactory
@@ -45,7 +47,6 @@ class StreamPicturesTest {
     /** The full screen is a window of its own: opened with its button, and the whole screen captured. */
     @Test
     @Config(qualifiers = "w891dp-h411dp-land-xxhdpi")
-    @OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
     fun fullScreen() {
         compose.setContent { Screen(StreamExample.watching(), StreamExample.game()) }
         compose.onNodeWithContentDescription(RuntimeEnvironment.getApplication().getString(R.string.stream_full_screen)).performClick()
