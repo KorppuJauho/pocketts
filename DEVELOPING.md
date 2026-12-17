@@ -66,6 +66,13 @@ freezes, sound, route) and a picture every few seconds (also in `dist/viewer/`).
 page's `/clock` on the phone and share the screen: the viewer reads the clock from the stream and logs the delay from
 the phone's screen to its own.
 
+## Checks on pull requests
+
+Every pull request to `main` is built and tested by GitHub Actions (`.github/workflows/checks.yml`): all the tests and
+the release build, unsigned, whose lint checks and shrinking catch what the tests don't. It's a required check in
+`main`'s branch protection, so a pull request can't be merged until it passes. It runs without secrets. When tests
+fail, their reports are in the run's artifacts.
+
 ## Releasing
 
 A release is a signed APK attached to a GitHub release, built by GitHub Actions from the tagged commit
