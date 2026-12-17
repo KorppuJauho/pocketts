@@ -351,7 +351,10 @@ object Session : TsClient.Listener {
         }
         val prev = _state.value
         val identityKey = Settings(app).identityKey(t.identity)
-        if (!keepChat) synchronized(historyLock) { historyServer = null }
+        if (!keepChat) {
+            synchronized(historyLock) { historyServer = null }
+            drafts.clear()
+        }
         _voices.value = Voices()
         _state.value = UiState(
             phase = Phase.CONNECTING, address = address, inputMuted = prev.inputMuted, outputMuted = prev.outputMuted,
@@ -393,6 +396,7 @@ object Session : TsClient.Listener {
 
     fun disconnect() {
         target = null // we leave: no reconnecting
+        drafts.clear()
         retryTask?.cancel(false)
         if (_state.value.reconnecting > 0 && client == null) {
             finish(null)
@@ -734,6 +738,15 @@ object Session : TsClient.Listener {
 
     // ====== Chat ======
 
+    // Each conversation's unsent text, for this connection only: in memory, never saved
+    private val drafts = java.util.concurrent.ConcurrentHashMap<Chat.Key, String>()
+
+    fun draft(key: Chat.Key): String = drafts[key].orEmpty()
+
+    fun setDraft(key: Chat.Key, text: String) {
+        if (text.isEmpty()) drafts.remove(key) else drafts[key] = text
+    }
+
     /** Sends a message to a conversation: our channel, the server, or a person (who must be on the server). */
     fun send(key: Chat.Key, text: String) {
         val c = client ?: return
@@ -763,6 +776,7 @@ object Session : TsClient.Listener {
     }
 
     fun closePrivate(uid: String) {
+        drafts.remove(Chat.Key.Private(uid))
         client?.post {
             chat.close(uid)
             publishChat()

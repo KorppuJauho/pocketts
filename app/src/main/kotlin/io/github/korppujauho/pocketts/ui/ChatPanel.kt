@@ -37,7 +37,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -108,6 +107,8 @@ fun ChatPanel(
     onSend: (Chat.Key, String) -> Unit,
     onPicture: (List<Uri>, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
+    draft: (Chat.Key) -> String = { "" },
+    onDraft: (Chat.Key, String) -> Unit = { _, _ -> },
 ) {
     Panel(modifier, header = {
         Row(
@@ -142,6 +143,7 @@ fun ChatPanel(
             else -> stringResource(R.string.chat_message_to_them)
         }
         MessageBox(
+            key, draft, onDraft,
             placeholder, enabled = state.phase == Session.Phase.CONNECTED,
             pictures = key is Chat.Key.Channel, sendingPicture = state.sendingPicture, progress = state.sendingProgress,
             onPicture = onPicture,
@@ -391,6 +393,9 @@ fun formatted(text: String, linkColor: Color): AnnotatedString = buildAnnotatedS
 
 @Composable
 private fun MessageBox(
+    key: Chat.Key,
+    draft: (Chat.Key) -> String,
+    onDraft: (Chat.Key, String) -> Unit,
     placeholder: String,
     enabled: Boolean,
     pictures: Boolean,
@@ -399,7 +404,12 @@ private fun MessageBox(
     onPicture: (List<Uri>, String) -> Unit,
     onSend: (String) -> Unit,
 ) {
-    var text by rememberSaveable { mutableStateOf("") }
+    // Each conversation its own unsent text: switching chats keeps it there, and doesn't carry it to another
+    var text by remember(key) { mutableStateOf(draft(key)) }
+    fun type(value: String) {
+        text = value
+        onDraft(key, value)
+    }
     var pending by remember { mutableStateOf<List<Uri>>(emptyList()) }
     var menu by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -463,10 +473,10 @@ private fun MessageBox(
             if (sendingPicture) return
             onPicture(chosen, text)
             pending = emptyList()
-            text = ""
+            type("")
         } else if (text.isNotBlank()) {
             onSend(text)
-            text = ""
+            type("")
         }
     }
     Row(
@@ -501,7 +511,7 @@ private fun MessageBox(
         ) {
             if (text.isEmpty()) Text(placeholder, color = Ts.placeholder, fontSize = 15.sp, maxLines = 1)
             BasicTextField(
-                value = text, onValueChange = { text = it }, enabled = enabled,
+                value = text, onValueChange = { type(it) }, enabled = enabled,
                 textStyle = TextStyle(color = Ts.typed, fontSize = 15.sp),
                 cursorBrush = SolidColor(Ts.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
