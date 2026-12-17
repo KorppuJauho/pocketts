@@ -2,18 +2,22 @@
 # protection): all the tests, and the release build (unsigned here), whose lint checks and shrinking catch what the
 # tests don't. The same build image as scripts/dev.sh and the release. No secrets: the release key stays in the
 # release environment, which only v* tags can use.
+# On main (after each merge) it runs once more to keep the download cache: GitHub lets pull requests read a cache
+# saved on main, but not one saved by another pull request.
 name: Checks
 
 on:
   # Every pull request, whatever it changes: a required check that doesn't run leaves the pull request waiting
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# A new push to the same pull request replaces the run still going
+# A new push to the same pull request (or to main) replaces the run still going
 concurrency:
   group: checks-${{ github.ref }}
   cancel-in-progress: true
@@ -26,14 +30,17 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
-      # Gradle's downloads and Robolectric's Android jars (about 200 MB), so they aren't downloaded on every run
-      - uses: actions/cache@v6
+      # Gradle's downloads and Robolectric's Android jars (about 1 GB in all), so they aren't downloaded on every run:
+      # Maven Central refuses repeated downloads (429 Too Many Requests). Read here, saved only by runs on main (below),
+      # so pull requests don't each keep a copy nothing else can use.
+      - id: cache
+        uses: actions/cache/restore@v6
         with:
-          path: |
+          path: &cached |
             ~/pocketts-cache/gradle/caches/modules-2
             ~/pocketts-cache/gradle/wrapper
             ~/pocketts-cache/m2
-          key: build-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts') }}
+          key: &key build-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts') }}
           restore-keys: build-
       - name: Build image
         run: docker build -f docker/build.Dockerfile -t pocketts-build --build-arg ACCEPT_ANDROID_SDK_LICENSE=yes docker
@@ -45,6 +52,12 @@ jobs:
             -e POCKETTS_BUILD_ROOT=/out \
             pocketts-build ./gradlew --no-daemon --console=plain \
               :tsproto:test :app:testDebugUnitTest :app:assembleRelease
+      - name: Save the download cache
+        if: github.event_name == 'push' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: *cached
+          key: *key
       # Which tests failed and why (Actions › this run › Artifacts)
       - name: Test reports
         if: failure()

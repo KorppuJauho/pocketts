@@ -72,6 +72,8 @@ Every pull request to `main` is built and tested by GitHub Actions (`.github/wor
 the release build, unsigned, whose lint checks and shrinking catch what the tests don't. It's a required check in
 `main`'s branch protection, so a pull request can't be merged until it passes. It runs without secrets. When tests
 fail, their reports are in the run's artifacts.
+It also runs on `main` after each merge, only to keep the download cache that pull requests start from (Maven
+Central refuses repeated downloads).
 
 ## Releasing
 
