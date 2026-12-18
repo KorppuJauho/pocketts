@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.1 (2026-12-17)
+
+- **Server addresses with a port at hosting companies:** some hosts give a server a short address with a port, such
+  as `ts.example.com:9270`, and their own TeamSpeak name service (TSDNS) says where the server really is. PocketTS now
+  asks it when a port is typed too, as TeamSpeak's apps do, so those addresses connect. Reported on Reddit.
+
 ## 1.10.0 (2026-12-04)
 
 - **Hardware talk button:** Settings › General's "Volume buttons are push-to-talk" is now Hardware talk button. Tick
