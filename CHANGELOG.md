@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Connection info:** when someone opens your connection info in TeamSpeak's own client, it now shows your ping,
+  packet loss and bandwidth instead of zeros. The server asks each client for its figures and PocketTS didn't
+  answer; it now measures them from its own traffic (ping/pong round trips, packet id gaps, bytes in and out) and
+  answers with `setconnectioninfo`, as the official client and other TeamSpeak clients do.
+
 ## 1.10.1 (2026-12-17)
 
 - **Server addresses with a port at hosting companies:** some hosts give a server a short address with a port, such
