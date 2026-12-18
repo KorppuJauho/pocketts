@@ -370,6 +370,14 @@
     <string name="echo_refused">Bu telefon arama sesini hoparlörden çalamıyor, bu yüzden konuşmalar medya olarak çalınır. Bas-konuş ya da kulaklık yankıyı önler.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Arka plan resmi</string>
+    <string name="background_desc">Ekranların arkasında telefonundan bir resim. Kutular onu biraz gösterir ve yazı okunaklı kalsın diye karartılır. Bu telefonda saklanır.</string>
+    <string name="background_choose">Resim seç</string>
+    <string name="background_failed">Resim kullanılamadı.</string>
+    <string name="background_reading">Resim okunuyor…</string>
+    <string name="background_place_title">Resmi yerleştir</string>
+    <string name="background_place_desc">Çerçeveyi veya köşelerini sürükleyin: içindeki kısım ekranlarda gösterilir.</string>
+    <string name="background_use">Bu kısmı kullan</string>
     <string name="ui_admin">Yönetici işlevlerini göster</string>
     <string name="ui_controls_bottom">Düğmeler altta</string>
     <string name="ui_controls_bottom_desc">Mikrofon, ses ve paylaşma düğmeleri ile Kanallar/Sohbet geçişi ekranın altında, başparmağının yetişeceği yerde durur.</string>

@@ -2,6 +2,7 @@ package io.github.korppujauho.pocketts
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -81,6 +82,24 @@ class ThemeTest {
             seen.take(3),
         )
     }
+
+    @Test
+    fun aBackgroundPictureShowsThroughDarkened() {
+        val plain = TsColors()
+        val through = plain.overPicture()
+        // Today's screens are solid: nothing behind them would show
+        assertEquals(1f, plain.page.alpha)
+        assertEquals(1f, plain.panel.alpha)
+        // A picture is seen through the gaps (darkened) and a little through the boxes, which keep their own colour
+        assertTrue(through.page.alpha in 0.4f..0.8f)
+        assertTrue(through.panel.alpha >= 0.8f)
+        assertTrue(through.card.alpha >= 0.8f)
+        assertEquals(Color.Black, through.page.copy(alpha = 1f))
+        // Only the surfaces are see-through: the words keep the colours they had
+        assertEquals(plain.text, through.text)
+        assertEquals(plain.muted, through.muted)
+        assertEquals(plain.accent, through.accent)
+    }
 }
 
 /** A light theme turns Android's own parts and the status bar's icons light-theme too; the window follows the page. */
@@ -112,5 +131,14 @@ class LightThemeTest {
         compose.waitForIdle()
         assertFalse(statusBarsLight())
         assertEquals(TsColors().page.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
+    }
+
+    @Test
+    fun aPictureLeavesTheWindowBlackUnderIt() {
+        // The page is see-through under a picture: what's under it is black, so no white flashes before it's drawn
+        val picture = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap.Config.ARGB_8888).asImageBitmap()
+        compose.setContent { PocketTsTheme(TsColors().overPicture(), picture = picture) { } }
+        compose.waitForIdle()
+        assertEquals(Color.Black.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
     }
 }

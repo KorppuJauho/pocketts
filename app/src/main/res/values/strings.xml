@@ -388,6 +388,14 @@
     <string name="echo_refused">This phone can\'t play phone call sound through its loudspeaker, so voices play as media. Push-to-talk or headphones avoid echo.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Background picture</string>
+    <string name="background_desc">A picture from your phone behind the screens. The boxes let it show through a little, and it\'s darkened so the text stays easy to read. It\'s kept on this phone.</string>
+    <string name="background_choose">Choose picture</string>
+    <string name="background_failed">The picture couldn\'t be used.</string>
+    <string name="background_reading">Reading the picture…</string>
+    <string name="background_place_title">Place the picture</string>
+    <string name="background_place_desc">Drag the frame, and pull its corners: the part inside it is what every screen shows.</string>
+    <string name="background_use">Use this part</string>
     <string name="ui_admin">Show admin functions</string>
     <string name="ui_controls_bottom">Buttons at the bottom</string>
     <string name="ui_controls_bottom_desc">The microphone, sound and share buttons and the Channels/Chat switch sit at the bottom of the screen, within reach of your thumb.</string>

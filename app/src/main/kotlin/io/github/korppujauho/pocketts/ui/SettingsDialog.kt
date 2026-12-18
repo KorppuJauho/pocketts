@@ -100,6 +100,14 @@ interface SettingsActions {
     fun audioInUse(): io.github.korppujauho.pocketts.AudioInUse? = null
     fun setAvatar(uri: android.net.Uri) {}
     fun removeAvatar() {}
+
+    /** The person's own picture behind the screens (Settings › UI). */
+    fun wallpaperOn(): Boolean = false
+    /** The picture at [uri], for choosing the part that shows; null when it can't be read. */
+    fun readPicture(uri: android.net.Uri, done: (android.graphics.Bitmap?) -> Unit) {}
+    /** Keeps the chosen part as the background; [done] says whether it was kept. */
+    fun setWallpaper(picture: android.graphics.Bitmap, done: (Boolean) -> Unit) {}
+    fun removeWallpaper() {}
     /** The identities kept on this phone. */
     fun identities(): List<IdentityInfo> = emptyList()
     /** An identity's name and nickname changed (connected with it, the server hears the new nickname). */
@@ -280,7 +288,7 @@ private fun TabContents(
         1 -> Playback(v, voice, actions, onChange)
         2 -> Capture(v, actions, onChange)
         3 -> {
-            Ui(v, onChange)
+            Ui(v, actions, onChange)
             Language(language, applied = savedLanguage, onChange = onLanguage) {
                 onDismiss()
                 // The screen is made again in the new language
@@ -620,9 +628,74 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     }
 }
 
+/**
+ * Settings › UI's picture behind the screens: Choose opens the phone's pictures and then [BackgroundCropper] for the
+ * part that shows, Remove goes back to the plain background. The picture is kept on the phone, made smaller
+ * ([io.github.korppujauho.pocketts.Wallpaper]), and the colours let it show through the boxes.
+ */
+@Composable
+private fun Background(actions: SettingsActions) {
+    var shown by remember { mutableStateOf(actions.wallpaperOn()) }
+    var failed by remember { mutableStateOf(false) }
+    var reading by remember { mutableStateOf(false) }
+    // The picture being looked through: the phone's own picture, until the part that shows is chosen
+    var placing by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val aspect = if (configuration.screenHeightDp <= 0) {
+        1f
+    } else {
+        configuration.screenWidthDp.toFloat() / configuration.screenHeightDp
+    }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
+    ) { uri ->
+        if (uri != null) {
+            failed = false
+            reading = true
+            actions.readPicture(uri) { picture ->
+                reading = false
+                if (picture == null) failed = true else placing = picture
+            }
+        }
+    }
+    Group(stringResource(R.string.background_title), info = stringResource(R.string.background_desc)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton(stringResource(R.string.background_choose)) {
+                failed = false
+                pick.launch(
+                    androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            }
+            // Only when there's one to remove
+            if (shown) SecondaryButton(stringResource(R.string.remove)) {
+                actions.removeWallpaper()
+                shown = false
+                failed = false
+            }
+        }
+        if (reading) Desc(stringResource(R.string.background_reading))
+        if (failed) Desc(stringResource(R.string.background_failed))
+    }
+    placing?.let { picture ->
+        BackgroundCropper(
+            picture, aspect,
+            onCancel = { placing = null },
+        ) { part ->
+            placing = null
+            reading = true
+            actions.setWallpaper(part) { kept ->
+                reading = false
+                shown = kept
+                failed = !kept
+            }
+        }
+    }
+}
+
 /** How the app looks and what it offers. */
 @Composable
-private fun Ui(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
+private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
+    Background(actions)
     Group {
         Check(stringResource(R.string.ui_admin), v.adminTools, note = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
     }
