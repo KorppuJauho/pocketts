@@ -448,6 +448,8 @@ private object SessionActions : ServerActions {
     override fun toggleSound() = Session.toggleSound()
     override fun openSettings() {}
     override fun send(key: Chat.Key, text: String) = Session.send(key, text)
+    override fun draft(key: Chat.Key) = Session.draft(key)
+    override fun setDraft(key: Chat.Key, text: String) = Session.setDraft(key, text)
     override fun openPrivate(person: ServerModel.Client) = Session.openPrivate(person)
     override fun closePrivate(uid: String) = Session.closePrivate(uid)
     override fun poke(person: ServerModel.Client, text: String) = Session.poke(person, text)

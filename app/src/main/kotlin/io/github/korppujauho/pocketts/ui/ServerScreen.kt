@@ -77,6 +77,9 @@ interface ServerActions {
     fun toggleSound()
     fun openSettings()
     fun send(key: Chat.Key, text: String)
+    /** A conversation's unsent text, kept while connected so switching chats doesn't lose it or send it elsewhere. */
+    fun draft(key: Chat.Key): String = ""
+    fun setDraft(key: Chat.Key, text: String) {}
     fun openPrivate(person: ServerModel.Client)
     fun closePrivate(uid: String)
     fun poke(person: ServerModel.Client, text: String)
@@ -430,6 +433,8 @@ fun ServerScreen(
                 onCloseTab = actions::closePrivate,
                 onSend = actions::send,
                 onPicture = actions::sendPictures,
+                draft = actions::draft,
+                onDraft = actions::setDraft,
                 modifier = Modifier.fillMaxSize(),
             )
         }
