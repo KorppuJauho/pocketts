@@ -262,8 +262,9 @@ fun ServerInfoDialog(state: Session.UiState, onDismiss: () -> Unit, onPrivilegeK
                 }
                 if (banner != null) {
                     val link = v["virtualserver_hostbanner_url"].orEmpty().takeIf { it.startsWith("https://", ignoreCase = true) }
-                    coil3.compose.AsyncImage(
-                        banner, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
+                    androidx.compose.foundation.Image(
+                        rememberBannerPainter(banner, "The server's banner"), contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
                         modifier = Modifier.fillMaxWidth().heightIn(max = 200.dp).clip(TsShape.corner(10.dp))
                             .then(if (link != null) Modifier.clickable { uri.openUri(link) } else Modifier),
                     )

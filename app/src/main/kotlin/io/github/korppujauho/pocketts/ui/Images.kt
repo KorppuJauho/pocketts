@@ -17,7 +17,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -52,7 +55,10 @@ import coil3.compose.AsyncImage
 import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
 import coil3.size.Precision
+import io.github.korppujauho.pocketts.AppLog
 import io.github.korppujauho.pocketts.TsFile
+import io.github.korppujauho.pocketts.proto.LogPrivacy
+import kotlinx.coroutines.delay
 import io.github.korppujauho.pocketts.proto.ServerModel
 
 /**
@@ -92,6 +98,56 @@ fun TsIcon(id: Long, server: String, size: Dp = 16.dp) {
     var failed by remember(id, server) { mutableStateOf(false) }
     if (failed) return
     AsyncImage(file, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(size), onError = { failed = true })
+}
+
+/** How long to wait before asking a web picture again: a slow image host's first answer often times out. */
+internal val WEB_RETRY_MS = longArrayOf(5_000, 15_000, 45_000)
+
+/** Why a web picture failed, for the debug log: the kind of failure only (an error's text may hold the address). */
+internal fun webFailure(t: Throwable): String = when (t) {
+    is java.net.SocketTimeoutException, is java.io.InterruptedIOException -> "timed out"
+    is java.net.UnknownHostException -> "no such host"
+    is java.net.ConnectException -> "refused the connection"
+    is coil3.network.HttpException -> "answered HTTP ${t.response.code}"
+    else -> t.javaClass.simpleName
+}
+
+/**
+ * A banner's painter, loaded at its own size. A web picture ([model] an address) that fails is asked again after
+ * [waits], then left alone; each failure goes to the debug log as [what] (the host marked as a server's).
+ */
+@Composable
+internal fun rememberBannerPainter(
+    model: Any,
+    what: String,
+    imageLoader: coil3.ImageLoader = coil3.SingletonImageLoader.get(LocalContext.current),
+    waits: LongArray = WEB_RETRY_MS,
+): coil3.compose.AsyncImagePainter {
+    val context = LocalContext.current
+    var attempt by remember(model) { mutableIntStateOf(0) }
+    // At its own size: loaded whole (not to the size it's drawn at, which waits for a drawing). Each try has to differ
+    // from the one before (an equal request isn't loaded again), so a retry carries its number
+    val request = remember(model, attempt) {
+        ImageRequest.Builder(context).data(model).size(coil3.size.Size.ORIGINAL)
+            .apply { if (attempt > 0) memoryCacheKeyExtra("try", attempt.toString()) }
+            .build()
+    }
+    val painter = coil3.compose.rememberAsyncImagePainter(request, imageLoader)
+    val state by painter.state.collectAsState()
+    LaunchedEffect(state) {
+        val error = state as? coil3.compose.AsyncImagePainter.State.Error ?: return@LaunchedEffect
+        val url = model as? String ?: return@LaunchedEffect
+        val host = runCatching { java.net.URI(url).host }.getOrNull()
+        val wait = waits.getOrNull(attempt)
+        AppLog.log(
+            "$what from ${LogPrivacy.server(host)} couldn't be loaded (try ${attempt + 1}): ${webFailure(error.result.throwable)}" +
+                if (wait != null) ", trying again in ${(wait + 999) / 1000} s" else ", given up",
+        )
+        if (wait == null) return@LaunchedEffect
+        delay(wait)
+        attempt++
+    }
+    return painter
 }
 
 /**
