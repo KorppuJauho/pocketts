@@ -44,7 +44,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
 
     enum class State { DISCONNECTED, CONNECTING, CONNECTED, DISCONNECTING }
 
-    private object Type {
+    internal object Type {
         const val VOICE = 0
         const val VOICE_WHISPER = 1
         const val COMMAND = 2
@@ -175,6 +175,10 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     private val pacer = CommandPacer()
     private var drainLater: ScheduledFuture<*>? = null
 
+    // The figures other people's clients see about us (ConnectionStats.kt), and the pings waiting for their pong
+    private val stats = ConnectionStats()
+    private val pingTimes = HashMap<Int, Long>()
+
     // ====== API (any thread) ======
 
     fun connect(options: Options) {
@@ -253,6 +257,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         outId.fill(0); outGen.fill(0); inGen.fill(0); nextIn.fill(-1)
         early.forEach { it.clear() }
         pending.clear()
+        pingTimes.clear()
+        stats.reset()
         initPending = null
         fragments = null
         disconnectReason = null
@@ -385,16 +391,16 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         }, wait, TimeUnit.MILLISECONDS)
     }
 
-    private fun sendCommandNow(cmd: String) {
+    private fun sendCommandNow(cmd: String, type: Int = Type.COMMAND) {
         val data = cmd.toByteArray(Charsets.UTF_8)
         if (data.size <= MAX_CONTENT) {
-            sendOutgoing(data, Type.COMMAND)
+            sendOutgoing(data, type)
             return
         }
         // Too big for one packet: fragments, flagged on the first and the last
         val chunks = (data.indices step MAX_CONTENT).map { data.copyOfRange(it, minOf(it + MAX_CONTENT, data.size)) }
         chunks.forEachIndexed { i, chunk ->
-            sendOutgoing(chunk, Type.COMMAND, if (i == 0 || i == chunks.size - 1) FLAG_FRAGMENTED else 0)
+            sendOutgoing(chunk, type, if (i == 0 || i == chunks.size - 1) FLAG_FRAGMENTED else 0)
         }
     }
 
@@ -433,6 +439,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
 
     private fun sendRaw(raw: ByteArray) {
         val s = socket ?: return
+        // Every datagram that leaves counts, the resends too (they cost the same on the wire)
+        stats.outgoing(raw[MAC + 4].toInt() and 0x0f, raw.size)
         try {
             s.send(DatagramPacket(raw, raw.size))
         } catch (e: Exception) {
@@ -469,6 +477,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         }
         lastHeard = now()
         heardAny = true
+        stats.incoming(type, id, gen, raw.size)
 
         when (type) {
             Type.INIT -> handleInit(data)
@@ -480,10 +489,18 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
             Type.ACK, Type.ACK_LOW -> if (data.size >= 2) {
                 val acked = ((data[0].toInt() and 0xff) shl 8) or (data[1].toInt() and 0xff)
                 val ackedType = if (type == Type.ACK) Type.COMMAND else Type.COMMAND_LOW
-                pending.remove((ackedType shl 16) or acked)
+                // A first-try ack tells the round trip; a resent packet's would flatter it
+                pending.remove((ackedType shl 16) or acked)?.let { p ->
+                    if (p.last == p.first) stats.addRtt((now() - p.first).toDouble())
+                }
             }
             Type.PING -> sendOutgoing(ByteArray(2).also { it[0] = (id shr 8).toByte(); it[1] = id.toByte() }, Type.PONG)
-            Type.PONG -> {}
+            Type.PONG -> if (data.size >= 2) {
+                // The pong carries the ping's id, in its content or in its own packet id, depending on the server
+                val echoed = ((data[0].toInt() and 0xff) shl 8) or (data[1].toInt() and 0xff)
+                val sent = pingTimes.remove(echoed) ?: pingTimes.remove(id)
+                if (sent != null) stats.addRtt((now() - sent).toDouble())
+            }
             Type.VOICE, Type.VOICE_WHISPER -> if (data.size >= 5) {
                 listener.onVoice(
                     Voice(
@@ -583,6 +600,11 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
             "initivexpand" -> initIvExpand(cmd)
             "initivexpand2" -> initIvExpand2(cmd)
             "initserver" -> initServer(cmd)
+            "notifyconnectioninforequest" -> {
+                // Someone is viewing this client's connection info: the server asks for our figures, and the
+                // answer goes out right away on the low channel, the way the official client sends it
+                sendCommandNow(stats.setConnectionInfo(), Type.COMMAND_LOW)
+            }
             "notifyclientleftview" -> if (cmd.groups.any { it["clid"]?.toIntOrNull() == clientId }) {
                 val msg = cmd["reasonmsg"].orEmpty()
                 end = when (cmd["reasonid"]) {
@@ -732,7 +754,11 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         state = State.CONNECTED
         log("Connected, client id $clientId")
         pinger = exec.scheduleWithFixedDelay({
-            if (state == State.CONNECTED) sendOutgoing(ByteArray(0), Type.PING)
+            if (state == State.CONNECTED) {
+                stats.secondPassed()
+                pingTimes[outId[Type.PING]] = now()
+                sendOutgoing(ByteArray(0), Type.PING)
+            }
         }, 1000, 1000, TimeUnit.MILLISECONDS)
         listener.onConnected(clientId)
     }
