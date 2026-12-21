@@ -23,6 +23,36 @@ object Wallpaper {
     /** The longest side a picture is read at: sharp on any phone's screen, and small enough to hold in memory. */
     const val MAX_SIDE = 2048
 
+    /**
+     * The longest side a background needs: the screen's own (either way round, as it turns), and never more than
+     * [MAX_SIDE]. A small screen, like a radio's, keeps only what it can show.
+     */
+    fun screenSide(): Int {
+        val m = android.content.res.Resources.getSystem().displayMetrics
+        return maxOf(m.widthPixels, m.heightPixels).takeIf { it > 0 }?.coerceAtMost(MAX_SIDE) ?: MAX_SIDE
+    }
+
+    /** [width] × [height] made smaller to fit [longest] on its longer side (never bigger), each at least 1. */
+    fun fitted(width: Int, height: Int, longest: Int): Pair<Int, Int> {
+        val scale = minOf(1.0, longest.toDouble() / maxOf(width, height, 1))
+        return (width * scale).roundToInt().coerceAtLeast(1) to (height * scale).roundToInt().coerceAtLeast(1)
+    }
+
+    /** The kept picture, at most [longest] on its longer side; null when there's none or it can't be read. Blocking. */
+    fun load(context: Context, longest: Int = screenSide()): Bitmap? {
+        val f = file(context) ?: return null
+        return try {
+            ImageDecoder.decodeBitmap(ImageDecoder.createSource(f)) { decoder, info, _ ->
+                val (w, h) = fitted(info.size.width, info.size.height, longest)
+                if (w < info.size.width) decoder.setTargetSize(w, h)
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            }
+        } catch (e: Exception) {
+            AppLog.log("The background picture couldn't be read: ${e.javaClass.simpleName}")
+            null
+        }
+    }
+
     /** The part of a picture the frame shows, in the picture's own pixels. */
     data class Crop(val left: Float, val top: Float, val width: Float, val height: Float)
 
