@@ -42,6 +42,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -174,6 +175,7 @@ fun ServerScreen(
     startChat: Chat.Key = Chat.Key.Channel(0),
     startSettings: Int? = null,
     startEditing: Boolean = false, // in the channel edit mode (screenshots)
+    startSearch: String? = null, // the search open with this typed (screenshots)
     favorites: List<io.github.korppujauho.pocketts.Favorite> = emptyList(),
     egl: org.webrtc.EglBase? = null,
     canBoth: Boolean = false, // the phone can use both cameras at once
@@ -209,6 +211,47 @@ fun ServerScreen(
     val editMode = editing && state.voice.adminTools && state.phase == Session.Phase.CONNECTED && view == View.CHANNELS
     androidx.activity.compose.BackHandler(editMode) { editing = false }
     val items = remember(state.tree) { flattenTree(state.tree) }
+    // Searching the channel list (the header's magnifier): what's typed, what it finds, and the match jumped to
+    var searching by rememberSaveable { mutableStateOf(startSearch != null) }
+    var query by rememberSaveable { mutableStateOf(startSearch.orEmpty()) }
+    var chosenHit by remember { mutableStateOf<SearchHit?>(null) }
+    val hits = remember(items, query) { searchHits(items, query) }
+    // The match shown: the one jumped to while it's still found, else (new text, people moving) the first
+    val currentHit = if (chosenHit in hits) chosenHit else hits.firstOrNull()
+    val treeState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // To the match jumped to: its channel's box, and a person a little further down (a big channel's people are in it)
+    LaunchedEffect(currentHit) {
+        val hit = currentHit ?: return@LaunchedEffect
+        val index = items.indexOfFirst { it.node.channel.id == hit.channel }
+        if (index < 0) return@LaunchedEffect
+        val row = hit.client?.let { id -> items[index].node.clients.indexOfFirst { it.id == id } } ?: -1
+        val offset = if (row < 0) 0 else with(density) { (44.dp + 36.dp * row - 120.dp).roundToPx() }.coerceAtLeast(0)
+        treeState.animateScrollToItem(index, offset)
+    }
+    fun openSearch() {
+        searching = true
+        editing = false
+        view = View.CHANNELS
+    }
+    fun closeSearch() {
+        searching = false
+        query = ""
+        chosenHit = null
+    }
+    fun jump(step: Int) {
+        if (hits.isEmpty()) return
+        val i = hits.indexOf(currentHit).coerceAtLeast(0)
+        chosenHit = hits[(i + step).mod(hits.size)]
+    }
+    androidx.activity.compose.BackHandler(searching) { closeSearch() }
+    val searchBar = @Composable {
+        SearchBar(
+            query, { query = it }, found = hits.size, at = hits.indexOf(currentHit).coerceAtLeast(0),
+            onPrevious = { jump(-1) }, onNext = { jump(1) }, onClose = { closeSearch() },
+        )
+    }
+    val canSearch = state.phase == Session.Phase.CONNECTED
 
     // A private chat whose tab was closed: back to the channel
     if (chatKey is Chat.Key.Private && state.privateTabs.none { it.uid == (chatKey as Chat.Key.Private).uid }) chatKey = Chat.Key.Channel(0)
@@ -256,7 +299,7 @@ fun ServerScreen(
     val short = isShortScreen()
     val ptt = state.voice.activation == io.github.korppujauho.pocketts.VoiceSettings.Activation.PTT
     // Typing in the chat: the keyboard needs the room, so the buttons and the switch step aside until it closes
-    val typing = view == View.CHAT &&
+    val typing = (view == View.CHAT || searching) &&
         androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
     // Settings › UI › Buttons at the bottom: the buttons and the switch go under the view, closer to the thumb
     val bottom = state.voice.controlsAtBottom
@@ -410,7 +453,10 @@ fun ServerScreen(
                 } else {
                     ChannelTree(
                         items,
-                        TreeContext(state.ownId, state.ownChannel, voices, state.serverKey, state.badges, actions::watch) { it.id !in state.cannotTalk },
+                        TreeContext(
+                            state.ownId, state.ownChannel, voices, state.serverKey, state.badges, actions::watch,
+                            search = if (searching) TreeSearch(query, currentHit) else null,
+                        ) { it.id !in state.cannotTalk },
                         onChannel = { ch ->
                             if (ch.id == state.ownChannel) return@ChannelTree
                             // A spacer is a channel too (some servers' AFK channel), but easily tapped by mistake: only when allowed
@@ -424,6 +470,7 @@ fun ServerScreen(
                         onPerson = { person = it },
                         modifier = Modifier.fillMaxSize(),
                         onLongChannel = if (state.phase == Session.Phase.CONNECTED) ({ ch -> actions.channelDescription(ch); infoChannel = ch.id }) else null,
+                        listState = treeState,
                     )
                 }
             }
@@ -453,15 +500,18 @@ fun ServerScreen(
                 sharing = state.stream.sharing != null, onShare = onShare,
                 onFavourites = { serversMenu = true }, favouritesMenu = favouritesMenu,
                 onSettings = { settings = 0 }, onLeave = actions::disconnect,
+                onSearch = if (canSearch) ({ openSearch() }) else null,
             )
             Column(Modifier.weight(1f).fillMaxHeight().padding(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (searching) Column { searchBar() }
                 whisperStrip()
                 streams()
                 if (!typing) ViewSwitch(view, unread = unread, compact = true) { view = it }
                 Box(Modifier.fillMaxWidth().weight(1f)) { viewContent() }
             }
         } else Column(Modifier.fillMaxSize()) {
-            AppHeader {
+            if (searching) searchBar() else AppHeader {
+                if (canSearch) HeaderButton(androidx.compose.material.icons.Icons.Filled.Search, stringResource(R.string.search)) { openSearch() }
                 HeaderButton(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red) { actions.disconnect() }
                 androidx.compose.foundation.layout.Box {
                     HeaderButton(androidx.compose.material.icons.Icons.Filled.Star, stringResource(R.string.servers)) { serversMenu = true }
@@ -728,6 +778,7 @@ private fun SideColumn(
     sharing: Boolean, onShare: (() -> Unit)?,
     onFavourites: () -> Unit, favouritesMenu: @Composable () -> Unit,
     onSettings: () -> Unit, onLeave: () -> Unit,
+    onSearch: (() -> Unit)? = null,
 ) {
     var more by remember { mutableStateOf(false) }
     Column(
@@ -761,6 +812,7 @@ private fun SideColumn(
                         onClick = { more = false; onClick() },
                     )
                 if (onShare != null) item(Icons.AutoMirrored.Filled.ScreenShare, stringResource(if (sharing) R.string.stop else R.string.share), if (sharing) Ts.share else Ts.text, onShare)
+                if (onSearch != null) item(Icons.Filled.Search, stringResource(R.string.search), onClick = onSearch)
                 item(Icons.Filled.Star, stringResource(R.string.servers), onClick = onFavourites)
                 item(Icons.Filled.Settings, stringResource(R.string.settings), onClick = onSettings)
             }

@@ -586,6 +586,14 @@
 
     <!-- Server screen -->
     <string name="servers">Servery</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">Hledat</string>
+    <string name="search_hint">Hledat lidi a kanály</string>
+    <string name="search_count_a11y">Shoda %1$d z %2$d</string>
+    <string name="search_none">Žádné shody</string>
+    <string name="search_previous">Předchozí shoda</string>
+    <string name="search_next">Další shoda</string>
+    <string name="search_close">Zavřít hledání</string>
     <string name="connected">Připojeno</string>
     <!-- %1$s is the server's address -->
     <string name="connecting_to">Připojování k %1$s…</string>

@@ -76,6 +76,8 @@ data class TsColors(
     val you: Color = Color(0xFFC084FC),
     val youBorder: Color = Color(0xFFA855F7),
     val whisper: Color = Color(0xFFF59E0B), // whispering: the hold button, the list, and who whispers
+    val search: Color = Color(0xFFFACC15), // what a search found, marked in a name (as browsers mark found text)
+    val onSearch: Color = Color(0xFF1C1917), // the marked letters, dark on the yellow
     val meterOff: Color = Color(0xFF64748B), // a level meter below the voice activation level
 
     val talkButton: Color = Color(0xC71E1F22), // the round hold-to-talk button

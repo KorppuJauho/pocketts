@@ -539,6 +539,14 @@
 
     <!-- Server screen -->
     <string name="servers">Palvelimet</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">Haku</string>
+    <string name="search_hint">Hae ihmisiä ja kanavia</string>
+    <string name="search_count_a11y">Osuma %1$d / %2$d</string>
+    <string name="search_none">Ei osumia</string>
+    <string name="search_previous">Edellinen osuma</string>
+    <string name="search_next">Seuraava osuma</string>
+    <string name="search_close">Sulje haku</string>
     <string name="connected">Yhdistetty</string>
     <string name="connecting_to">Yhdistetään: %1$s…</string>
     <string name="reconnecting_old">Yhdistetään uudelleen… Palvelimella on vielä vanha yhteytesi: odotetaan, että se vapautuu.</string>

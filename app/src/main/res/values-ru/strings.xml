@@ -563,6 +563,14 @@
 
     <!-- Server screen -->
     <string name="servers">Серверы</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">Поиск</string>
+    <string name="search_hint">Искать людей и каналы</string>
+    <string name="search_count_a11y">Совпадение %1$d из %2$d</string>
+    <string name="search_none">Нет совпадений</string>
+    <string name="search_previous">Предыдущее совпадение</string>
+    <string name="search_next">Следующее совпадение</string>
+    <string name="search_close">Закрыть поиск</string>
     <string name="connected">Подключено</string>
     <string name="connecting_to">Подключение к %1$s…</string>
     <string name="reconnecting_old">Переподключение… На сервере ещё осталось ваше старое соединение: ждём, пока он его отпустит.</string>

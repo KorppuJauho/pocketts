@@ -539,6 +539,14 @@
 
     <!-- Server screen -->
     <string name="servers">Server</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">Suchen</string>
+    <string name="search_hint">Personen und Channels suchen</string>
+    <string name="search_count_a11y">Treffer %1$d von %2$d</string>
+    <string name="search_none">Keine Treffer</string>
+    <string name="search_previous">Vorheriger Treffer</string>
+    <string name="search_next">Nächster Treffer</string>
+    <string name="search_close">Suche schließen</string>
     <string name="connected">Verbunden</string>
     <string name="connecting_to">Verbinde mit %1$s…</string>
     <string name="reconnecting_old">Verbinde erneut… Der Server hat noch deine alte Verbindung: Warte, bis er sie freigibt.</string>
