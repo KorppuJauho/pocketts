@@ -165,12 +165,9 @@ fun BackgroundCropper(
                             val crop = Wallpaper.cropFromDisplay(
                                 picture.width, picture.height, shown.width, shown.height, r.left, r.top, r.width(), r.height(),
                             )
-                            onUse(
-                                Wallpaper.cut(
-                                    picture, crop,
-                                    crop.width.roundToInt().coerceAtLeast(1), crop.height.roundToInt().coerceAtLeast(1),
-                                )
-                            )
+                            // Kept no bigger than the screen can show: a small screen needn't store (or hold) more
+                            val (w, h) = Wallpaper.fitted(crop.width.roundToInt(), crop.height.roundToInt(), Wallpaper.screenSide())
+                            onUse(Wallpaper.cut(picture, crop, w, h))
                         }
                     }
                 }

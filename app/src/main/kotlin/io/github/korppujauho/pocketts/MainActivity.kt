@@ -184,8 +184,10 @@ class MainActivity : ComponentActivity() {
         current = this
         favorites.value = Favorites.load(this)
         // The picture behind the screens, when one was chosen (Settings › UI)
-        Wallpaper.file(this)?.let { decodeBackground(it) }
-        backgroundOn.value = backgroundImage.value != null || Wallpaper.file(this) != null
+        // Read once: a screen made again (turned, a new language) keeps the one already read
+        val hasPicture = Wallpaper.file(this) != null
+        if (hasPicture && backgroundImage.value == null) decodeBackground(applicationContext)
+        backgroundOn.value = hasPicture
         Session.load(this)
         // A TeamSpeak link that opened the app: asked first, and no favourite connects by itself meanwhile
         val linked = savedInstanceState == null && openLink(intent)
@@ -315,12 +317,18 @@ private val favorites = kotlinx.coroutines.flow.MutableStateFlow<List<Favorite>>
 private val backgroundOn = kotlinx.coroutines.flow.MutableStateFlow(false)
 private val backgroundImage = kotlinx.coroutines.flow.MutableStateFlow<androidx.compose.ui.graphics.ImageBitmap?>(null)
 
-/** [file]'s picture, decoded off the screen's thread and handed to the screens. */
-private fun decodeBackground(file: java.io.File) {
+// Each new picture (or its removal) counts up: a reading that finishes after a newer change is dropped
+private val backgroundVersion = java.util.concurrent.atomic.AtomicInteger()
+
+/**
+ * The kept picture, read off the screen's thread at the screen's size and handed to the screens. Straight into
+ * [backgroundImage] (a state flow takes it from any thread), so it isn't lost while no screen is there (turning).
+ */
+private fun decodeBackground(app: android.content.Context) {
+    val version = backgroundVersion.incrementAndGet()
     kotlin.concurrent.thread(name = "background", isDaemon = true) {
-        val bitmap = android.graphics.BitmapFactory.decodeFile(file.absolutePath) ?: return@thread
-        val image = bitmap.asImageBitmap()
-        MainActivity.current?.runOnUiThread { backgroundImage.value = image }
+        val image = Wallpaper.load(app)?.asImageBitmap() ?: return@thread
+        if (backgroundVersion.get() == version) backgroundImage.value = image
     }
 }
 
@@ -615,7 +623,7 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
             val kept = Wallpaper.save(app, picture) // takes the picture with it
             if (kept) {
                 // What the screens show is what was written to the file, decoded anew: a new picture always arrives
-                Wallpaper.file(app)?.let { decodeBackground(it) }
+                decodeBackground(app)
                 backgroundOn.value = true
             }
             MainActivity.current?.runOnUiThread { done(kept) }
@@ -624,6 +632,7 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
 
     override fun removeWallpaper() {
         Wallpaper.clear(context.applicationContext)
+        backgroundVersion.incrementAndGet() // a reading still going doesn't bring it back
         backgroundImage.value = null
         backgroundOn.value = false
     }

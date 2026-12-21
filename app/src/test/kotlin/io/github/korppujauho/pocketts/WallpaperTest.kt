@@ -45,4 +45,15 @@ class WallpaperTest {
         assertEquals(400f, c.width, 0.01f)
         assertEquals(800f, c.height, 0.01f)
     }
+
+    @Test
+    fun keptNoBiggerThanTheScreen() {
+        // A radio's small screen keeps only what it shows; the shape stays the same
+        assertEquals(432 to 240, Wallpaper.fitted(1843, 1024, 432))
+        // A phone's: a frame part already smaller than the screen isn't made bigger
+        assertEquals(900 to 1950, Wallpaper.fitted(900, 1950, 2340))
+        assertEquals(945 to 2048, Wallpaper.fitted(945, 2048, 2340))
+        assertEquals(560 to 1214, Wallpaper.fitted(945, 2048, 1214))
+        assertEquals(1 to 1, Wallpaper.fitted(0, 0, 432))
+    }
 }
