@@ -15,10 +15,11 @@ the APK from [GitHub Releases](https://github.com/KorppuJauho/pocketts/releases)
 - **Streams:** watch others' screen and camera streams, small over the channels or on the full screen, and share
   your own camera or screen.
 - **Chat:** channel and private chats, with pictures and pokes.
+- **Connection info:** other people's TeamSpeak clients show your ping, packet loss and bandwidth when they open
+  your connection info.
 - **Channels and files:** who is where, and each channel's files.
 - **Connecting** by address, server nickname, TeamSpeak link or invite, with favourites in folders.
 - **Admin tools** (optional): move, kick and ban people, and edit channels.
-- **A background picture** of your own behind the screens (Settings › UI).
 - **Fifteen languages** (see [TRANSLATIONS.md](TRANSLATIONS.md); corrections welcome).
 
 Your TeamSpeak identity and saved passwords are encrypted on the phone. No account, no ads, no tracking (see the

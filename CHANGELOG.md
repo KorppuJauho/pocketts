@@ -2,10 +2,10 @@
 
 ## Unreleased
 
-- **Background picture:** Settings › UI's Background picture puts a picture from the phone behind the screens. A
-  frame over the picture chooses the part that shows: drag it, and pull its corners. The boxes turn a little
-  see-through so it shows, and it's darkened so the text stays easy to read. The picture stays on the phone, made
-  smaller than the photo it came from, and a new picture shows at once.
+- **Connection info:** when someone opens your connection info in TeamSpeak's own client, it now shows your ping,
+  packet loss and bandwidth instead of zeros. The server asks each client for its figures and PocketTS didn't
+  answer; it now measures them from its own traffic (ping/pong round trips, packet id gaps, bytes in and out) and
+  answers with `setconnectioninfo`, as the official client and other TeamSpeak clients do.
 
 ## 1.10.1 (2026-12-17)
 

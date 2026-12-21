@@ -163,12 +163,7 @@ internal fun ChannelTitle(ch: ServerModel.Channel, server: String, onLongClick: 
  */
 @Composable
 private fun androidx.compose.foundation.layout.BoxScope.Banner(model: Any, align: ServerModel.Spacer.Align?) {
-    // At its own size: loaded whole (not to the size it's drawn at, which waits for a drawing)
-    val context = coil3.compose.LocalPlatformContext.current
-    val request = androidx.compose.runtime.remember(model) {
-        coil3.request.ImageRequest.Builder(context).data(model).size(coil3.size.Size.ORIGINAL).build()
-    }
-    val painter = coil3.compose.rememberAsyncImagePainter(request)
+    val painter = rememberBannerPainter(model, "A channel banner")
     val state by painter.state.collectAsState()
     val picture = (state as? coil3.compose.AsyncImagePainter.State.Success)?.painter ?: return
     BannerPicture(picture, align)
