@@ -547,6 +547,8 @@
     <string name="search_previous">Önceki eşleşme</string>
     <string name="search_next">Sonraki eşleşme</string>
     <string name="search_close">Aramayı kapat</string>
+    <string name="settings_search">Ayarlarda ara</string>
+    <string name="settings_search_none">Eşleşen ayar yok</string>
     <string name="connected">Bağlı</string>
     <string name="connecting_to">Bağlanılıyor: %1$s…</string>
     <string name="reconnecting_old">Yeniden bağlanılıyor… Sunucuda eski bağlantın hâlâ duruyor: kapanması bekleniyor.</string>

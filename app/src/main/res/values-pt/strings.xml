@@ -559,6 +559,8 @@
     <string name="search_previous">Resultado anterior</string>
     <string name="search_next">Próximo resultado</string>
     <string name="search_close">Fechar a pesquisa</string>
+    <string name="settings_search">Pesquisar nas configurações</string>
+    <string name="settings_search_none">Nenhuma configuração corresponde</string>
     <string name="connected">Conectado</string>
     <string name="connecting_to">Conectando a %1$s…</string>
     <string name="reconnecting_old">Reconectando… O servidor ainda tem sua conexão antiga: esperando que ele a solte.</string>

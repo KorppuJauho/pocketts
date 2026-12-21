@@ -547,6 +547,8 @@
     <string name="search_previous">Edellinen osuma</string>
     <string name="search_next">Seuraava osuma</string>
     <string name="search_close">Sulje haku</string>
+    <string name="settings_search">Hae asetuksista</string>
+    <string name="settings_search_none">Ei vastaavia asetuksia</string>
     <string name="connected">Yhdistetty</string>
     <string name="connecting_to">Yhdistetään: %1$s…</string>
     <string name="reconnecting_old">Yhdistetään uudelleen… Palvelimella on vielä vanha yhteytesi: odotetaan, että se vapautuu.</string>

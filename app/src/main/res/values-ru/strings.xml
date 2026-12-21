@@ -571,6 +571,8 @@
     <string name="search_previous">Предыдущее совпадение</string>
     <string name="search_next">Следующее совпадение</string>
     <string name="search_close">Закрыть поиск</string>
+    <string name="settings_search">Поиск по настройкам</string>
+    <string name="settings_search_none">Подходящих настроек нет</string>
     <string name="connected">Подключено</string>
     <string name="connecting_to">Подключение к %1$s…</string>
     <string name="reconnecting_old">Переподключение… На сервере ещё осталось ваше старое соединение: ждём, пока он его отпустит.</string>

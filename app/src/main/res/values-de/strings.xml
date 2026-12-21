@@ -547,6 +547,8 @@
     <string name="search_previous">Vorheriger Treffer</string>
     <string name="search_next">Nächster Treffer</string>
     <string name="search_close">Suche schließen</string>
+    <string name="settings_search">Einstellungen durchsuchen</string>
+    <string name="settings_search_none">Keine passenden Einstellungen</string>
     <string name="connected">Verbunden</string>
     <string name="connecting_to">Verbinde mit %1$s…</string>
     <string name="reconnecting_old">Verbinde erneut… Der Server hat noch deine alte Verbindung: Warte, bis er sie freigibt.</string>

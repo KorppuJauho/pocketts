@@ -622,6 +622,8 @@
     <string name="search_previous">النتيجة السابقة</string>
     <string name="search_next">النتيجة التالية</string>
     <string name="search_close">إغلاق البحث</string>
+    <string name="settings_search">البحث في الإعدادات</string>
+    <string name="settings_search_none">لا توجد إعدادات مطابقة</string>
     <string name="connected">متصل</string>
     <!-- %1$s is the server's address -->
     <string name="connecting_to">جارٍ الاتصال بـ %1$s…</string>

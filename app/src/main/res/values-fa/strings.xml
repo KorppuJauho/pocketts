@@ -571,6 +571,8 @@
     <string name="search_previous">مورد قبلی</string>
     <string name="search_next">مورد بعدی</string>
     <string name="search_close">بستن جستجو</string>
+    <string name="settings_search">جستجو در تنظیمات</string>
+    <string name="settings_search_none">تنظیمی پیدا نشد</string>
     <string name="connected">متصل</string>
     <!-- %1$s is the server's address -->
     <string name="connecting_to">در حال اتصال به %1$s…</string>

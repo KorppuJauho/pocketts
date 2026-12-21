@@ -594,6 +594,8 @@
     <string name="search_previous">Předchozí shoda</string>
     <string name="search_next">Další shoda</string>
     <string name="search_close">Zavřít hledání</string>
+    <string name="settings_search">Hledat v nastavení</string>
+    <string name="settings_search_none">Žádná odpovídající nastavení</string>
     <string name="connected">Připojeno</string>
     <!-- %1$s is the server's address -->
     <string name="connecting_to">Připojování k %1$s…</string>

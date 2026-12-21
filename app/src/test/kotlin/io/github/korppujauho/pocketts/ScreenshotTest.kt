@@ -405,6 +405,12 @@ class ScreenshotTest {
         }
     }
 
+    /** Settings' search: "sound" found on the Playback and Capture tabs, by name or by explanation. */
+    @Test
+    fun settingsSearch() = shot("settings-search") {
+        SettingsContent(VoiceSettings(), Example.noSettings, {}, modifier = Modifier.fillMaxSize(), startSearch = "sound")
+    }
+
     @Test
     fun settings() = shot("settings-capture") {
         SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 2, modifier = Modifier.fillMaxSize())

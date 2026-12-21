@@ -566,6 +566,8 @@
     <string name="search_previous">Risultato precedente</string>
     <string name="search_next">Risultato successivo</string>
     <string name="search_close">Chiudi la ricerca</string>
+    <string name="settings_search">Cerca nelle impostazioni</string>
+    <string name="settings_search_none">Nessuna impostazione corrispondente</string>
     <string name="connected">Connesso</string>
     <string name="connecting_to">Connessione a %1$s…</string>
     <string name="reconnecting_old">Riconnessione… Il server ha ancora la tua vecchia connessione: aspetto che la rilasci.</string>

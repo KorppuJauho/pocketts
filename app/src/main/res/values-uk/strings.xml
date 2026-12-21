@@ -598,6 +598,8 @@
     <string name="search_previous">Попередній збіг</string>
     <string name="search_next">Наступний збіг</string>
     <string name="search_close">Закрити пошук</string>
+    <string name="settings_search">Пошук у налаштуваннях</string>
+    <string name="settings_search_none">Немає відповідних налаштувань</string>
     <string name="connected">Підключено</string>
     <!-- %1$s is the server's address -->
     <string name="connecting_to">Підключення до %1$s…</string>

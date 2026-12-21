@@ -535,6 +535,8 @@
     <string name="search_previous">上一个匹配项</string>
     <string name="search_next">下一个匹配项</string>
     <string name="search_close">关闭搜索</string>
+    <string name="settings_search">搜索设置</string>
+    <string name="settings_search_none">没有匹配的设置</string>
     <string name="connected">已连接</string>
     <string name="connecting_to">正在连接到 %1$s…</string>
     <string name="reconnecting_old">正在重新连接… 服务器上仍保留着你的旧连接：正在等待它释放。</string>
