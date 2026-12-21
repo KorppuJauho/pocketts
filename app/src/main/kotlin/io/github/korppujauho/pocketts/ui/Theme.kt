@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.ContentScale
 
 /**
  * The app's colours, one set per theme. The defaults are WebTS's, so the app looks like the web client. Screens take
@@ -88,7 +89,25 @@ data class TsColors(
     val pop: PopColors = PopColors(),
     /** A light theme: Android's own parts (switches, text boxes) and the status bar's icons are drawn for it. */
     val light: Boolean = false,
-)
+) {
+    /**
+     * The same colours with a background picture behind them (Settings › UI). The page becomes the black that darkens
+     * the picture, so every gap between the boxes shows it quietly; the boxes keep most of their own colour, a little
+     * see-through, so the picture shows through them too and their text still reads easily.
+     */
+    fun overPicture(): TsColors = copy(
+        page = Color.Black.copy(alpha = 0.6f),
+        header = header.copy(alpha = 0.86f),
+        panel = panel.copy(alpha = 0.86f),
+        card = card.copy(alpha = 0.8f),
+        button = button.copy(alpha = 0.9f),
+        input = input.copy(alpha = 0.92f),
+        lifted = lifted.copy(alpha = 0.92f),
+        avatar = avatar.copy(alpha = 0.9f),
+        errorBg = errorBg.copy(alpha = 0.9f),
+        separator = separator.copy(alpha = 0.85f),
+    )
+}
 
 /**
  * The app's shapes, one set per theme: its corners, its round buttons and its pills. The screens are drawn with
@@ -143,7 +162,15 @@ val Pop: PopColors
     @Composable @ReadOnlyComposable get() = LocalTsColors.current.pop
 
 @Composable
-fun PocketTsTheme(colors: TsColors = TsColors(), shapes: TsShapes = TsShapes(), content: @Composable () -> Unit) {
+fun PocketTsTheme(
+    colors: TsColors = TsColors(),
+    shapes: TsShapes = TsShapes(),
+    /** The person's background picture, when there is one: it's drawn behind the screens, under [colors]' page.
+     *  It arrives decoded (an [androidx.compose.ui.graphics.ImageBitmap]), not as a file: the screens draw what they
+     *  were given, so a new picture shows at once, with no image loader's caches in between. */
+    picture: androidx.compose.ui.graphics.ImageBitmap? = null,
+    content: @Composable () -> Unit,
+) {
     val base = if (colors.light) androidx.compose.material3.lightColorScheme() else darkColorScheme()
     val scheme = base.copy(
         primary = colors.accent,
@@ -164,7 +191,10 @@ fun PocketTsTheme(colors: TsColors = TsColors(), shapes: TsShapes = TsShapes(), 
     val view = androidx.compose.ui.platform.LocalView.current
     if (!view.isInEditMode) androidx.compose.runtime.SideEffect {
         val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
-        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(colors.page.toArgb()))
+        // A picture is under the colours, which are see-through for it: under them is black, so nothing flashes white
+        window.setBackgroundDrawable(
+            android.graphics.drawable.ColorDrawable((if (picture != null) Color.Black else colors.page).toArgb())
+        )
         androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
             isAppearanceLightStatusBars = colors.light
             isAppearanceLightNavigationBars = colors.light
@@ -172,7 +202,19 @@ fun PocketTsTheme(colors: TsColors = TsColors(), shapes: TsShapes = TsShapes(), 
     }
     CompositionLocalProvider(LocalTsColors provides colors, LocalTsShapes provides shapes) {
         MaterialTheme(colorScheme = scheme) {
-            Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
+            if (picture == null) {
+                Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
+            } else {
+                // The picture fills the screen (cropped, not stretched); the page's colour darkens it, so the text in
+                // the gaps and on the see-through boxes reads
+                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
+                    androidx.compose.foundation.Image(
+                        picture, contentDescription = null, contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
+                }
+            }
         }
     }
 }

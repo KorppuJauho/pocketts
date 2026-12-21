@@ -376,6 +376,14 @@
     <string name="echo_refused">Этот телефон не может воспроизводить звук звонка через динамик, поэтому голоса звучат как медиа. «Нажми и говори» или наушники помогут избежать эха.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Фоновый рисунок</string>
+    <string name="background_desc">Картинка с телефона за экранами. Панели немного её пропускают, а сама она затемнена, чтобы текст оставался читаемым. Хранится на этом телефоне.</string>
+    <string name="background_choose">Выбрать картинку</string>
+    <string name="background_failed">Не удалось использовать картинку.</string>
+    <string name="background_reading">Чтение картинки…</string>
+    <string name="background_place_title">Разместить картинку</string>
+    <string name="background_place_desc">Перетащите рамку или потяните за углы: то, что внутри, показывают экраны.</string>
+    <string name="background_use">Использовать эту часть</string>
     <string name="ui_admin">Показывать функции администратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>
     <string name="ui_controls_bottom_desc">Кнопки микрофона, звука и трансляции и переключатель Каналы/Чат находятся внизу экрана, под большим пальцем.</string>

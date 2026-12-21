@@ -373,6 +373,14 @@
     <string name="echo_refused">Este celular não consegue tocar som de chamada pelo alto-falante, então as vozes tocam como mídia. Pressionar para falar ou fones evitam o eco.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Imagem de fundo</string>
+    <string name="background_desc">Uma imagem do celular atrás das telas. Os painéis a deixam aparecer um pouco e ela fica escurecida para o texto continuar legível. Fica neste celular.</string>
+    <string name="background_choose">Escolher imagem</string>
+    <string name="background_failed">Não foi possível usar a imagem.</string>
+    <string name="background_reading">Lendo a imagem…</string>
+    <string name="background_place_title">Posicionar a imagem</string>
+    <string name="background_place_desc">Arraste a moldura ou puxe os cantos: a parte de dentro é a que as telas mostram.</string>
+    <string name="background_use">Usar esta parte</string>
     <string name="ui_admin">Mostrar funções de administrador</string>
     <string name="ui_controls_bottom">Botões embaixo</string>
     <string name="ui_controls_bottom_desc">Os botões de microfone, som e compartilhar e a troca Canais/Chat ficam na parte de baixo da tela, ao alcance do polegar.</string>

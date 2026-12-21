@@ -370,6 +370,14 @@
     <string name="echo_refused">Dieses Telefon kann Anrufton nicht über den Lautsprecher wiedergeben, daher spielen die Stimmen als Medien. Push-to-Talk oder Kopfhörer vermeiden Echo.</string>
 
     <!-- Settings › UI -->
+    <string name="background_title">Hintergrundbild</string>
+    <string name="background_desc">Ein Bild von deinem Handy hinter den Bildschirmen. Die Kästen lassen es ein wenig durchscheinen, und es ist abgedunkelt, damit der Text gut lesbar bleibt. Es bleibt auf diesem Handy.</string>
+    <string name="background_choose">Bild auswählen</string>
+    <string name="background_failed">Das Bild konnte nicht verwendet werden.</string>
+    <string name="background_reading">Bild wird gelesen…</string>
+    <string name="background_place_title">Bild platzieren</string>
+    <string name="background_place_desc">Ziehe den Rahmen und seine Ecken: Was darin liegt, zeigen alle Bildschirme.</string>
+    <string name="background_use">Diesen Teil verwenden</string>
     <string name="ui_admin">Admin-Funktionen anzeigen</string>
     <string name="ui_controls_bottom">Tasten unten</string>
     <string name="ui_controls_bottom_desc">Die Mikrofon-, Ton- und Teilen-Tasten und der Channels/Chat-Schalter sitzen unten auf dem Bildschirm, in Reichweite deines Daumens.</string>
