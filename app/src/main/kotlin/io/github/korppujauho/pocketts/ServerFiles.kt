@@ -14,6 +14,7 @@ import coil3.fetch.Fetcher
 import coil3.fetch.SourceFetchResult
 import coil3.gif.AnimatedImageDecoder
 import coil3.key.Keyer
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.request.Options
 import coil3.svg.SvgDecoder
 import io.github.korppujauho.pocketts.proto.LogPrivacy
@@ -21,8 +22,10 @@ import io.github.korppujauho.pocketts.proto.Pictures
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
 import okio.Buffer
 import okio.FileSystem
 import okio.Path.Companion.toOkioPath
@@ -63,6 +66,10 @@ object ServerFiles {
         SingletonImageLoader.setSafe { ctx: PlatformContext ->
             ImageLoader.Builder(ctx)
                 .components {
+                    // Web pictures (banners, myTeamSpeak avatars) with more time than OkHttp's 10 seconds: a slow
+                    // image host's first answer, or slow mobile data, often needs it. Reading gives up only when
+                    // nothing has come for 30 seconds, so a slow download that keeps coming isn't cut off.
+                    add(OkHttpNetworkFetcherFactory(callFactory = { webClient }))
                     add(Fetch.Factory())
                     add(Keyer<TsFile> { data, _ -> data.key })
                     add(SvgDecoder.Factory())
@@ -70,6 +77,13 @@ object ServerFiles {
                 }
                 .build()
         }
+    }
+
+    private val webClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .build()
     }
 
     private fun cacheFile(key: String): File {
