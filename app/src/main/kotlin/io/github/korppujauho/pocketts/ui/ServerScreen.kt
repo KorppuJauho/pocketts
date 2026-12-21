@@ -511,8 +511,8 @@ fun ServerScreen(
             }
         } else Column(Modifier.fillMaxSize()) {
             if (searching) searchBar() else AppHeader {
-                if (canSearch) HeaderButton(androidx.compose.material.icons.Icons.Filled.Search, stringResource(R.string.search)) { openSearch() }
                 HeaderButton(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red) { actions.disconnect() }
+                if (canSearch) HeaderButton(androidx.compose.material.icons.Icons.Filled.Search, stringResource(R.string.search)) { openSearch() }
                 androidx.compose.foundation.layout.Box {
                     HeaderButton(androidx.compose.material.icons.Icons.Filled.Star, stringResource(R.string.servers)) { serversMenu = true }
                     favouritesMenu()
