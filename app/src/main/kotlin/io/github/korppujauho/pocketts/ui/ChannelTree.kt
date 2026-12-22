@@ -86,6 +86,8 @@ data class TreeContext(
     val server: String = "",
     val badges: Map<Int, List<Long>> = emptyMap(),
     val onWatch: ((ServerModel.Client) -> Unit)? = null,
+    // A search open over the list: what it finds is marked in the names, the match jumped to more strongly
+    val search: TreeSearch? = null,
     val canTalk: (ServerModel.Client) -> Boolean,
 )
 
@@ -98,9 +100,11 @@ fun ChannelTree(
     onPerson: (ServerModel.Client) -> Unit,
     modifier: Modifier = Modifier,
     onLongChannel: ((ServerModel.Channel) -> Unit)? = null, // holding a channel (admin functions: edit mode)
+    listState: androidx.compose.foundation.lazy.LazyListState = androidx.compose.foundation.lazy.rememberLazyListState(),
 ) {
     LazyColumn(
         modifier,
+        state = listState,
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -138,13 +142,15 @@ private fun ChannelBox(
             if (sub) drawRect(edge, size = Size(2.dp.toPx(), size.height)) // a sub-channel's edge
         },
     ) {
-        ChannelTitle(ch, ctx.server, onLongClick = onLongChannel?.let { { it(ch) } }) { onChannel(ch) }
+        ChannelTitle(ch, ctx.server, onLongClick = onLongChannel?.let { { it(ch) } }, search = ctx.search) { onChannel(ch) }
         for (c in item.node.clients) PersonRow(c, ctx) { onPerson(c) }
     }
 }
 
 @Composable
-internal fun ChannelTitle(ch: ServerModel.Channel, server: String, onLongClick: (() -> Unit)? = null, onClick: () -> Unit) {
+internal fun ChannelTitle(
+    ch: ServerModel.Channel, server: String, onLongClick: (() -> Unit)? = null, search: TreeSearch? = null, onClick: () -> Unit,
+) {
     val spacer = ch.spacer
     val banner: Any? = ch.bannerUrl.takeIf { it.isNotEmpty() }?.let { url ->
         if (url.startsWith("https://", ignoreCase = true)) url
@@ -152,7 +158,7 @@ internal fun ChannelTitle(ch: ServerModel.Channel, server: String, onLongClick: 
     }
     Box(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
         if (banner != null) Banner(banner, spacer?.align)
-        ChannelTitleRow(ch, spacer, server, onLongClick, onClick)
+        ChannelTitleRow(ch, spacer, server, onLongClick, search, onClick)
     }
 }
 
@@ -224,9 +230,12 @@ internal fun androidx.compose.foundation.layout.BoxScope.BannerPicture(picture: 
 }
 
 @Composable
-private fun ChannelTitleRow(ch: ServerModel.Channel, spacer: ServerModel.Spacer?, server: String, onLongClick: (() -> Unit)?, onClick: () -> Unit) {
+private fun ChannelTitleRow(
+    ch: ServerModel.Channel, spacer: ServerModel.Spacer?, server: String, onLongClick: (() -> Unit)?, search: TreeSearch?, onClick: () -> Unit,
+) {
     Row(
-        Modifier.fillMaxWidth().combinedClickable(onLongClick = onLongClick, onClick = onClick).padding(horizontal = 12.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().searchCurrent(search?.current == SearchHit(ch.id))
+            .combinedClickable(onLongClick = onLongClick, onClick = onClick).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (spacer != null) {
@@ -238,7 +247,7 @@ private fun ChannelTitleRow(ch: ServerModel.Channel, spacer: ServerModel.Spacer?
         else Icon(Icons.Filled.MusicNote, contentDescription = null, tint = Ts.accent, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(
-            ch.displayName, color = Ts.title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
+            highlighted(ch.displayName, search?.query), color = Ts.title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
         if (ch.hasPassword) Icon(Icons.Filled.Lock, contentDescription = stringResource(R.string.channel_has_password), tint = Ts.muted, modifier = Modifier.size(14.dp))
@@ -291,7 +300,8 @@ private fun PersonRow(c: ServerModel.Client, ctx: TreeContext, onClick: () -> Un
     // Read out when the row is touched, not each time it changes (that would be all the time)
     val voiceLabel = if (!talking) null else stringResource(if (whispering) R.string.a11y_whispering else R.string.a11y_talking)
     Row(
-        Modifier.fillMaxWidth().padding(vertical = 1.dp).background(bg).clickable(onClick = onClick)
+        Modifier.fillMaxWidth().padding(vertical = 1.dp).background(bg).searchCurrent(ctx.search?.current?.client == c.id)
+            .clickable(onClick = onClick)
             .then(if (voiceLabel != null) Modifier.semantics { stateDescription = voiceLabel } else Modifier),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -300,7 +310,7 @@ private fun PersonRow(c: ServerModel.Client, ctx: TreeContext, onClick: () -> Un
         PersonAvatar(c, ctx.server, 24, talking, ring = if (whispering) Ts.whisper else Ts.green)
         Spacer(Modifier.width(8.dp))
         Text(
-            c.nickname,
+            highlighted(c.nickname, ctx.search?.query),
             color = if (talking) voice else Ts.username,
             fontWeight = FontWeight.Medium, fontSize = 13.5.sp,
             maxLines = 1, overflow = TextOverflow.Ellipsis,

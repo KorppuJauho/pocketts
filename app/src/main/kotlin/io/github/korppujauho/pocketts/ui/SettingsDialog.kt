@@ -53,6 +53,7 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Slider
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -174,6 +175,7 @@ fun SettingsContent(
     startTab: Int = 0,
     modifier: Modifier = Modifier,
     self: SelfInfo? = null,
+    startSearch: String? = null, // the search open with this typed (screenshots)
 ) {
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var v by remember { mutableStateOf(voice) }
@@ -205,6 +207,47 @@ fun SettingsContent(
 
     val tabs = listOf(R.string.settings_general, R.string.settings_playback, R.string.settings_capture, R.string.settings_ui, R.string.advanced)
         .map { stringResource(it) }
+    // Searching every tab's settings (the magnifier): the results take the tab's place while something is typed, and
+    // picking one opens its tab at it
+    var searching by rememberSaveable { mutableStateOf(startSearch != null) }
+    var query by rememberSaveable { mutableStateOf(startSearch.orEmpty()) }
+    var focus by remember { mutableStateOf<SettingFocus?>(null) }
+    var picks by remember { mutableStateOf(0) }
+    fun closeSearch() {
+        searching = false
+        query = ""
+    }
+    androidx.activity.compose.BackHandler(searching) { closeSearch() }
+    val res = androidx.compose.ui.platform.LocalResources.current
+    val pick = { e: SettingEntry ->
+        tab = e.tab
+        picks++
+        focus = SettingFocus(res.getString(e.title), picks)
+        closeSearch()
+    }
+    val showTab = { i: Int ->
+        tab = i
+        focus = null
+        closeSearch()
+    }
+    // Results in view: no tab is the one shown
+    val finding = searching && query.isNotBlank()
+    val body = @Composable {
+        if (finding) SettingsResults(query, tabs, pick)
+        else androidx.compose.runtime.CompositionLocalProvider(LocalSettingFocus provides focus) {
+            TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it })
+        }
+    }
+    val searchButton = @Composable {
+        androidx.compose.material3.Icon(
+            androidx.compose.material.icons.Icons.Filled.Search, contentDescription = stringResource(R.string.settings_search), tint = Ts.muted,
+            modifier = Modifier.clip(TsShape.corner(6.dp)).clickable(role = androidx.compose.ui.semantics.Role.Button) {
+                searching = true
+                focus = null
+            }.padding(4.dp),
+        )
+    }
+    val searchField = @Composable { m: Modifier -> SettingsSearchField(query, { query = it }, { closeSearch() }, m) }
     val title = @Composable { m: Modifier ->
         Text(stringResource(R.string.settings), color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, maxLines = 1, modifier = m)
     }
@@ -222,13 +265,28 @@ fun SettingsContent(
                 title(Modifier.weight(1f))
                 close()
             }
+            // The column is too narrow for a third thing beside the title: the search is a row of its own, over the tabs
+            Row(
+                Modifier.fillMaxWidth().clickable(role = androidx.compose.ui.semantics.Role.Button) { searching = true; focus = null }
+                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                androidx.compose.material3.Icon(
+                    androidx.compose.material.icons.Icons.Filled.Search, contentDescription = null, tint = Ts.muted, modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(R.string.search), color = Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, maxLines = 1,
+                    modifier = Modifier.semantics { contentDescription = res.getString(R.string.settings_search) },
+                )
+            }
             tabs.forEachIndexed { i, name ->
-                val active = i == tab
+                val active = i == tab && !finding
                 val accent = Ts.accent
                 Text(
                     name, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
                     maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth().selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { tab = i }
+                    modifier = Modifier.fillMaxWidth().selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { showTab(i) }
                         .background(if (active) Ts.selected else Color.Transparent)
                         .drawBehind { if (active) drawLine(accent, Offset(0f, 0f), Offset(0f, size.height), 2.dp.toPx()) }
                         .padding(horizontal = 14.dp, vertical = 9.dp),
@@ -238,13 +296,21 @@ fun SettingsContent(
         Column(
             Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) { TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it }) }
+        ) {
+            // The side column is too narrow for the field: it goes over the settings
+            if (searching) searchField(Modifier.fillMaxWidth())
+            body()
+        }
     } else Column(
         modifier.clip(TsShape.corner(12.dp)).background(Ts.panel),
     ) {
         Row(Modifier.fillMaxWidth().background(Ts.card).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            title(Modifier.weight(1f))
-            close()
+            if (searching) searchField(Modifier.weight(1f)) else {
+                title(Modifier.weight(1f))
+                searchButton()
+                Spacer(Modifier.width(8.dp))
+                close()
+            }
         }
         // Scrolls sideways if a narrow screen can't fit them all
         Row(
@@ -252,12 +318,12 @@ fun SettingsContent(
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             tabs.forEachIndexed { i, name ->
-                val active = i == tab
+                val active = i == tab && !finding
                 val accent = Ts.accent
                 Text(
                     name, color = if (active) Ts.bright else Ts.tab, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
                     maxLines = 1, softWrap = false,
-                    modifier = Modifier.selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { tab = i }
+                    modifier = Modifier.selectable(selected = active, role = androidx.compose.ui.semantics.Role.Tab) { showTab(i) }
                         .drawBehind { if (active) drawLine(accent, Offset(0f, size.height), Offset(size.width, size.height), 2.dp.toPx()) }
                         .padding(horizontal = 8.dp, vertical = 12.dp),
                 )
@@ -267,7 +333,7 @@ fun SettingsContent(
         Column(
             Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) { TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it }) }
+        ) { body() }
     }
 }
 
@@ -319,7 +385,7 @@ private fun Group(
     label: String? = null, badge: String? = null, info: String? = null, note: String? = null, content: @Composable ColumnScope.() -> Unit,
 ) {
     var about by rememberSaveable(label) { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.settingTarget(label), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         if (label != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(label, color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             if (badge != null) ValueBadge(badge)
@@ -361,7 +427,7 @@ internal fun Check(
     text: String, checked: Boolean, enabled: Boolean = true, info: String? = null, note: String? = null, onChange: (Boolean) -> Unit,
 ) {
     var about by rememberSaveable(text) { mutableStateOf(false) }
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.settingTarget(text), verticalAlignment = Alignment.CenterVertically) {
         Row(
             Modifier.weight(1f).clickable(enabled = enabled) { onChange(!checked) }.padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -400,7 +466,7 @@ private fun TalkButtonRow(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     var about by rememberSaveable(title) { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
     val toggle = { on: Boolean -> if (on && v.talkKey == 0) picking = true else onChange(v.copy(talkKeyOn = on)) }
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.settingTarget(title), verticalAlignment = Alignment.CenterVertically) {
         Row(
             Modifier.weight(1f).clickable { toggle(!v.talkKeyOn) }.padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -535,7 +601,7 @@ private fun Identities(actions: SettingsActions) {
     var unfolded by rememberSaveable { mutableStateOf(actions.identitiesOpen()) }
     var about by rememberSaveable { mutableStateOf(false) }
     val title = stringResource(R.string.identities_title)
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.settingTarget(title), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         IdentityList(list, unfolded, { unfolded = !unfolded; actions.setIdentitiesOpen(unfolded) }, { open = it.key }, { adding = true }) {
             InfoButton(title, about) { about = !about }
         }
@@ -870,7 +936,7 @@ private fun Playback(v: VoiceSettings, saved: VoiceSettings, actions: SettingsAc
 private fun SoundNotifications(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
     val title = stringResource(R.string.sound_notifications)
     var about by rememberSaveable { mutableStateOf(false) }
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.settingTarget(title), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.card))
         Row(
             Modifier.fillMaxWidth().padding(top = 6.dp)

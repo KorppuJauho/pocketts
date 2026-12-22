@@ -74,6 +74,10 @@ class ScreenshotTest {
     @Test
     fun server() = shot("server") { ServerScreen(Example.state(), Example.noActions, voices = Example.voices()) }
 
+    /** Searching the list: "am" found in two names and a channel, the first match shown. */
+    @Test
+    fun search() = shot("search") { ServerScreen(Example.state(), Example.noActions, voices = Example.voices(), startSearch = "am") }
+
     @Test
     fun chat() = shot("chat") { ServerScreen(Example.chatState(), Example.noActions, voices = Example.voices(), startView = View.CHAT) }
 
@@ -399,6 +403,12 @@ class ScreenshotTest {
                 colorFilter = tint?.let { ColorFilter.tint(it) },
             )
         }
+    }
+
+    /** Settings' search: "sound" found on the Playback and Capture tabs, by name or by explanation. */
+    @Test
+    fun settingsSearch() = shot("settings-search") {
+        SettingsContent(VoiceSettings(), Example.noSettings, {}, modifier = Modifier.fillMaxSize(), startSearch = "sound")
     }
 
     @Test

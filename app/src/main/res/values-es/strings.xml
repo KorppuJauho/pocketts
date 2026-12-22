@@ -551,6 +551,16 @@
 
     <!-- Server screen -->
     <string name="servers">Servidores</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">Buscar</string>
+    <string name="search_hint">Buscar personas y canales</string>
+    <string name="search_count_a11y">Resultado %1$d de %2$d</string>
+    <string name="search_none">Sin resultados</string>
+    <string name="search_previous">Resultado anterior</string>
+    <string name="search_next">Resultado siguiente</string>
+    <string name="search_close">Cerrar la búsqueda</string>
+    <string name="settings_search">Buscar en los ajustes</string>
+    <string name="settings_search_none">Ningún ajuste coincide</string>
     <string name="connected">Conectado</string>
     <string name="connecting_to">Conectando a %1$s…</string>
     <string name="reconnecting_old">Volviendo a conectar… El servidor aún tiene tu conexión anterior: esperando a que la suelte.</string>

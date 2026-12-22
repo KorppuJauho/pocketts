@@ -527,6 +527,16 @@
 
     <!-- Server screen -->
     <string name="servers">服务器</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">搜索</string>
+    <string name="search_hint">搜索用户和频道</string>
+    <string name="search_count_a11y">第 %1$d 个，共 %2$d 个</string>
+    <string name="search_none">没有匹配项</string>
+    <string name="search_previous">上一个匹配项</string>
+    <string name="search_next">下一个匹配项</string>
+    <string name="search_close">关闭搜索</string>
+    <string name="settings_search">搜索设置</string>
+    <string name="settings_search_none">没有匹配的设置</string>
     <string name="connected">已连接</string>
     <string name="connecting_to">正在连接到 %1$s…</string>
     <string name="reconnecting_old">正在重新连接… 服务器上仍保留着你的旧连接：正在等待它释放。</string>

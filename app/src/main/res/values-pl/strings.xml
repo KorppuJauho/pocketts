@@ -586,6 +586,16 @@
 
     <!-- Server screen -->
     <string name="servers">Serwery</string>
+    <!-- Searching the channel list (people and channels) -->
+    <string name="search">Szukaj</string>
+    <string name="search_hint">Szukaj osób i kanałów</string>
+    <string name="search_count_a11y">Wynik %1$d z %2$d</string>
+    <string name="search_none">Brak wyników</string>
+    <string name="search_previous">Poprzedni wynik</string>
+    <string name="search_next">Następny wynik</string>
+    <string name="search_close">Zamknij wyszukiwanie</string>
+    <string name="settings_search">Szukaj w ustawieniach</string>
+    <string name="settings_search_none">Brak pasujących ustawień</string>
     <string name="connected">Połączono</string>
     <!-- %1$s is the server's address -->
     <string name="connecting_to">Łączenie z %1$s…</string>
