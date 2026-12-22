@@ -381,6 +381,15 @@
     <string name="ui_admin">Näytä ylläpitotoiminnot</string>
     <string name="ui_controls_bottom">Painikkeet alareunassa</string>
     <string name="ui_controls_bottom_desc">Mikrofoni-, ääni- ja jakopainikkeet sekä Kanavat/Keskustelu-valitsin ovat näytön alareunassa, peukalosi ulottuvilla.</string>
+    <string name="ui_theme">Teema</string>
+    <string name="ui_theme_desc">Automaattinen seuraa puhelimen tummaa tilaa: tumma, kun se on päällä, vaalea, kun se on pois.</string>
+    <string name="ui_theme_dark">Tumma</string>
+    <string name="ui_theme_light">Vaalea</string>
+    <string name="ui_theme_auto">Automaattinen</string>
+    <string name="ui_size">Koko</string>
+    <string name="ui_size_desc" formatted="false">Kaikki sovelluksessa suuremmaksi tai pienemmäksi, teksti ja välit yhdessä, puhelimen oman näyttökoon lisäksi. Alle 100 %:n koossa osa painikkeista on pienempiä kuin on helppo napauttaa.</string>
+    <string name="ui_size_smaller">Pienempi</string>
+    <string name="ui_size_larger">Suurempi</string>
     <string name="ui_language">Kieli</string>
     <string name="ui_language_apply">Ota käyttöön</string>
     <string name="ui_language_phone">Puhelimen kieli</string>

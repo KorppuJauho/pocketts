@@ -142,7 +142,8 @@ fun SearchBar(
     onNext: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
-) {
+) = NotSmaller {
+    // In the header's place: as large as the header ([AppHeader])
     val focus = remember { androidx.compose.ui.focus.FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     androidx.compose.foundation.layout.Row(

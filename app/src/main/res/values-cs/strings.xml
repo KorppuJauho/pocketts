@@ -400,6 +400,15 @@
     <string name="ui_admin">Zobrazovat funkce správce</string>
     <string name="ui_controls_bottom">Tlačítka dole</string>
     <string name="ui_controls_bottom_desc">Tlačítka mikrofonu, zvuku a sdílení i přepínač Kanály/Chat se zobrazují dole na obrazovce, v dosahu palce.</string>
+    <string name="ui_theme">Motiv</string>
+    <string name="ui_theme_desc">Automatický se řídí tmavým režimem telefonu: tmavý, když je zapnutý, světlý, když je vypnutý.</string>
+    <string name="ui_theme_dark">Tmavý</string>
+    <string name="ui_theme_light">Světlý</string>
+    <string name="ui_theme_auto">Automatický</string>
+    <string name="ui_size">Velikost</string>
+    <string name="ui_size_desc" formatted="false">Vše v aplikaci větší nebo menší, text i mezery dohromady, navíc k velikosti zobrazení telefonu. Pod 100 % jsou některá tlačítka menší, než se pohodlně ťuká.</string>
+    <string name="ui_size_smaller">Menší</string>
+    <string name="ui_size_larger">Větší</string>
     <string name="ui_language">Jazyk</string>
     <string name="ui_language_apply">Použít</string>
     <string name="ui_language_phone">Jazyk telefonu</string>

@@ -395,6 +395,15 @@
     <string name="ui_admin">نمایش امکانات ادمین</string>
     <string name="ui_controls_bottom">دکمه‌ها در پایین</string>
     <string name="ui_controls_bottom_desc">دکمه‌های میکروفون، صدا و اشتراک‌گذاری و کلید کانال‌ها/چت پایین صفحه قرار می‌گیرند، در دسترس انگشت شست شما.</string>
+    <string name="ui_theme">پوسته</string>
+    <string name="ui_theme_desc">خودکار از حالت تیره گوشی پیروی می‌کند: وقتی روشن است تیره، وقتی خاموش است روشن.</string>
+    <string name="ui_theme_dark">تیره</string>
+    <string name="ui_theme_light">روشن</string>
+    <string name="ui_theme_auto">خودکار</string>
+    <string name="ui_size">اندازه</string>
+    <string name="ui_size_desc" formatted="false">همه چیز در برنامه بزرگ‌تر یا کوچک‌تر، متن و فاصله‌ها با هم، علاوه بر اندازه نمایش خود گوشی. زیر ۱۰۰٪ برخی دکمه‌ها کوچک‌تر از آن هستند که راحت لمس شوند.</string>
+    <string name="ui_size_smaller">کوچک‌تر</string>
+    <string name="ui_size_larger">بزرگ‌تر</string>
     <string name="ui_language">زبان</string>
     <string name="ui_language_apply">اعمال</string>
     <string name="ui_language_phone">زبان گوشی</string>

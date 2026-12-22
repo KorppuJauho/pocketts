@@ -410,6 +410,15 @@
     <string name="ui_admin">إظهار وظائف الإدارة</string>
     <string name="ui_controls_bottom">الأزرار في الأسفل</string>
     <string name="ui_controls_bottom_desc">تكون أزرار الميكروفون والصوت والمشاركة ومبدّل القنوات/الدردشة أسفل الشاشة، في متناول إبهامك.</string>
+    <string name="ui_theme">السمة</string>
+    <string name="ui_theme_desc">التلقائي يتبع الوضع الداكن في الهاتف: داكن عند تشغيله، وفاتح عند إيقافه.</string>
+    <string name="ui_theme_dark">داكن</string>
+    <string name="ui_theme_light">فاتح</string>
+    <string name="ui_theme_auto">تلقائي</string>
+    <string name="ui_size">الحجم</string>
+    <string name="ui_size_desc" formatted="false">كل شيء في التطبيق أكبر أو أصغر، النص والمسافات معًا، فوق حجم العرض في الهاتف نفسه. تحت 100% تصبح بعض الأزرار أصغر من أن تُلمس بسهولة.</string>
+    <string name="ui_size_smaller">أصغر</string>
+    <string name="ui_size_larger">أكبر</string>
     <string name="ui_language">اللغة</string>
     <string name="ui_language_apply">تطبيق</string>
     <string name="ui_language_phone">لغة الهاتف</string>

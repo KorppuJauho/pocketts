@@ -384,6 +384,15 @@
     <string name="ui_admin">Mostrar funciones de administración</string>
     <string name="ui_controls_bottom">Botones abajo</string>
     <string name="ui_controls_bottom_desc">Los botones de micrófono, sonido y compartir y el selector Canales/Chat están en la parte inferior de la pantalla, al alcance de tu pulgar.</string>
+    <string name="ui_theme">Tema</string>
+    <string name="ui_theme_desc">Automático sigue el modo oscuro del teléfono: oscuro cuando está activado, claro cuando no.</string>
+    <string name="ui_theme_dark">Oscuro</string>
+    <string name="ui_theme_light">Claro</string>
+    <string name="ui_theme_auto">Automático</string>
+    <string name="ui_size">Tamaño</string>
+    <string name="ui_size_desc" formatted="false">Todo en la app más grande o más pequeño, texto y espacios a la vez, además del tamaño de pantalla del propio teléfono. Por debajo del 100 % algunos botones son más pequeños de lo cómodo para tocar.</string>
+    <string name="ui_size_smaller">Más pequeño</string>
+    <string name="ui_size_larger">Más grande</string>
     <string name="ui_language">Idioma</string>
     <string name="ui_language_apply">Aplicar</string>
     <string name="ui_language_phone">Idioma del teléfono</string>

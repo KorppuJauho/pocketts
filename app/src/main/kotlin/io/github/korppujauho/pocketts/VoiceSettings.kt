@@ -40,6 +40,8 @@ data class VoiceSettings(
     val mutedSounds: Set<String> = emptySet(), // the events switched off one by one ([UiSounds.Cue] names): every one plays by default
     val adminTools: Boolean = false, // the person menu offers move, kick and ban (the server decides who may)
     val controlsAtBottom: Boolean = false, // the buttons and the Channels/Chat switch at the bottom of the screen (within thumb reach)
+    val theme: String = "dark", // Settings › UI › Theme: dark, light, or auto (the phone's dark mode) ([io.github.korppujauho.pocketts.ui.TsColors.of])
+    val uiScale: Int = 100, // Settings › UI › Size, in per cent: everything drawn larger or smaller, 85 - 125
     val debugLog: Boolean = false, // the debug log for bug reports (Settings › Advanced), kept on the phone
 ) {
     enum class Activation { VAD, PTT, CONTINUOUS }
@@ -61,11 +63,29 @@ data class VoiceSettings(
         "noise removal $noiseSuppression",
         "AI noise removal $aiNoiseRemoval", "gain control $autoGainControl", "microphone ${(micVolume * 100).toInt()} %",
         "voice $voiceVolumeDb dB", "floating push-to-talk $floatingPtt", "talk button ${if (!talkKeyOn || talkKey == 0) "off" else android.view.KeyEvent.keyCodeToString(talkKey)}", "headset button $headsetPtt",
-        "mute on calls $muteOnCalls", "relay ${turnUrl.isNotEmpty()}", "relay only $relayOnly", "buttons at the bottom $controlsAtBottom",
+        "mute on calls $muteOnCalls", "relay ${turnUrl.isNotEmpty()}", "relay only $relayOnly", "buttons at the bottom $controlsAtBottom", "theme $theme", "size $uiScale %",
     ).joinToString(", ")
 
     companion object {
         private const val TURN_PASSWORD = "voice/turnPassword"
+
+        /** Settings › UI › Size's steps, in per cent. */
+        val UI_SCALES = 85..125 step 5
+
+        /**
+         * The theme before one is chosen, settled once on the first start: Automatic on a new install, but Dark when
+         * the app was updated from a version without themes, so an update doesn't change how it looks. Kept, so a
+         * later update doesn't turn a new install's Automatic into Dark.
+         */
+        fun settleTheme(context: Context) {
+            val p = context.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            if (p.contains("theme")) return
+            val updated = runCatching {
+                val info = context.packageManager.getPackageInfo(context.packageName, 0)
+                info.lastUpdateTime > info.firstInstallTime
+            }.getOrDefault(false)
+            p.edit().putString("theme", if (updated) "dark" else "auto").apply()
+        }
 
         fun load(context: Context): VoiceSettings {
             val p = context.getSharedPreferences("voice", Context.MODE_PRIVATE)
@@ -112,6 +132,8 @@ data class VoiceSettings(
                 mutedSounds = p.getStringSet("mutedSounds", null)?.toSet() ?: d.mutedSounds,
                 adminTools = p.getBoolean("adminTools", d.adminTools),
                 controlsAtBottom = p.getBoolean("controlsAtBottom", d.controlsAtBottom),
+                theme = p.getString("theme", d.theme) ?: d.theme,
+                uiScale = p.getInt("uiScale", d.uiScale).coerceIn(UI_SCALES.first, UI_SCALES.last),
                 debugLog = p.getBoolean("debugLog", d.debugLog),
             )
         }
@@ -154,6 +176,8 @@ data class VoiceSettings(
             .putStringSet("mutedSounds", mutedSounds)
             .putBoolean("adminTools", adminTools)
             .putBoolean("controlsAtBottom", controlsAtBottom)
+            .putString("theme", theme)
+            .putInt("uiScale", uiScale)
             .putBoolean("debugLog", debugLog)
             .apply()
         secretPrefs(context).edit().putSecret("turnPassword", TURN_PASSWORD, turnPassword).apply()

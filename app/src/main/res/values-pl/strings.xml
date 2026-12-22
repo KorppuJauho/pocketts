@@ -400,6 +400,15 @@
     <string name="ui_admin">Pokazuj funkcje administratora</string>
     <string name="ui_controls_bottom">Przyciski na dole</string>
     <string name="ui_controls_bottom_desc">Przyciski mikrofonu, dźwięku i udostępniania oraz przełącznik Kanały/Czat są na dole ekranu, w zasięgu kciuka.</string>
+    <string name="ui_theme">Motyw</string>
+    <string name="ui_theme_desc">Automatyczny działa jak tryb ciemny telefonu: ciemny, gdy jest włączony, jasny, gdy wyłączony.</string>
+    <string name="ui_theme_dark">Ciemny</string>
+    <string name="ui_theme_light">Jasny</string>
+    <string name="ui_theme_auto">Automatyczny</string>
+    <string name="ui_size">Rozmiar</string>
+    <string name="ui_size_desc" formatted="false">Wszystko w aplikacji większe lub mniejsze, tekst i odstępy razem, ponad rozmiar wyświetlania ustawiony w telefonie. Poniżej 100% niektóre przyciski są mniejsze, niż wygodnie się stuka.</string>
+    <string name="ui_size_smaller">Mniejszy</string>
+    <string name="ui_size_larger">Większy</string>
     <string name="ui_language">Język</string>
     <string name="ui_language_apply">Zastosuj</string>
     <string name="ui_language_phone">Język telefonu</string>
