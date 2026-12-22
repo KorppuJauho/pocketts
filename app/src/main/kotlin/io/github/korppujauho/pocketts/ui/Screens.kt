@@ -90,9 +90,9 @@ internal const val SHORT_SCREEN_DP = 480
 @Composable
 internal fun isShortScreen() = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
 
-/** WebTS's header: the logo and name on the left, an action on the right. */
+/** WebTS's header: the logo and name on the left, an action on the right. Never smaller than Android's size ([NotSmaller]). */
 @Composable
-fun AppHeader(right: @Composable () -> Unit = {}) {
+fun AppHeader(right: @Composable () -> Unit = {}) = NotSmaller {
     Row(
         Modifier.fillMaxWidth().height(44.dp).background(Ts.header).padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,

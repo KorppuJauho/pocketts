@@ -72,6 +72,21 @@ data class VoiceSettings(
         /** Settings › UI › Size's steps, in per cent. */
         val UI_SCALES = 85..125 step 5
 
+        /**
+         * The theme before one is chosen, settled once on the first start: Automatic on a new install, but Dark when
+         * the app was updated from a version without themes, so an update doesn't change how it looks. Kept, so a
+         * later update doesn't turn a new install's Automatic into Dark.
+         */
+        fun settleTheme(context: Context) {
+            val p = context.getSharedPreferences("voice", Context.MODE_PRIVATE)
+            if (p.contains("theme")) return
+            val updated = runCatching {
+                val info = context.packageManager.getPackageInfo(context.packageName, 0)
+                info.lastUpdateTime > info.firstInstallTime
+            }.getOrDefault(false)
+            p.edit().putString("theme", if (updated) "dark" else "auto").apply()
+        }
+
         fun load(context: Context): VoiceSettings {
             val p = context.getSharedPreferences("voice", Context.MODE_PRIVATE)
             val d = VoiceSettings()

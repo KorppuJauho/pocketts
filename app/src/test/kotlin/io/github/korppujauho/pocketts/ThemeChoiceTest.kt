@@ -134,6 +134,56 @@ class ThemeChoiceTest {
         assertEquals(100, VoiceSettings().uiScale)
     }
 
+    private fun voicePrefs() = ApplicationProvider.getApplicationContext<android.content.Context>()
+        .getSharedPreferences("voice", android.content.Context.MODE_PRIVATE)
+
+    /** A new install starts Automatic; an update from a version without themes stays Dark; either is kept. */
+    @Test
+    fun theFirstStartsTheme() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val info = org.robolectric.Shadows.shadowOf(context.packageManager).getInternalMutablePackageInfo(context.packageName)
+
+        voicePrefs().edit().clear().commit()
+        info.firstInstallTime = 1_000L
+        info.lastUpdateTime = 1_000L
+        VoiceSettings.settleTheme(context)
+        assertEquals("auto", VoiceSettings.load(context).theme)
+        // Updated later: what the first start settled stays
+        info.lastUpdateTime = 9_000L
+        VoiceSettings.settleTheme(context)
+        assertEquals("auto", VoiceSettings.load(context).theme)
+
+        voicePrefs().edit().clear().commit()
+        VoiceSettings.settleTheme(context)
+        assertEquals("dark", VoiceSettings.load(context).theme)
+
+        // Chosen in Settings: never changed by this
+        VoiceSettings(theme = "light").save(context)
+        VoiceSettings.settleTheme(context)
+        assertEquals("light", VoiceSettings.load(context).theme)
+    }
+
+    /** The header keeps Android's size when the rest is made smaller, and grows with the rest. */
+    @Test
+    fun theHeaderIsNeverSmaller() {
+        val seen = mutableMapOf<Float, Pair<Float, Float>>()
+        var scale by mutableStateOf(1f)
+        rule.setContent {
+            PocketTsTheme(scale = scale) {
+                val rest = LocalDensity.current.density
+                io.github.korppujauho.pocketts.ui.NotSmaller { seen[scale] = rest to LocalDensity.current.density }
+            }
+        }
+        for (s in listOf(1f, 0.85f, 1.2f)) {
+            scale = s
+            rule.waitForIdle()
+        }
+        val base = seen.getValue(1f).first
+        assertEquals(base * 0.85f, seen.getValue(0.85f).first, 0.001f)
+        assertEquals(base, seen.getValue(0.85f).second, 0.001f)
+        assertEquals(base * 1.2f, seen.getValue(1.2f).second, 0.001f)
+    }
+
     @Test
     fun choosingLightInSettingsKeepsIt() {
         val saved = mutableListOf<VoiceSettings>()

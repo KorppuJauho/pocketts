@@ -197,6 +197,27 @@ data class PopColors(
 
 val LocalTsColors = staticCompositionLocalOf { TsColors() }
 
+/** Settings › UI › Size, as [PocketTsTheme] was given it (1 = Android's own size). */
+val LocalUiScale = staticCompositionLocalOf { 1f }
+
+/**
+ * What's drawn in [content] doesn't get smaller than Android's own size when Settings › UI › Size is below 100 %; it
+ * still grows above it. For the header: its buttons are small already, and tapped often.
+ */
+@Composable
+fun NotSmaller(content: @Composable () -> Unit) {
+    val scale = LocalUiScale.current
+    if (scale >= 1f) {
+        content()
+    } else {
+        val d = androidx.compose.ui.platform.LocalDensity.current
+        CompositionLocalProvider(
+            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density / scale, d.fontScale),
+            content = content,
+        )
+    }
+}
+
 /** The current theme's colours. */
 val Ts: TsColors
     @Composable @ReadOnlyComposable get() = LocalTsColors.current
@@ -260,7 +281,7 @@ fun PocketTsTheme(
             }
     }
     CompositionLocalProvider(
-        LocalTsColors provides colors, LocalTsShapes provides shapes,
+        LocalTsColors provides colors, LocalTsShapes provides shapes, LocalUiScale provides scale,
         androidx.compose.ui.platform.LocalDensity provides (scaled?.first ?: density),
         androidx.compose.ui.platform.LocalConfiguration provides (scaled?.second ?: configuration),
     ) {

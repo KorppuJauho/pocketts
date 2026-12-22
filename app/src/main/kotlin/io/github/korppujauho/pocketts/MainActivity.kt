@@ -178,6 +178,7 @@ class MainActivity : ComponentActivity() {
         FrameLog.start(this)
         ServerFiles.install(applicationContext)
         // The theme (Settings › UI) from the first frame: a light one shouldn't start dark and then flash light
+        VoiceSettings.settleTheme(this)
         val phoneDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
             android.content.res.Configuration.UI_MODE_NIGHT_YES
         val startColors = TsColors.of(getSharedPreferences("voice", MODE_PRIVATE).getString("theme", null) ?: TsColors.THEME_DARK, phoneDark)
