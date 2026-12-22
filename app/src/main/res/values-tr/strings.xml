@@ -379,8 +379,11 @@
     <string name="background_place_desc">Çerçeveyi veya köşelerini sürükleyin: içindeki kısım ekranlarda gösterilir.</string>
     <string name="background_use">Bu kısmı kullan</string>
     <string name="ui_admin">Yönetici işlevlerini göster</string>
-    <string name="ui_controls_bottom">Düğmeler altta</string>
-    <string name="ui_controls_bottom_desc">Mikrofon, ses ve paylaşma düğmeleri ile Kanallar/Sohbet geçişi ekranın altında, başparmağının yetişeceği yerde durur.</string>
+    <string name="ui_buttons">Düğmeler</string>
+    <string name="ui_buttons_under_header">Başlığın altında</string>
+    <string name="ui_buttons_bottom">Altta</string>
+    <string name="ui_buttons_header">Başlıkta</string>
+    <string name="ui_buttons_desc">Mikrofon, ses ve paylaşma düğmelerinin yeri. Altta, onlar ve Kanallar/Sohbet seçicisi başparmağınızın erişimindedir. Başlıkta, uygulamanın adının yerini alırlar ve kanallara ve sohbete daha çok yer kalır.</string>
     <string name="ui_theme">Tema</string>
     <string name="ui_theme_desc">Otomatik, telefonun karanlık modunu izler: açıkken koyu, kapalıyken açık.</string>
     <string name="ui_theme_dark">Koyu</string>

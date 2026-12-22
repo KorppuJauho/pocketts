@@ -85,14 +85,33 @@ class ScreenshotTest {
     @Test
     fun buttonsAtBottom() = shot("buttons-at-bottom") {
         ServerScreen(
-            Example.state().copy(voice = VoiceSettings(controlsAtBottom = true, activation = VoiceSettings.Activation.PTT), micAllowed = true),
+            Example.state().copy(voice = VoiceSettings(buttons = VoiceSettings.Buttons.BOTTOM, activation = VoiceSettings.Activation.PTT), micAllowed = true),
             Example.noActions, voices = Example.voices(),
         )
     }
 
     @Test
     fun chatButtonsAtBottom() = shot("chat-buttons-at-bottom") {
-        ServerScreen(Example.chatState().copy(voice = VoiceSettings(controlsAtBottom = true)), Example.noActions, voices = Example.voices(), startView = View.CHAT)
+        ServerScreen(Example.chatState().copy(voice = VoiceSettings(buttons = VoiceSettings.Buttons.BOTTOM)), Example.noActions, voices = Example.voices(), startView = View.CHAT)
+    }
+
+    /** Settings › UI › Buttons › In the header. */
+    @Test
+    fun buttonsInHeader() = shot("buttons-in-header") {
+        ServerScreen(Example.state().copy(voice = VoiceSettings(buttons = VoiceSettings.Buttons.HEADER)), Example.noActions, voices = Example.voices())
+    }
+
+    /** In the header with push-to-talk and a whisper list, on a narrow phone: search and favourites in the ⋮ menu. */
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xxhdpi")
+    fun buttonsInHeaderNarrow() = shot("buttons-in-header-narrow") {
+        ServerScreen(
+            Example.state().copy(
+                voice = VoiceSettings(buttons = VoiceSettings.Buttons.HEADER, activation = VoiceSettings.Activation.PTT, floatingPtt = false),
+                whisperTo = Session.WhisperList(people = listOf(5)), pttHeld = true,
+            ),
+            Example.noActions, voices = Example.voices(setOf(1, 3, 4)),
+        )
     }
 
     /** Settings › UI › Show admin functions, after holding a channel: edit mode. */

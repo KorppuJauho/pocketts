@@ -379,8 +379,11 @@
     <string name="background_place_desc">Vedä kehystä tai sen kulmia: sisällä oleva osa näkyy kaikilla näytöillä.</string>
     <string name="background_use">Käytä tätä osaa</string>
     <string name="ui_admin">Näytä ylläpitotoiminnot</string>
-    <string name="ui_controls_bottom">Painikkeet alareunassa</string>
-    <string name="ui_controls_bottom_desc">Mikrofoni-, ääni- ja jakopainikkeet sekä Kanavat/Keskustelu-valitsin ovat näytön alareunassa, peukalosi ulottuvilla.</string>
+    <string name="ui_buttons">Painikkeet</string>
+    <string name="ui_buttons_under_header">Yläpalkin alla</string>
+    <string name="ui_buttons_bottom">Alareunassa</string>
+    <string name="ui_buttons_header">Yläpalkissa</string>
+    <string name="ui_buttons_desc">Missä mikrofoni-, ääni- ja jakopainikkeet ovat. Alareunassa ne ja Kanavat/Keskustelu-valitsin ovat peukalosi ulottuvilla. Yläpalkissa ne ovat sovelluksen nimen paikalla, jolloin kanaville ja keskustelulle jää enemmän tilaa.</string>
     <string name="ui_theme">Teema</string>
     <string name="ui_theme_desc">Automaattinen seuraa puhelimen tummaa tilaa: tumma, kun se on päällä, vaalea, kun se on pois.</string>
     <string name="ui_theme_dark">Tumma</string>

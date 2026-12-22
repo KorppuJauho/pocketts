@@ -767,8 +767,14 @@ private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSetti
     Group {
         Check(stringResource(R.string.ui_admin), v.adminTools, note = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
     }
-    Group {
-        Check(stringResource(R.string.ui_controls_bottom), v.controlsAtBottom, note = stringResource(R.string.ui_controls_bottom_desc)) { onChange(v.copy(controlsAtBottom = it)) }
+    Group(stringResource(R.string.ui_buttons), note = stringResource(R.string.ui_buttons_desc)) {
+        for ((place, name) in listOf(
+            VoiceSettings.Buttons.UNDER_HEADER to R.string.ui_buttons_under_header,
+            VoiceSettings.Buttons.BOTTOM to R.string.ui_buttons_bottom,
+            VoiceSettings.Buttons.HEADER to R.string.ui_buttons_header,
+        )) {
+            Radio(stringResource(name), v.buttons == place) { onChange(v.copy(buttons = place)) }
+        }
     }
 }
 

@@ -393,8 +393,11 @@
     <string name="background_place_desc">کادر را بکشید یا گوشه‌هایش را بکشید: بخش درون آن همان است که همه صفحه‌ها نشان می‌دهند.</string>
     <string name="background_use">استفاده از این بخش</string>
     <string name="ui_admin">نمایش امکانات ادمین</string>
-    <string name="ui_controls_bottom">دکمه‌ها در پایین</string>
-    <string name="ui_controls_bottom_desc">دکمه‌های میکروفون، صدا و اشتراک‌گذاری و کلید کانال‌ها/چت پایین صفحه قرار می‌گیرند، در دسترس انگشت شست شما.</string>
+    <string name="ui_buttons">دکمه‌ها</string>
+    <string name="ui_buttons_under_header">زیر سربرگ</string>
+    <string name="ui_buttons_bottom">در پایین</string>
+    <string name="ui_buttons_header">در سربرگ</string>
+    <string name="ui_buttons_desc">جای دکمه‌های میکروفون، صدا و اشتراک‌گذاری. در پایین، آن‌ها و کلید کانال‌ها/چت در دسترس انگشت شست شما هستند. در سربرگ، جای نام برنامه را می‌گیرند و جای بیشتری برای کانال‌ها و چت می‌ماند.</string>
     <string name="ui_theme">پوسته</string>
     <string name="ui_theme_desc">خودکار از حالت تیره گوشی پیروی می‌کند: وقتی روشن است تیره، وقتی خاموش است روشن.</string>
     <string name="ui_theme_dark">تیره</string>

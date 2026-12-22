@@ -25,6 +25,9 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
 import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Hearing
+import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -301,8 +304,10 @@ fun ServerScreen(
     // Typing in the chat: the keyboard needs the room, so the buttons and the switch step aside until it closes
     val typing = (view == View.CHAT || searching) &&
         androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
-    // Settings › UI › Buttons at the bottom: the buttons and the switch go under the view, closer to the thumb
-    val bottom = state.voice.controlsAtBottom
+    // Settings › UI › Buttons: at the bottom, the buttons and the switch go under the view, closer to the thumb; in the
+    // header, the buttons take the app's name's place and the bar under the header goes
+    val bottom = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.BOTTOM
+    val inHeader = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.HEADER
     // Without the video's graphics (egl), only the screenshot tests' still picture can be shown
     val video = egl != null || io.github.korppujauho.pocketts.ui.LocalVideoStill.current != null
     val unread = state.unread.any { k ->
@@ -510,7 +515,16 @@ fun ServerScreen(
                 Box(Modifier.fillMaxWidth().weight(1f)) { viewContent() }
             }
         } else Column(Modifier.fillMaxSize()) {
-            if (searching) searchBar() else AppHeader {
+            if (searching) searchBar() else if (inHeader) ButtonsHeader(
+                micOff = state.inputMuted || !state.micAllowed, soundOff = state.outputMuted,
+                onMic = actions::toggleMic, onSound = actions::toggleSound,
+                sharing = state.stream.sharing != null, onShare = onShare,
+                talk = if (ptt) ({ HeaderHold(state.pttHeld, whisper = false, onHold = actions::setPtt) }) else null,
+                whisper = if (state.whisperTo.isEmpty) null else ({ HeaderHold(state.whisperHeld, whisper = true, onHold = actions::setWhisper) }),
+                onSearch = if (canSearch) ({ openSearch() }) else null,
+                onFavourites = { serversMenu = true }, favouritesMenu = favouritesMenu,
+                onSettings = { settings = 0 }, onLeave = { actions.disconnect() },
+            ) else AppHeader {
                 HeaderButton(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red) { actions.disconnect() }
                 if (canSearch) HeaderButton(androidx.compose.material.icons.Icons.Filled.Search, stringResource(R.string.search)) { openSearch() }
                 androidx.compose.foundation.layout.Box {
@@ -533,7 +547,8 @@ fun ServerScreen(
                         whisperStrip()
                     }
                 }
-                if (!typing && !bottom) controls()
+                if (!typing && !bottom && !inHeader) controls()
+                if (!typing && inHeader) whisperStrip()
                 streams()
                 val switch = @Composable { ViewSwitch(view, unread = unread) { view = it } }
                 if (!typing && !bottom) switch()
@@ -819,6 +834,112 @@ private fun SideColumn(
             favouritesMenu()
         }
         ControlButton(Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red, size = SIDE_BUTTON, onClick = onLeave)
+    }
+}
+
+/**
+ * Settings › UI › Buttons › In the header: the header holds the buttons in place of the app's name. Leave; the
+ * microphone, sound, share, whisper and push-to-talk; search and favourites; settings at the end. Where they don't all
+ * fit (a narrow phone, a larger size), search and favourites go into a menu, so the talk buttons stay in sight.
+ */
+@Composable
+private fun ButtonsHeader(
+    micOff: Boolean, soundOff: Boolean, onMic: () -> Unit, onSound: () -> Unit,
+    sharing: Boolean, onShare: (() -> Unit)?,
+    talk: (@Composable () -> Unit)?, whisper: (@Composable () -> Unit)?,
+    onSearch: (() -> Unit)?, onFavourites: () -> Unit, favouritesMenu: @Composable () -> Unit,
+    onSettings: () -> Unit, onLeave: () -> Unit,
+) = NotSmaller {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().height(44.dp).background(Ts.header)) {
+        val buttons = 5 + listOfNotNull(onShare, talk, whisper, onSearch).size
+        val fold = HEADER_BUTTON * buttons + HEADER_DIVIDER * 2 + 12.dp > maxWidth
+        var more by remember { mutableStateOf(false) }
+        Row(Modifier.fillMaxSize().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            HeaderButton(Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red, onClick = onLeave)
+            HeaderDivider()
+            HeaderToggle(if (micOff) Icons.Filled.MicOff else Icons.Filled.Mic, stringResource(R.string.microphone), micOff, Ts.redText, onClick = onMic)
+            HeaderToggle(
+                if (soundOff) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
+                stringResource(R.string.sound), soundOff, Ts.redText, onClick = onSound,
+            )
+            if (onShare != null) HeaderToggle(Icons.AutoMirrored.Filled.ScreenShare, stringResource(R.string.share), sharing, Ts.share, litIsOn = true, onClick = onShare)
+            whisper?.invoke()
+            talk?.invoke()
+            HeaderDivider()
+            if (!fold) {
+                if (onSearch != null) HeaderButton(Icons.Filled.Search, stringResource(R.string.search), onClick = onSearch)
+                Box {
+                    HeaderButton(Icons.Filled.Star, stringResource(R.string.servers), onClick = onFavourites)
+                    favouritesMenu()
+                }
+            }
+            androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+            if (fold) Box {
+                HeaderButton(Icons.Filled.MoreVert, stringResource(R.string.more)) { more = true }
+                androidx.compose.material3.DropdownMenu(
+                    more, onDismissRequest = { more = false },
+                    shape = TsShape.corner(16.dp), containerColor = Pop.top, shadowElevation = 12.dp,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Pop.edge),
+                ) {
+                    @Composable
+                    fun item(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, onClick: () -> Unit) =
+                        androidx.compose.material3.DropdownMenuItem(
+                            text = { Text(text, color = Ts.text) },
+                            leadingIcon = { androidx.compose.material3.Icon(icon, contentDescription = null, tint = Ts.text) },
+                            onClick = { more = false; onClick() },
+                        )
+                    if (onSearch != null) item(Icons.Filled.Search, stringResource(R.string.search), onSearch)
+                    item(Icons.Filled.Star, stringResource(R.string.servers), onFavourites)
+                }
+                favouritesMenu()
+            }
+            SettingsGear(onSettings)
+        }
+    }
+    Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.hairline))
+}
+
+private val HEADER_BUTTON = 40.dp
+private val HEADER_DIVIDER = 9.dp
+
+@Composable
+private fun HeaderDivider() = Box(Modifier.padding(horizontal = 4.dp).width(1.dp).height(24.dp).background(Ts.line))
+
+/**
+ * A header button that is on or off: [lit] tints it [color] with a faint shade behind. Lit means off for the
+ * microphone and sound (muted), on for sharing ([litIsOn]); a screen reader hears which.
+ */
+@Composable
+private fun HeaderToggle(
+    icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, lit: Boolean, color: Color, litIsOn: Boolean = false, onClick: () -> Unit,
+) {
+    val on = if (litIsOn) lit else !lit
+    val state = stringResource(if (on) R.string.a11y_on else R.string.a11y_off)
+    Box(
+        Modifier.size(HEADER_BUTTON).padding(2.dp).clip(TsShape.button).background(if (lit) color.copy(alpha = 0.16f) else Color.Transparent)
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
+            .semantics { stateDescription = state },
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(icon, contentDescription = label, tint = if (lit) color else Ts.text, modifier = Modifier.size(22.dp))
+    }
+}
+
+/** Hold to talk ([whisper]: hold to whisper) in the header, as the bar's buttons are: lit while held. */
+@Composable
+private fun HeaderHold(held: Boolean, whisper: Boolean, onHold: (Boolean) -> Unit) {
+    val color = if (whisper) Ts.whisper else Ts.talking
+    Box(
+        Modifier.size(HEADER_BUTTON).padding(2.dp).clip(TsShape.button)
+            .background(if (held) color.copy(alpha = 0.25f) else Color.Transparent)
+            .border(1.dp, if (held) color else color.copy(alpha = 0.45f), TsShape.button)
+            .holdToTalk(held, stringResource(if (whisper) R.string.hold_to_whisper else R.string.hold_to_talk), whisper = whisper, onHold = onHold),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.material3.Icon(
+            if (whisper) Icons.Filled.Hearing else Icons.Filled.RecordVoiceOver, contentDescription = null,
+            tint = if (whisper || held) color else Ts.text, modifier = Modifier.size(22.dp),
+        )
     }
 }
 

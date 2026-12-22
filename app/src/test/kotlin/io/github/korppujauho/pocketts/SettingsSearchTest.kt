@@ -47,9 +47,9 @@ class SettingsSearchTest {
     @Test
     fun foundByItsExplanation() {
         open()
-        // "thumb" is only in the explanation of Buttons at the bottom, which is shown so it's clear why
+        // "thumb" is only in the explanation of Buttons, which is shown so it's clear why
         compose.onNode(hasSetTextAction()).performTextInput("thumb")
-        compose.onNodeWithText("Buttons at the bottom").assertIsDisplayed()
+        compose.onNodeWithText("Buttons").assertIsDisplayed()
     }
 
     @Test

@@ -402,8 +402,11 @@
     <string name="background_place_desc">Перетягуйте рамку або тягніть за кути: те, що всередині, показують екрани.</string>
     <string name="background_use">Використати цю частину</string>
     <string name="ui_admin">Показувати функції адміністратора</string>
-    <string name="ui_controls_bottom">Кнопки внизу</string>
-    <string name="ui_controls_bottom_desc">Кнопки мікрофона, звуку й трансляції та перемикач Канали/Чат розміщуються внизу екрана, під великим пальцем.</string>
+    <string name="ui_buttons">Кнопки</string>
+    <string name="ui_buttons_under_header">Під заголовком</string>
+    <string name="ui_buttons_bottom">Унизу</string>
+    <string name="ui_buttons_header">У заголовку</string>
+    <string name="ui_buttons_desc">Де розташовані кнопки мікрофона, звуку й трансляції. Унизу вони й перемикач Канали/Чат під великим пальцем. У заголовку вони займають місце назви застосунку, залишаючи більше місця каналам і чату.</string>
     <string name="ui_theme">Тема</string>
     <string name="ui_theme_desc">Автоматична слідує темному режиму телефона: темна, коли він увімкнений, світла, коли вимкнений.</string>
     <string name="ui_theme_dark">Темна</string>

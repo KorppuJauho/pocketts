@@ -408,8 +408,11 @@
     <string name="background_place_desc">اسحب الإطار أو اسحب زواياه: الجزء في الداخل هو ما تعرضه الشاشات.</string>
     <string name="background_use">استخدام هذا الجزء</string>
     <string name="ui_admin">إظهار وظائف الإدارة</string>
-    <string name="ui_controls_bottom">الأزرار في الأسفل</string>
-    <string name="ui_controls_bottom_desc">تكون أزرار الميكروفون والصوت والمشاركة ومبدّل القنوات/الدردشة أسفل الشاشة، في متناول إبهامك.</string>
+    <string name="ui_buttons">الأزرار</string>
+    <string name="ui_buttons_under_header">تحت الشريط العلوي</string>
+    <string name="ui_buttons_bottom">في الأسفل</string>
+    <string name="ui_buttons_header">في الشريط العلوي</string>
+    <string name="ui_buttons_desc">مكان أزرار الميكروفون والصوت والمشاركة. في الأسفل تكون هي ومبدّل القنوات/دردشة في متناول إبهامك. في الشريط العلوي تحلّ محل اسم التطبيق وتترك مساحة أكبر للقنوات والدردشة.</string>
     <string name="ui_theme">السمة</string>
     <string name="ui_theme_desc">التلقائي يتبع الوضع الداكن في الهاتف: داكن عند تشغيله، وفاتح عند إيقافه.</string>
     <string name="ui_theme_dark">داكن</string>
