@@ -761,12 +761,103 @@ private fun Background(actions: SettingsActions) {
 /** How the app looks and what it offers. */
 @Composable
 private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
+    ThemeChoice(v, onChange)
+    SizeChoice(v, onChange)
     Background(actions)
     Group {
         Check(stringResource(R.string.ui_admin), v.adminTools, note = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
     }
     Group {
         Check(stringResource(R.string.ui_controls_bottom), v.controlsAtBottom, note = stringResource(R.string.ui_controls_bottom_desc)) { onChange(v.copy(controlsAtBottom = it)) }
+    }
+}
+
+/**
+ * Settings › UI › Theme: Dark (today's look), Light, or Automatic (as the phone's dark mode). Each choice is a small
+ * picture of its colours, so it can be seen before it's chosen; the app changes as it's kept, a moment after.
+ */
+@Composable
+private fun ThemeChoice(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
+    Group(stringResource(R.string.ui_theme), info = stringResource(R.string.ui_theme_desc)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            for ((id, name) in listOf(
+                TsColors.THEME_DARK to R.string.ui_theme_dark,
+                TsColors.THEME_LIGHT to R.string.ui_theme_light,
+                TsColors.THEME_AUTO to R.string.ui_theme_auto,
+            )) {
+                ThemeCard(id, stringResource(name), selected = v.theme == id, Modifier.weight(1f)) { onChange(v.copy(theme = id)) }
+            }
+        }
+    }
+}
+
+/** One theme as a small screen: its header, a box with two lines of text and its accent. Automatic is half of each. */
+@Composable
+private fun ThemeCard(id: String, name: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val accent = Ts.accent
+    Column(
+        modifier.clip(TsShape.corner(10.dp))
+            .selectable(selected = selected, role = androidx.compose.ui.semantics.Role.RadioButton, onClick = onClick)
+            .padding(2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(
+            Modifier.fillMaxWidth().height(64.dp).clip(TsShape.corner(8.dp))
+                .border(if (selected) 2.dp else 1.dp, if (selected) accent else Ts.line, TsShape.corner(8.dp)),
+        ) {
+            if (id == TsColors.THEME_AUTO) {
+                Row(Modifier.fillMaxSize()) {
+                    ThemeSample(TsColors.Dark, Modifier.weight(1f).fillMaxHeight())
+                    ThemeSample(TsColors.Light, Modifier.weight(1f).fillMaxHeight())
+                }
+            } else {
+                ThemeSample(if (id == TsColors.THEME_LIGHT) TsColors.Light else TsColors.Dark, Modifier.fillMaxSize())
+            }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (selected) {
+                androidx.compose.material3.Icon(
+                    Icons.Rounded.Check, contentDescription = null, tint = accent, modifier = Modifier.size(16.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+            }
+            Text(
+                name, color = if (selected) Ts.bright else Ts.text, fontSize = 13.sp,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ThemeSample(c: TsColors, modifier: Modifier) {
+    Column(modifier.background(c.page)) {
+        Box(Modifier.fillMaxWidth().height(12.dp).background(c.header))
+        Column(
+            Modifier.padding(6.dp).fillMaxWidth().clip(TsShape.corner(4.dp)).background(c.panel).padding(5.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(7.dp).clip(CircleShape).background(c.talking))
+                Spacer(Modifier.width(4.dp))
+                Box(Modifier.fillMaxWidth(0.7f).height(4.dp).clip(TsShape.corner(2.dp)).background(c.text))
+            }
+            Box(Modifier.fillMaxWidth(0.5f).height(4.dp).clip(TsShape.corner(2.dp)).background(c.muted))
+            Box(Modifier.fillMaxWidth(0.35f).height(6.dp).clip(TsShape.corner(3.dp)).background(c.accentFill))
+        }
+    }
+}
+
+/** Settings › UI › Size: the whole app larger or smaller, text and spacing together, on top of the phone's own size. */
+@Composable
+private fun SizeChoice(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
+    val steps = VoiceSettings.UI_SCALES
+    Group(stringResource(R.string.ui_size), "${v.uiScale}%", info = stringResource(R.string.ui_size_desc)) {
+        TsSlider(v.uiScale.toFloat(), steps.first.toFloat()..steps.last.toFloat(), (steps.last - steps.first) / steps.step - 1) {
+            onChange(v.copy(uiScale = (it / steps.step).roundToInt() * steps.step))
+        }
+        RangeEnds(stringResource(R.string.ui_size_smaller), stringResource(R.string.ui_size_larger))
     }
 }
 

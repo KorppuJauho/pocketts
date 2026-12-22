@@ -378,6 +378,15 @@
     <string name="ui_admin">显示管理功能</string>
     <string name="ui_controls_bottom">按钮置于底部</string>
     <string name="ui_controls_bottom_desc">麦克风、声音和分享按钮以及「频道/聊天」切换位于屏幕底部，拇指即可够到。</string>
+    <string name="ui_theme">主题</string>
+    <string name="ui_theme_desc">自动会跟随手机的深色模式：开启时为深色，关闭时为浅色。</string>
+    <string name="ui_theme_dark">深色</string>
+    <string name="ui_theme_light">浅色</string>
+    <string name="ui_theme_auto">自动</string>
+    <string name="ui_size">大小</string>
+    <string name="ui_size_desc" formatted="false">让应用中的一切变大或变小，文字和间距一起变化，叠加在手机自身的显示大小之上。低于 100% 时，部分按钮会小于便于点按的尺寸。</string>
+    <string name="ui_size_smaller">更小</string>
+    <string name="ui_size_larger">更大</string>
     <string name="ui_language">语言</string>
     <string name="ui_language_apply">应用</string>
     <string name="ui_language_phone">跟随手机语言</string>

@@ -381,6 +381,15 @@
     <string name="ui_admin">Yönetici işlevlerini göster</string>
     <string name="ui_controls_bottom">Düğmeler altta</string>
     <string name="ui_controls_bottom_desc">Mikrofon, ses ve paylaşma düğmeleri ile Kanallar/Sohbet geçişi ekranın altında, başparmağının yetişeceği yerde durur.</string>
+    <string name="ui_theme">Tema</string>
+    <string name="ui_theme_desc">Otomatik, telefonun karanlık modunu izler: açıkken koyu, kapalıyken açık.</string>
+    <string name="ui_theme_dark">Koyu</string>
+    <string name="ui_theme_light">Açık</string>
+    <string name="ui_theme_auto">Otomatik</string>
+    <string name="ui_size">Boyut</string>
+    <string name="ui_size_desc" formatted="false">Uygulamadaki her şey, metin ve boşluklar birlikte, telefonun kendi ekran boyutunun üzerine daha büyük veya küçük olur. %100\'ün altında bazı düğmeler rahatça dokunulamayacak kadar küçük olur.</string>
+    <string name="ui_size_smaller">Daha küçük</string>
+    <string name="ui_size_larger">Daha büyük</string>
     <string name="ui_language">Dil</string>
     <string name="ui_language_apply">Uygula</string>
     <string name="ui_language_phone">Telefonun dili</string>

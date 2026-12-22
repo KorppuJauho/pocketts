@@ -381,6 +381,15 @@
     <string name="ui_admin">Admin-Funktionen anzeigen</string>
     <string name="ui_controls_bottom">Tasten unten</string>
     <string name="ui_controls_bottom_desc">Die Mikrofon-, Ton- und Teilen-Tasten und der Channels/Chat-Schalter sitzen unten auf dem Bildschirm, in Reichweite deines Daumens.</string>
+    <string name="ui_theme">Design</string>
+    <string name="ui_theme_desc">Automatisch folgt dem dunklen Modus des Telefons: dunkel, wenn er an ist, hell, wenn er aus ist.</string>
+    <string name="ui_theme_dark">Dunkel</string>
+    <string name="ui_theme_light">Hell</string>
+    <string name="ui_theme_auto">Automatisch</string>
+    <string name="ui_size">Größe</string>
+    <string name="ui_size_desc" formatted="false">Alles in der App größer oder kleiner, Text und Abstände zusammen, zusätzlich zur Anzeigegröße des Telefons. Unter 100 % sind manche Schaltflächen kleiner, als sich bequem tippen lässt.</string>
+    <string name="ui_size_smaller">Kleiner</string>
+    <string name="ui_size_larger">Größer</string>
     <string name="ui_language">Sprache</string>
     <string name="ui_language_apply">Übernehmen</string>
     <string name="ui_language_phone">Sprache des Handys</string>

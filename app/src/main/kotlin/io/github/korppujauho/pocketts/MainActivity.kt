@@ -20,6 +20,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import io.github.korppujauho.pocketts.proto.Chat
 import io.github.korppujauho.pocketts.proto.JoinLink
 import io.github.korppujauho.pocketts.proto.ServerModel
@@ -174,10 +177,17 @@ class MainActivity : ComponentActivity() {
         )
         FrameLog.start(this)
         ServerFiles.install(applicationContext)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-        )
+        // The theme (Settings › UI) from the first frame: a light one shouldn't start dark and then flash light
+        val phoneDark = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val startColors = TsColors.of(getSharedPreferences("voice", MODE_PRIVATE).getString("theme", null) ?: TsColors.THEME_DARK, phoneDark)
+        val bars = if (startColors.light) {
+            SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(startColors.page.toArgb()))
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
@@ -210,8 +220,12 @@ class MainActivity : ComponentActivity() {
             val picture by backgroundImage.collectAsState()
             // With a picture, the page darkens it and the boxes are a little see-through: chosen once, as it turns on
             val on by backgroundOn.collectAsState()
-            val colors = remember(on) { if (on) TsColors().overPicture() else TsColors() }
-            PocketTsTheme(colors, picture = picture) { App() }
+            // The theme and size chosen in Settings › UI, applied as they're saved
+            val look by remember { Session.state.map { it.voice.theme to it.voice.uiScale }.distinctUntilChanged() }
+                .collectAsState(Session.state.value.voice.let { it.theme to it.uiScale })
+            val base = TsColors.of(look.first, androidx.compose.foundation.isSystemInDarkTheme())
+            val colors = remember(on, base) { if (on) base.overPicture() else base }
+            PocketTsTheme(colors, picture = picture, scale = look.second / 100f) { App() }
         }
         // How long a start took, from the app's process starting to the first screen drawn (only a fresh start: the
         // process's own): to see what the baseline profile and later changes do

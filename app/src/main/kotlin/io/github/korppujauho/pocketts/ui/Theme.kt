@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -98,7 +99,8 @@ data class TsColors(
      * see-through, so the picture shows through them too and their text still reads easily.
      */
     fun overPicture(): TsColors = copy(
-        page = Color.Black.copy(alpha = 0.6f),
+        // A light theme's text is dark: the picture is made lighter under it instead
+        page = (if (light) Color.White else Color.Black).copy(alpha = 0.6f),
         header = header.copy(alpha = 0.86f),
         panel = panel.copy(alpha = 0.86f),
         card = card.copy(alpha = 0.8f),
@@ -109,6 +111,46 @@ data class TsColors(
         errorBg = errorBg.copy(alpha = 0.9f),
         separator = separator.copy(alpha = 0.85f),
     )
+
+    companion object {
+        /** Today's look, WebTS's colours: the default. */
+        val Dark = TsColors()
+
+        /**
+         * Light: the same screens in light greys and white. The colours that mean something (talking, muted, you,
+         * whispering, sharing) keep their meaning, a shade darker, so they still read on white.
+         */
+        val Light = TsColors(
+            page = Color(0xFFF2F3F5), header = Color(0xFFFFFFFF), panel = Color(0xFFFFFFFF), card = Color(0xFFEBEDF0),
+            button = Color(0xFFFFFFFF), buttonBorder = Color(0x26000000), hairline = Color(0x12000000), row = Color(0x06000000),
+            input = Color(0xFFEBEDF0), subtle = Color(0x05000000), groupBorder = Color(0x14000000), line = Color(0x17000000),
+            boxBorder = Color(0x24000000), selected = Color(0x14000000), pill = Color(0x0F000000), separator = Color(0xFFE1E3E6),
+            lifted = Color(0xFFE3E8F0), avatar = Color(0xFFD5D8DD),
+            text = Color(0xFF2E3338), title = Color(0xFF060607), bright = Color(0xFF060607), username = Color(0xFF313338),
+            muted = Color(0xFF5C5E66), faint = Color(0xFF5E6470), event = Color(0xFF5C5E66), spacer = Color(0xFF4E5058),
+            spacerRepeat = Color(0xFF63656E), spacerLine = Color(0x806D6F78), tab = Color(0xFF5C5E66), placeholder = Color(0xFF63656E),
+            onFill = Color.White, typed = Color(0xFF060607), redText = Color(0xFFC62828), errorBg = Color(0xFFFDECEC), errorText = Color(0xFF8A1C1C),
+            brand = Color(0xFF0369A1), accent = Color(0xFF1D4ED8), accentFill = Color(0xFF2563EB), talking = Color(0xFF0369A1),
+            sender = Color(0xFF1D4ED8), red = Color(0xFFDC2626), redButton = Color(0xFFDA373C), green = Color(0xFF15803D),
+            amber = Color(0xFF92400E), lit = Color(0xFF92400E), afk = Color(0xFF854D0E), afkBg = Color(0x29EAB308), afkBorder = Color(0x66CA8A04),
+            you = Color(0xFF9333EA), youBorder = Color(0xFFA855F7), whisper = Color(0xFF92400E), meterOff = Color(0xFF94A3B8),
+            talkButton = Color(0xE6FFFFFF), talkButtonBorder = Color(0x33000000), talkHeld = Color(0xEB0E7490), talkHeldIcon = Color.White,
+            share = Color(0xFF15803D), shareText = Color(0xFF166534), watch = Color(0xFF15803D),
+            pop = PopColors(top = Color(0xFFFFFFFF), bottom = Color(0xFFF7F8FA), edge = Color(0x1F000000), field = Color(0x0A000000), handle = Color(0x40000000)),
+            light = true,
+        )
+
+        /** The colours of the theme chosen in Settings › UI ([VoiceSettings.theme]); Automatic follows the phone's dark mode. */
+        fun of(theme: String, phoneDark: Boolean): TsColors = when (theme) {
+            THEME_LIGHT -> Light
+            THEME_AUTO -> if (phoneDark) Dark else Light
+            else -> Dark
+        }
+
+        const val THEME_DARK = "dark"
+        const val THEME_LIGHT = "light"
+        const val THEME_AUTO = "auto"
+    }
 }
 
 /**
@@ -171,6 +213,8 @@ fun PocketTsTheme(
      *  It arrives decoded (an [androidx.compose.ui.graphics.ImageBitmap]), not as a file: the screens draw what they
      *  were given, so a new picture shows at once, with no image loader's caches in between. */
     picture: androidx.compose.ui.graphics.ImageBitmap? = null,
+    /** Settings › UI › Size: everything drawn this much larger or smaller (1 = as Android has it), text and spacing together. */
+    scale: Float = 1f,
     content: @Composable () -> Unit,
 ) {
     val base = if (colors.light) androidx.compose.material3.lightColorScheme() else darkColorScheme()
@@ -202,7 +246,24 @@ fun PocketTsTheme(
             isAppearanceLightNavigationBars = colors.light
         }
     }
-    CompositionLocalProvider(LocalTsColors provides colors, LocalTsShapes provides shapes) {
+    // The size: every dp and sp is so many pixels more or fewer. The screen's size in dp changes the other way, so
+    // what's laid out by the screen's size (a short screen, a stream's window) still fits it
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val configuration = androidx.compose.ui.platform.LocalConfiguration.current
+    val scaled = if (scale == 1f) null else remember(density, configuration, scale) {
+        androidx.compose.ui.unit.Density(density.density * scale, density.fontScale) to
+            android.content.res.Configuration(configuration).apply {
+                screenWidthDp = (configuration.screenWidthDp / scale).toInt()
+                screenHeightDp = (configuration.screenHeightDp / scale).toInt()
+                smallestScreenWidthDp = (configuration.smallestScreenWidthDp / scale).toInt()
+                densityDpi = (configuration.densityDpi * scale).toInt()
+            }
+    }
+    CompositionLocalProvider(
+        LocalTsColors provides colors, LocalTsShapes provides shapes,
+        androidx.compose.ui.platform.LocalDensity provides (scaled?.first ?: density),
+        androidx.compose.ui.platform.LocalConfiguration provides (scaled?.second ?: configuration),
+    ) {
         MaterialTheme(colorScheme = scheme) {
             if (picture == null) {
                 Surface(Modifier.fillMaxSize(), color = colors.page, content = content)

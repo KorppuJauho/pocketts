@@ -85,6 +85,8 @@ internal val SETTINGS_INDEX = listOf(
     SettingEntry(2, R.string.capture_ai_noise, R.string.capture_ai_noise_desc),
     SettingEntry(2, R.string.capture_agc),
     // UI
+    SettingEntry(3, R.string.ui_theme, R.string.ui_theme_desc),
+    SettingEntry(3, R.string.ui_size, R.string.ui_size_desc),
     SettingEntry(3, R.string.background_title, R.string.background_desc),
     SettingEntry(3, R.string.ui_admin, R.string.ui_admin_desc),
     SettingEntry(3, R.string.ui_controls_bottom, R.string.ui_controls_bottom_desc),

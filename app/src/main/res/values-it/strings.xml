@@ -388,6 +388,15 @@
     <string name="ui_admin">Mostra le funzioni admin</string>
     <string name="ui_controls_bottom">Pulsanti in basso</string>
     <string name="ui_controls_bottom_desc">I pulsanti di microfono, audio e condivisione e lo scambio Canali/Chat stanno in fondo allo schermo, a portata di pollice.</string>
+    <string name="ui_theme">Tema</string>
+    <string name="ui_theme_desc">Automatico segue la modalità scura del telefono: scuro quando è attiva, chiaro quando no.</string>
+    <string name="ui_theme_dark">Scuro</string>
+    <string name="ui_theme_light">Chiaro</string>
+    <string name="ui_theme_auto">Automatico</string>
+    <string name="ui_size">Dimensione</string>
+    <string name="ui_size_desc" formatted="false">Tutto nell\'app più grande o più piccolo, testo e spazi insieme, oltre alla dimensione di visualizzazione del telefono. Sotto il 100% alcuni pulsanti sono più piccoli di quanto sia comodo toccare.</string>
+    <string name="ui_size_smaller">Più piccolo</string>
+    <string name="ui_size_larger">Più grande</string>
     <string name="ui_language">Lingua</string>
     <string name="ui_language_apply">Applica</string>
     <string name="ui_language_phone">Lingua del telefono</string>

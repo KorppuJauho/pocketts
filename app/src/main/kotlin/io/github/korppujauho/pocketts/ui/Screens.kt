@@ -97,10 +97,13 @@ fun AppHeader(right: @Composable () -> Unit = {}) {
         Modifier.fillMaxWidth().height(44.dp).background(Ts.header).padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The app icon's drawing (its middle part: the 108 dp canvas has room around it for launchers' shapes)
+        // The app icon's drawing (its middle part: the 108 dp canvas has room around it for launchers' shapes); a
+        // light theme's has a dark headset
         Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
             androidx.compose.foundation.Image(
-                androidx.compose.ui.res.painterResource(io.github.korppujauho.pocketts.R.drawable.ic_launcher_foreground),
+                androidx.compose.ui.res.painterResource(
+                    if (Ts.light) io.github.korppujauho.pocketts.R.drawable.ic_logo_light else io.github.korppujauho.pocketts.R.drawable.ic_launcher_foreground,
+                ),
                 contentDescription = null, modifier = Modifier.requiredSize(58.dp),
             )
         }

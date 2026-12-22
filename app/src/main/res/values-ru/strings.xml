@@ -387,6 +387,15 @@
     <string name="ui_admin">Показывать функции администратора</string>
     <string name="ui_controls_bottom">Кнопки внизу</string>
     <string name="ui_controls_bottom_desc">Кнопки микрофона, звука и трансляции и переключатель Каналы/Чат находятся внизу экрана, под большим пальцем.</string>
+    <string name="ui_theme">Тема</string>
+    <string name="ui_theme_desc">Автоматическая следует тёмному режиму телефона: тёмная, когда он включён, светлая, когда выключен.</string>
+    <string name="ui_theme_dark">Тёмная</string>
+    <string name="ui_theme_light">Светлая</string>
+    <string name="ui_theme_auto">Автоматическая</string>
+    <string name="ui_size">Размер</string>
+    <string name="ui_size_desc" formatted="false">Всё в приложении крупнее или мельче — текст и отступы вместе, поверх размера экрана в настройках телефона. Ниже 100% некоторые кнопки меньше, чем удобно нажимать.</string>
+    <string name="ui_size_smaller">Меньше</string>
+    <string name="ui_size_larger">Больше</string>
     <string name="ui_language">Язык</string>
     <string name="ui_language_apply">Применить</string>
     <string name="ui_language_phone">Язык телефона</string>

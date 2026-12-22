@@ -479,6 +479,40 @@ class ScreenshotTest {
         SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 3, modifier = Modifier.fillMaxSize())
     }
 
+    /** Settings › UI › Theme: Light, and the screens in it. */
+    private fun light(name: String, content: @Composable () -> Unit) =
+        captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/$name.png") {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Light) { content() }
+        }
+
+    @Test
+    fun lightServer() = light("light-server") { ServerScreen(Example.state(), Example.noActions, voices = Example.voices()) }
+
+    @Test
+    fun lightChat() = light("light-chat") { ServerScreen(Example.chatState(), Example.noActions, voices = Example.voices(), startView = View.CHAT) }
+
+    @Test
+    fun lightConnect() = light("light-connect") {
+        ConnectScreen(
+            "Jamie", "ts.example.com", "", listOf(
+                Favorite("ts.example.com", "Friends", auto = true),
+                Favorite("voice.example.org:9988"),
+                Favorite("192.0.2.10:9987", "Test server", folder = "Work"),
+            ), null, Example.noConnect, settingsActions = Example.noSettings,
+        )
+    }
+
+    @Test
+    fun lightSettingsUi() = light("light-settings-ui") {
+        SettingsContent(VoiceSettings(theme = "light"), Example.noSettings, {}, startTab = 3, modifier = Modifier.fillMaxSize())
+    }
+
+    /** Settings › UI › Size at 85 %: more of the channel list in view. */
+    @Test
+    fun smallerSize() = captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/size-85.png") {
+        PocketTsTheme(scale = 0.85f) { ServerScreen(Example.state(), Example.noActions, voices = Example.voices()) }
+    }
+
     @Test
     fun serverConnecting() = shot("server-connecting") {
         ServerScreen(Session.UiState(phase = Session.Phase.CONNECTING, address = "ts.example.com", reconnecting = 2), Example.noActions, voices = Example.voices())

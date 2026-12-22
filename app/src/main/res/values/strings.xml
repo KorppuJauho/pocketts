@@ -399,6 +399,15 @@
     <string name="ui_admin">Show admin functions</string>
     <string name="ui_controls_bottom">Buttons at the bottom</string>
     <string name="ui_controls_bottom_desc">The microphone, sound and share buttons and the Channels/Chat switch sit at the bottom of the screen, within reach of your thumb.</string>
+    <string name="ui_theme">Theme</string>
+    <string name="ui_theme_desc">Automatic follows the phone\'s dark mode: dark when it\'s on, light when it\'s off.</string>
+    <string name="ui_theme_dark">Dark</string>
+    <string name="ui_theme_light">Light</string>
+    <string name="ui_theme_auto">Automatic</string>
+    <string name="ui_size">Size</string>
+    <string name="ui_size_desc" formatted="false">Everything in the app larger or smaller, text and spacing together, on top of the phone\'s own display size. Below 100% some buttons are smaller than is easy to tap.</string>
+    <string name="ui_size_smaller">Smaller</string>
+    <string name="ui_size_larger">Larger</string>
     <string name="ui_language">Language</string>
     <string name="ui_language_apply">Apply</string>
     <string name="ui_language_phone">Phone\'s language</string>
