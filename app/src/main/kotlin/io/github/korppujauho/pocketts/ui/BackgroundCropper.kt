@@ -32,8 +32,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
@@ -114,12 +112,12 @@ fun BackgroundCropper(
                                 Canvas(Modifier.fillMaxSize()) {
                                     // The part outside the frame is dimmed out, so what's kept is clear
                                     val g = androidx.compose.ui.geometry.Rect(r.left, r.top, r.right, r.bottom)
-                                    val dim = Path().apply {
-                                        fillType = PathFillType.EvenOdd
-                                        addRect(androidx.compose.ui.geometry.Rect(0f, 0f, dispW, dispH))
-                                        addRect(g)
-                                    }
-                                    drawPath(dim, Color(0x96000000))
+                                    // Four bands around it, not a path with a hole: Android 10's drawing filled the hole too
+                                    val shade = Color(0x96000000)
+                                    drawRect(shade, Offset.Zero, androidx.compose.ui.geometry.Size(dispW, g.top))
+                                    drawRect(shade, Offset(0f, g.bottom), androidx.compose.ui.geometry.Size(dispW, dispH - g.bottom))
+                                    drawRect(shade, Offset(0f, g.top), androidx.compose.ui.geometry.Size(g.left, g.height))
+                                    drawRect(shade, Offset(g.right, g.top), androidx.compose.ui.geometry.Size(dispW - g.right, g.height))
                                     drawRect(
                                         Color.White,
                                         topLeft = Offset(g.left, g.top),
