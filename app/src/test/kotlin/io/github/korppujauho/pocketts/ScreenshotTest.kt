@@ -526,6 +526,26 @@ class ScreenshotTest {
         SettingsContent(VoiceSettings(theme = "light"), Example.noSettings, {}, startTab = 3, modifier = Modifier.fillMaxSize())
     }
 
+    /** Placing a background picture, in Light: the placing screen is dark in every theme, so its words read. */
+    @Test
+    fun cropperInLight() {
+        val picture = android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888).apply {
+            val c = android.graphics.Canvas(this)
+            val paint = android.graphics.Paint()
+            for (y in 0 until 400 step 20) {
+                paint.color = android.graphics.Color.HSVToColor(floatArrayOf(y * 0.9f, 0.5f, 0.85f))
+                c.drawRect(0f, y.toFloat(), 300f, y + 20f, paint)
+            }
+        }
+        compose.setContent {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Light) {
+                io.github.korppujauho.pocketts.ui.BackgroundCropper(picture, 411f / 891f, onCancel = {}) {}
+            }
+        }
+        compose.waitForIdle()
+        com.github.takahirom.roborazzi.captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/light-background-place.png")
+    }
+
     /** Settings › UI › Size at 85 %: more of the channel list in view. */
     @Test
     fun smallerSize() = captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/size-85.png") {
