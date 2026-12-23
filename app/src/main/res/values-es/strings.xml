@@ -377,6 +377,9 @@
     <string name="background_desc">Una imagen de tu teléfono detrás de las pantallas. Los paneles la dejan ver un poco y está oscurecida para que el texto se lea bien. Se guarda en este teléfono.</string>
     <string name="background_choose">Elegir imagen</string>
     <string name="background_failed">No se ha podido usar la imagen.</string>
+    <string name="background_show">La imagen se ve a través</string>
+    <string name="background_show_less">Menos</string>
+    <string name="background_show_more">Más</string>
     <string name="background_reading">Leyendo la imagen…</string>
     <string name="background_place_title">Colocar la imagen</string>
     <string name="background_place_desc">Arrastra el marco o tira de sus esquinas: la parte de dentro es la que muestran las pantallas.</string>

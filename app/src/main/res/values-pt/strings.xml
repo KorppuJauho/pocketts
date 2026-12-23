@@ -377,6 +377,9 @@
     <string name="background_desc">Uma imagem do celular atrás das telas. Os painéis a deixam aparecer um pouco e ela fica escurecida para o texto continuar legível. Fica neste celular.</string>
     <string name="background_choose">Escolher imagem</string>
     <string name="background_failed">Não foi possível usar a imagem.</string>
+    <string name="background_show">A imagem aparece através</string>
+    <string name="background_show_less">Menos</string>
+    <string name="background_show_more">Mais</string>
     <string name="background_reading">Lendo a imagem…</string>
     <string name="background_place_title">Posicionar a imagem</string>
     <string name="background_place_desc">Arraste a moldura ou puxe os cantos: a parte de dentro é a que as telas mostram.</string>

@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -526,10 +527,8 @@ class ScreenshotTest {
         SettingsContent(VoiceSettings(theme = "light"), Example.noSettings, {}, startTab = 3, modifier = Modifier.fillMaxSize())
     }
 
-    /** Placing a background picture, in Light: the placing screen is dark in every theme, so its words read. */
-    @Test
-    fun cropperInLight() {
-        val picture = android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888).apply {
+    private fun stripes(): android.graphics.Bitmap =
+        android.graphics.Bitmap.createBitmap(300, 400, android.graphics.Bitmap.Config.ARGB_8888).apply {
             val c = android.graphics.Canvas(this)
             val paint = android.graphics.Paint()
             for (y in 0 until 400 step 20) {
@@ -537,6 +536,11 @@ class ScreenshotTest {
                 c.drawRect(0f, y.toFloat(), 300f, y + 20f, paint)
             }
         }
+
+    /** Placing a background picture, in Light: the placing screen is dark in every theme, so its words read. */
+    @Test
+    fun cropperInLight() {
+        val picture = stripes()
         compose.setContent {
             PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Light) {
                 io.github.korppujauho.pocketts.ui.BackgroundCropper(picture, 411f / 891f, onCancel = {}) {}
@@ -544,6 +548,32 @@ class ScreenshotTest {
         }
         compose.waitForIdle()
         com.github.takahirom.roborazzi.captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/light-background-place.png")
+    }
+
+    /** A background picture: Settings stays solid over it, with the preview of how much of it shows. */
+    @Test
+    fun settingsWithPicture() {
+        val picture = stripes().asImageBitmap()
+        val withPicture = object : SettingsActions by Example.noSettings {
+            override fun wallpaperOn() = true
+            override fun wallpaperPicture() = picture
+        }
+        captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/settings-background.png") {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(0.7f), picture = picture, solid = io.github.korppujauho.pocketts.ui.TsColors.Dark) {
+                SettingsContent(VoiceSettings(pictureShow = 70), withPicture, {}, startTab = 3, modifier = Modifier.fillMaxSize().padding(8.dp))
+            }
+        }
+    }
+
+    /** The channel list over a picture, at Picture shows through's More end. */
+    @Test
+    fun pictureShowsMore() {
+        val picture = stripes().asImageBitmap()
+        captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/background-more.png") {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(1f), picture = picture) {
+                ServerScreen(Example.state(), Example.noActions, voices = Example.voices())
+            }
+        }
     }
 
     /** Settings › UI › Size at 85 %: more of the channel list in view. */

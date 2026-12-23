@@ -96,6 +96,40 @@ class ThemeChoiceTest {
         assertEquals(Color.Black, TsColors.Dark.overPicture().page.copy(alpha = 1f))
     }
 
+    /** Picture shows through: as before at the default, less or more either way, the boxes never under 60 % solid. */
+    @Test
+    fun howMuchThePictureShows() {
+        for (base in listOf(TsColors.Dark, TsColors.Light)) {
+            assertEquals(base.overPicture(), base.overPicture(0.5f))
+            val less = base.overPicture(0f)
+            val more = base.overPicture(1f)
+            val usual = base.overPicture()
+            assertTrue(less.page.alpha > usual.page.alpha && usual.page.alpha > more.page.alpha)
+            for (pick in listOf<(TsColors) -> Color>({ it.panel }, { it.card }, { it.header }, { it.input }, { it.button })) {
+                assertTrue(pick(less).alpha >= pick(usual).alpha && pick(usual).alpha >= pick(more).alpha)
+                assertTrue(pick(more).alpha >= 0.6f)
+            }
+            // Only the surfaces: the words keep their colours
+            assertEquals(base.text, more.text)
+        }
+    }
+
+    /** Popups take the solid colours: they're over the screens, not over the picture. */
+    @Test
+    fun popupsAreSolid() {
+        var screens: Color? = null
+        var popups: Color? = null
+        rule.setContent {
+            PocketTsTheme(TsColors.Dark.overPicture(1f), solid = TsColors.Dark) {
+                screens = io.github.korppujauho.pocketts.ui.Ts.panel
+                io.github.korppujauho.pocketts.ui.Solid { popups = io.github.korppujauho.pocketts.ui.Ts.panel }
+            }
+        }
+        rule.waitForIdle()
+        assertTrue(screens!!.alpha < 1f)
+        assertEquals(TsColors.Dark.panel, popups)
+    }
+
     /** The size scales every dp and sp, and the screen's size in dp the other way, so layouts by the screen still fit. */
     @Test
     fun theSizeScalesEverything() {
@@ -125,8 +159,10 @@ class ThemeChoiceTest {
     @Test
     fun keptAndReadBack() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        VoiceSettings(theme = "light", uiScale = 90).save(context)
+        VoiceSettings(theme = "light", uiScale = 90, pictureShow = 75).save(context)
         val back = VoiceSettings.load(context)
+        assertEquals(75, back.pictureShow)
+        assertEquals(50, VoiceSettings().pictureShow)
         assertEquals("light", back.theme)
         assertEquals(90, back.uiScale)
         // Today's look and size until something is chosen

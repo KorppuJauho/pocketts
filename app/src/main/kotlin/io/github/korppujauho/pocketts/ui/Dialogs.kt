@@ -94,7 +94,8 @@ fun PersonSheet(
     onGroups: (() -> Unit)? = null,
     whispered: Boolean = false,
     onWhisper: (() -> Unit)? = null,
-) {
+) = Solid {
+    // Solid over a background picture: the sheet is over the screens, not the picture
     ModalBottomSheet(
         onDismissRequest = onDismiss, containerColor = Pop.bottom,
         shape = TsShape.top(28.dp), dragHandle = { SheetHandle() },

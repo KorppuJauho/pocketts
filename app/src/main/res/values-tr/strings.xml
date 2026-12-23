@@ -374,6 +374,9 @@
     <string name="background_desc">Ekranların arkasında telefonundan bir resim. Kutular onu biraz gösterir ve yazı okunaklı kalsın diye karartılır. Bu telefonda saklanır.</string>
     <string name="background_choose">Resim seç</string>
     <string name="background_failed">Resim kullanılamadı.</string>
+    <string name="background_show">Resim arkadan görünür</string>
+    <string name="background_show_less">Daha az</string>
+    <string name="background_show_more">Daha çok</string>
     <string name="background_reading">Resim okunuyor…</string>
     <string name="background_place_title">Resmi yerleştir</string>
     <string name="background_place_desc">Çerçeveyi veya köşelerini sürükleyin: içindeki kısım ekranlarda gösterilir.</string>

@@ -388,6 +388,9 @@
     <string name="background_desc">تصویری از گوشی شما در پس همه صفحه‌ها. کادرها کمی آن را نشان می‌دهند و تصویر تیره می‌شود تا متن خوانا بماند. در همین گوشی می‌ماند.</string>
     <string name="background_choose">انتخاب تصویر</string>
     <string name="background_failed">این تصویر استفاده نشد.</string>
+    <string name="background_show">دیده شدن تصویر از پشت</string>
+    <string name="background_show_less">کمتر</string>
+    <string name="background_show_more">بیشتر</string>
     <string name="background_reading">در حال خواندن تصویر…</string>
     <string name="background_place_title">جای‌گذاری تصویر</string>
     <string name="background_place_desc">کادر را بکشید یا گوشه‌هایش را بکشید: بخش درون آن همان است که همه صفحه‌ها نشان می‌دهند.</string>

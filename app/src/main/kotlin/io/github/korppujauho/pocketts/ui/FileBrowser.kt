@@ -148,7 +148,8 @@ fun FileBrowser(
     onChange: (change: FileChange, done: (String?) -> Unit) -> Unit = { _, _ -> },
     startPath: String = "/",
     startAsk: FileAsk? = null, // for the screenshots: a question already open
-) {
+) = Solid {
+    // Solid over a background picture: the file browser is over the screens, not the picture
     val context = LocalContext.current
     var path by rememberSaveable { mutableStateOf(startPath) }
     var reload by remember { mutableIntStateOf(0) }

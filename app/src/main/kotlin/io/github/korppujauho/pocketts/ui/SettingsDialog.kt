@@ -104,6 +104,8 @@ interface SettingsActions {
 
     /** The person's own picture behind the screens (Settings › UI). */
     fun wallpaperOn(): Boolean = false
+    /** The background picture as it's drawn, for Settings' preview of how much of it shows. */
+    fun wallpaperPicture(): androidx.compose.ui.graphics.ImageBitmap? = null
     /** The picture at [uri], for choosing the part that shows; null when it can't be read. */
     fun readPicture(uri: android.net.Uri, done: (android.graphics.Bitmap?) -> Unit) {}
     /** Keeps the chosen part as the background; [done] says whether it was kept. */
@@ -186,7 +188,8 @@ fun SettingsContent(
     modifier: Modifier = Modifier,
     self: SelfInfo? = null,
     startSearch: String? = null, // the search open with this typed (screenshots)
-) {
+) = Solid {
+    // Solid over a background picture: Settings is over the screens, not the picture
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var v by remember { mutableStateOf(voice) }
     var saved by remember { mutableStateOf(voice) }
@@ -710,7 +713,7 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
  * ([io.github.korppujauho.pocketts.Wallpaper]), and the colours let it show through the boxes.
  */
 @Composable
-private fun Background(actions: SettingsActions) {
+private fun Background(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
     var shown by remember { mutableStateOf(actions.wallpaperOn()) }
     var failed by remember { mutableStateOf(false) }
     var reading by remember { mutableStateOf(false) }
@@ -751,6 +754,7 @@ private fun Background(actions: SettingsActions) {
         }
         if (reading) Desc(stringResource(R.string.background_reading))
         if (failed) Desc(stringResource(R.string.background_failed))
+        if (shown) PictureShows(v, actions.wallpaperPicture(), onChange)
     }
     placing?.let { picture ->
         BackgroundCropper(
@@ -773,7 +777,7 @@ private fun Background(actions: SettingsActions) {
 private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
     ThemeChoice(v, onChange)
     SizeChoice(v, onChange)
-    Background(actions)
+    Background(v, actions, onChange)
     Group {
         Check(stringResource(R.string.ui_admin), v.adminTools, note = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
     }
@@ -786,6 +790,47 @@ private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSetti
             Radio(stringResource(name), v.buttons == place) { onChange(v.copy(buttons = place)) }
         }
     }
+}
+
+/**
+ * Settings › UI › Background picture › Picture shows through: how much of the picture the screens show. Settings
+ * itself stays solid, so a small preview shows it as it's dragged: the picture, the gap's shade, and a box over it.
+ */
+@Composable
+private fun PictureShows(v: VoiceSettings, picture: androidx.compose.ui.graphics.ImageBitmap?, onChange: (VoiceSettings) -> Unit) {
+    val c = LocalSolidColors.current.overPicture(v.pictureShow / 100f)
+    Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.background_show), color = Ts.text, fontSize = 14.sp)
+        ValueBadge("${v.pictureShow}%")
+    }
+    Box(
+        Modifier.fillMaxWidth().height(110.dp).clip(TsShape.corner(10.dp)).border(1.dp, Ts.line, TsShape.corner(10.dp))
+            .clearAndSetSemantics {},
+    ) {
+        if (picture != null) {
+            androidx.compose.foundation.Image(
+                picture, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+            )
+        }
+        Box(Modifier.fillMaxSize().background(c.page))
+        // A channel's box, as the list draws it
+        Column(
+            Modifier.align(Alignment.Center).fillMaxWidth(0.78f).clip(TsShape.corner(8.dp)).background(c.panel),
+        ) {
+            Row(Modifier.fillMaxWidth().background(c.card).padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.view_channels), color = c.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            }
+            for ((talking, width) in listOf(true to 0.55f, false to 0.4f)) {
+                Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(10.dp).clip(CircleShape).background(if (talking) c.talking else c.avatar))
+                    Spacer(Modifier.width(8.dp))
+                    Box(Modifier.fillMaxWidth(width).height(6.dp).clip(TsShape.corner(3.dp)).background(if (talking) c.talking else c.text))
+                }
+            }
+        }
+    }
+    TsSlider(v.pictureShow.toFloat(), 0f..100f, 19) { onChange(v.copy(pictureShow = (it / 5).roundToInt() * 5)) }
+    RangeEnds(stringResource(R.string.background_show_less), stringResource(R.string.background_show_more))
 }
 
 /**
