@@ -380,6 +380,9 @@
     <string name="background_desc">Картинка с телефона за экранами. Панели немного её пропускают, а сама она затемнена, чтобы текст оставался читаемым. Хранится на этом телефоне.</string>
     <string name="background_choose">Выбрать картинку</string>
     <string name="background_failed">Не удалось использовать картинку.</string>
+    <string name="background_show">Картинка просвечивает</string>
+    <string name="background_show_less">Меньше</string>
+    <string name="background_show_more">Больше</string>
     <string name="background_reading">Чтение картинки…</string>
     <string name="background_place_title">Разместить картинку</string>
     <string name="background_place_desc">Перетащите рамку или потяните за углы: то, что внутри, показывают экраны.</string>

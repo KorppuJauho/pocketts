@@ -397,6 +397,9 @@
     <string name="background_desc">Зображення з телефона за екранами. Панелі трохи його пропускають, а саме воно затемнене, щоб текст лишався читабельним. Зберігається на цьому телефоні.</string>
     <string name="background_choose">Вибрати зображення</string>
     <string name="background_failed">Не вдалося використати зображення.</string>
+    <string name="background_show">Зображення просвічує</string>
+    <string name="background_show_less">Менше</string>
+    <string name="background_show_more">Більше</string>
     <string name="background_reading">Читання зображення…</string>
     <string name="background_place_title">Розмістити зображення</string>
     <string name="background_place_desc">Перетягуйте рамку або тягніть за кути: те, що всередині, показують екрани.</string>

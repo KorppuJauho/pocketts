@@ -393,6 +393,9 @@
     <string name="background_desc">Obrázek z telefonu za obrazovkami. Pole ho trochu prosvítí a je ztmavený, aby se text dobře četl. Zůstane v tomto telefonu.</string>
     <string name="background_choose">Vybrat obrázek</string>
     <string name="background_failed">Obrázek se nepodařilo použít.</string>
+    <string name="background_show">Obrázek prosvítá</string>
+    <string name="background_show_less">Méně</string>
+    <string name="background_show_more">Více</string>
     <string name="background_reading">Načítání obrázku…</string>
     <string name="background_place_title">Umístění obrázku</string>
     <string name="background_place_desc">Přetáhněte rámeček nebo táhněte za jeho rohy: část uvnitř ukazují všechny obrazovky.</string>

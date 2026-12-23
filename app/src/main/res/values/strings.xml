@@ -392,6 +392,9 @@
     <string name="background_desc">A picture from your phone behind the screens. The boxes let it show through a little, and it\'s darkened so the text stays easy to read. It\'s kept on this phone.</string>
     <string name="background_choose">Choose picture</string>
     <string name="background_failed">The picture couldn\'t be used.</string>
+    <string name="background_show">Picture shows through</string>
+    <string name="background_show_less">Less</string>
+    <string name="background_show_more">More</string>
     <string name="background_reading">Reading the picture…</string>
     <string name="background_place_title">Place the picture</string>
     <string name="background_place_desc">Drag the frame, and pull its corners: the part inside it is what every screen shows.</string>

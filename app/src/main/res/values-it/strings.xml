@@ -381,6 +381,9 @@
     <string name="background_desc">Un\'immagine del telefono dietro le schermate. I riquadri la lasciano intravedere e viene scurita perché il testo resti leggibile. Resta su questo telefono.</string>
     <string name="background_choose">Scegli immagine</string>
     <string name="background_failed">Impossibile usare l\'immagine.</string>
+    <string name="background_show">L\'immagine traspare</string>
+    <string name="background_show_less">Meno</string>
+    <string name="background_show_more">Di più</string>
     <string name="background_reading">Lettura dell\'immagine…</string>
     <string name="background_place_title">Posiziona l\'immagine</string>
     <string name="background_place_desc">Trascina la cornice o tirane gli angoli: la parte dentro è quella che mostrano le schermate.</string>

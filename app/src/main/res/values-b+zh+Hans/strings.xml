@@ -371,6 +371,9 @@
     <string name="background_desc">用手机里的图片作为界面背景。面板会略微透出它，图片也会压暗，文字仍然清晰可读。图片只保存在本机。</string>
     <string name="background_choose">选择图片</string>
     <string name="background_failed">无法使用这张图片。</string>
+    <string name="background_show">图片透出程度</string>
+    <string name="background_show_less">更少</string>
+    <string name="background_show_more">更多</string>
     <string name="background_reading">正在读取图片…</string>
     <string name="background_place_title">选择显示区域</string>
     <string name="background_place_desc">拖动边框、拉伸四角：框内的部分就是各个界面显示的区域。</string>

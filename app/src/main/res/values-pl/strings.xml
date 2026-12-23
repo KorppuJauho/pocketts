@@ -393,6 +393,9 @@
     <string name="background_desc">Obraz z telefonu za ekranami. Panele przepuszczają go trochę, a obraz jest przyciemniony, żeby tekst pozostał czytelny. Zostaje w tym telefonie.</string>
     <string name="background_choose">Wybierz obraz</string>
     <string name="background_failed">Nie udało się użyć obrazu.</string>
+    <string name="background_show">Obraz prześwituje</string>
+    <string name="background_show_less">Mniej</string>
+    <string name="background_show_more">Więcej</string>
     <string name="background_reading">Wczytywanie obrazu…</string>
     <string name="background_place_title">Ustaw obraz</string>
     <string name="background_place_desc">Przeciągnij ramkę lub jej narożniki: część wewnątrz pokazywana jest na ekranach.</string>

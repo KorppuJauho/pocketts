@@ -377,6 +377,9 @@
     <string name="background_desc">Une image de votre téléphone derrière les écrans. Les panneaux la laissent un peu voir et elle est assombrie pour que le texte reste lisible. Elle reste sur ce téléphone.</string>
     <string name="background_choose">Choisir une image</string>
     <string name="background_failed">L’image n’a pas pu être utilisée.</string>
+    <string name="background_show">L\'image transparaît</string>
+    <string name="background_show_less">Moins</string>
+    <string name="background_show_more">Plus</string>
     <string name="background_reading">Lecture de l’image…</string>
     <string name="background_place_title">Placer l’image</string>
     <string name="background_place_desc">Faites glisser le cadre ou tirez ses coins : la partie à l’intérieur est celle que montrent les écrans.</string>

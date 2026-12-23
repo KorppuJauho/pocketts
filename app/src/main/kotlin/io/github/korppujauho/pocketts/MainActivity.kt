@@ -221,12 +221,13 @@ class MainActivity : ComponentActivity() {
             val picture by backgroundImage.collectAsState()
             // With a picture, the page darkens it and the boxes are a little see-through: chosen once, as it turns on
             val on by backgroundOn.collectAsState()
-            // The theme and size chosen in Settings › UI, applied as they're saved
-            val look by remember { Session.state.map { it.voice.theme to it.voice.uiScale }.distinctUntilChanged() }
-                .collectAsState(Session.state.value.voice.let { it.theme to it.uiScale })
+            // The theme, size and how much the picture shows, chosen in Settings › UI, applied as they're saved
+            val look by remember { Session.state.map { Triple(it.voice.theme, it.voice.uiScale, it.voice.pictureShow) }.distinctUntilChanged() }
+                .collectAsState(Session.state.value.voice.let { Triple(it.theme, it.uiScale, it.pictureShow) })
             val base = TsColors.of(look.first, androidx.compose.foundation.isSystemInDarkTheme())
-            val colors = remember(on, base) { if (on) base.overPicture() else base }
-            PocketTsTheme(colors, picture = picture, scale = look.second / 100f) { App() }
+            val colors = remember(on, base, look.third) { if (on) base.overPicture(look.third / 100f) else base }
+            // Popups keep the solid colours: they're over the screens, not over the picture
+            PocketTsTheme(colors, picture = picture, solid = base, scale = look.second / 100f) { App() }
         }
         // How long a start took, from the app's process starting to the first screen drawn (only a fresh start: the
         // process's own): to see what the baseline profile and later changes do
@@ -622,6 +623,7 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
     override fun removeAvatar() = Session.removeAvatar()
 
     override fun wallpaperOn() = backgroundOn.value
+    override fun wallpaperPicture() = backgroundImage.value
 
     override fun readPicture(uri: android.net.Uri, done: (android.graphics.Bitmap?) -> Unit) {
         val app = context.applicationContext

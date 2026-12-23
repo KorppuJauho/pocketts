@@ -58,7 +58,8 @@ fun TsDialog(
     tint: Color = Ts.accent,
     buttons: @Composable RowScope.() -> Unit,
     content: @Composable ColumnScope.() -> Unit = {},
-) {
+) = Solid {
+    // Solid over a background picture: a popup is over the screens, not the picture
     // The window takes the whole screen and the keyboard's room is left free here, not by Android resizing a centred
     // window: that one jumped on every character typed into a field the keyboard covered (the field asks to be
     // scrolled into view, and the window moved with it). With the keyboard up the card sits at the top, so a change in

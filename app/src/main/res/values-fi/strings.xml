@@ -374,6 +374,9 @@
     <string name="background_desc">Puhelimesi kuva näyttöjen takana. Laatikot näyttävät sitä hieman läpi, ja se on tummennettu, jotta teksti pysyy helposti luettavana. Se jää tähän puhelimeen.</string>
     <string name="background_choose">Valitse kuva</string>
     <string name="background_failed">Kuvaa ei voitu käyttää.</string>
+    <string name="background_show">Kuva näkyy läpi</string>
+    <string name="background_show_less">Vähemmän</string>
+    <string name="background_show_more">Enemmän</string>
     <string name="background_reading">Kuvaa luetaan…</string>
     <string name="background_place_title">Aseta kuva</string>
     <string name="background_place_desc">Vedä kehystä tai sen kulmia: sisällä oleva osa näkyy kaikilla näytöillä.</string>

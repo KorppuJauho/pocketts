@@ -403,6 +403,9 @@
     <string name="background_desc">صورة من هاتفك خلف الشاشات. تُظهرها الصناديق قليلًا وتُعتَّم كي يبقى النص سهل القراءة. تبقى على هذا الهاتف.</string>
     <string name="background_choose">اختيار صورة</string>
     <string name="background_failed">تعذّر استخدام الصورة.</string>
+    <string name="background_show">ظهور الصورة من الخلف</string>
+    <string name="background_show_less">أقل</string>
+    <string name="background_show_more">أكثر</string>
     <string name="background_reading">جارٍ قراءة الصورة…</string>
     <string name="background_place_title">وضع الصورة</string>
     <string name="background_place_desc">اسحب الإطار أو اسحب زواياه: الجزء في الداخل هو ما تعرضه الشاشات.</string>
