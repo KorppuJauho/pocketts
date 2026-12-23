@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -68,6 +70,8 @@ fun BackgroundCropper(
     var frame by remember { mutableStateOf<android.graphics.RectF?>(null) }
 
     Dialog(onDismissRequest = onCancel, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        // Always dark, as a photo editor is, in any theme: the picture stands out, and the words read on the dark
+        androidx.compose.runtime.CompositionLocalProvider(LocalTsColors provides TsColors.Dark) {
         Box(Modifier.fillMaxSize().background(Color(0xF2101214)).windowInsetsPadding(WindowInsets.safeDrawing).padding(14.dp)) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
@@ -157,9 +161,13 @@ fun BackgroundCropper(
                         }
                     }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    SecondaryButton(stringResource(R.string.cancel), Modifier.weight(1f), onClick = onCancel)
-                    PrimaryButton(stringResource(R.string.background_use), modifier = Modifier.weight(1f)) {
+                // Both buttons as tall as each other
+                Row(
+                    Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    SecondaryButton(stringResource(R.string.cancel), Modifier.weight(1f).fillMaxHeight(), onClick = onCancel)
+                    PrimaryButton(stringResource(R.string.background_use), modifier = Modifier.weight(1f).fillMaxHeight()) {
                         val r = frame
                         if (r != null && shown.width > 0f && shown.height > 0f) {
                             val crop = Wallpaper.cropFromDisplay(
@@ -172,6 +180,7 @@ fun BackgroundCropper(
                     }
                 }
             }
+        }
         }
     }
 }

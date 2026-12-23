@@ -537,6 +537,19 @@ class ScreenshotTest {
             }
         }
 
+    /** Placing a background picture, in Light: the placing screen is dark in every theme, so its words read. */
+    @Test
+    fun cropperInLight() {
+        val picture = stripes()
+        compose.setContent {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Light) {
+                io.github.korppujauho.pocketts.ui.BackgroundCropper(picture, 411f / 891f, onCancel = {}) {}
+            }
+        }
+        compose.waitForIdle()
+        com.github.takahirom.roborazzi.captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/light-background-place.png")
+    }
+
     /** A background picture: Settings stays solid over it, with the preview of how much of it shows. */
     @Test
     fun settingsWithPicture() {

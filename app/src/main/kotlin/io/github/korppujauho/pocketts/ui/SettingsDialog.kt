@@ -160,12 +160,22 @@ fun SettingsDialog(
     startTab: Int = 0,
     self: SelfInfo? = null,
 ) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        // Nearly the whole screen: more settings in view, less scrolling
-        SettingsContent(
-            voice, actions, onDismiss, startTab,
-            Modifier.fillMaxSize().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing).padding(8.dp), self,
-        )
+    // Settings › UI › Size changes the density, and Compose makes a dialog anew for a new density: the tab open (UI,
+    // where the size is changed) would be lost. So the dialog itself is given the phone's own density, which doesn't
+    // change, and what's in it the size's
+    val sized = LocalDensity.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    val own = androidx.compose.ui.unit.Density(view.resources.displayMetrics.density, sized.fontScale)
+    androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides own) {
+        Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalDensity provides sized) {
+                // Nearly the whole screen: more settings in view, less scrolling
+                SettingsContent(
+                    voice, actions, onDismiss, startTab,
+                    Modifier.fillMaxSize().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.safeDrawing).padding(8.dp), self,
+                )
+            }
+        }
     }
 }
 
