@@ -382,8 +382,11 @@
     <string name="background_place_desc">Arrastra el marco o tira de sus esquinas: la parte de dentro es la que muestran las pantallas.</string>
     <string name="background_use">Usar esta parte</string>
     <string name="ui_admin">Mostrar funciones de administración</string>
-    <string name="ui_controls_bottom">Botones abajo</string>
-    <string name="ui_controls_bottom_desc">Los botones de micrófono, sonido y compartir y el selector Canales/Chat están en la parte inferior de la pantalla, al alcance de tu pulgar.</string>
+    <string name="ui_buttons">Botones</string>
+    <string name="ui_buttons_under_header">Bajo la cabecera</string>
+    <string name="ui_buttons_bottom">Abajo</string>
+    <string name="ui_buttons_header">En la cabecera</string>
+    <string name="ui_buttons_desc">Dónde están los botones de micrófono, sonido y compartir. Abajo, ellos y el selector Canales/Chat quedan al alcance del pulgar. En la cabecera, ocupan el lugar del nombre de la app y dejan más espacio para los canales y el chat.</string>
     <string name="ui_theme">Tema</string>
     <string name="ui_theme_desc">Automático sigue el modo oscuro del teléfono: oscuro cuando está activado, claro cuando no.</string>
     <string name="ui_theme_dark">Oscuro</string>

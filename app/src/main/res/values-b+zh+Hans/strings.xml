@@ -376,8 +376,11 @@
     <string name="background_place_desc">拖动边框、拉伸四角：框内的部分就是各个界面显示的区域。</string>
     <string name="background_use">使用这个区域</string>
     <string name="ui_admin">显示管理功能</string>
-    <string name="ui_controls_bottom">按钮置于底部</string>
-    <string name="ui_controls_bottom_desc">麦克风、声音和分享按钮以及「频道/聊天」切换位于屏幕底部，拇指即可够到。</string>
+    <string name="ui_buttons">按钮</string>
+    <string name="ui_buttons_under_header">在标题栏下方</string>
+    <string name="ui_buttons_bottom">在底部</string>
+    <string name="ui_buttons_header">在标题栏中</string>
+    <string name="ui_buttons_desc">麦克风、声音和共享按钮的位置。在底部时，它们和“频道/聊天”切换都在拇指可及之处。在标题栏中时，它们取代应用名称，为频道和聊天留出更多空间。</string>
     <string name="ui_theme">主题</string>
     <string name="ui_theme_desc">自动会跟随手机的深色模式：开启时为深色，关闭时为浅色。</string>
     <string name="ui_theme_dark">深色</string>

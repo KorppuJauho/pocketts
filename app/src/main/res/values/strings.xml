@@ -397,8 +397,11 @@
     <string name="background_place_desc">Drag the frame, and pull its corners: the part inside it is what every screen shows.</string>
     <string name="background_use">Use this part</string>
     <string name="ui_admin">Show admin functions</string>
-    <string name="ui_controls_bottom">Buttons at the bottom</string>
-    <string name="ui_controls_bottom_desc">The microphone, sound and share buttons and the Channels/Chat switch sit at the bottom of the screen, within reach of your thumb.</string>
+    <string name="ui_buttons">Buttons</string>
+    <string name="ui_buttons_under_header">Under the header</string>
+    <string name="ui_buttons_bottom">At the bottom</string>
+    <string name="ui_buttons_header">In the header</string>
+    <string name="ui_buttons_desc">Where the microphone, sound and share buttons are. At the bottom, they and the Channels/Chat switch are within reach of your thumb. In the header, they take the place of the app\'s name, leaving more room for the channels and the chat.</string>
     <string name="ui_theme">Theme</string>
     <string name="ui_theme_desc">Automatic follows the phone\'s dark mode: dark when it\'s on, light when it\'s off.</string>
     <string name="ui_theme_dark">Dark</string>

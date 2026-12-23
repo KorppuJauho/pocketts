@@ -398,8 +398,11 @@
     <string name="background_place_desc">Przeciągnij ramkę lub jej narożniki: część wewnątrz pokazywana jest na ekranach.</string>
     <string name="background_use">Użyj tej części</string>
     <string name="ui_admin">Pokazuj funkcje administratora</string>
-    <string name="ui_controls_bottom">Przyciski na dole</string>
-    <string name="ui_controls_bottom_desc">Przyciski mikrofonu, dźwięku i udostępniania oraz przełącznik Kanały/Czat są na dole ekranu, w zasięgu kciuka.</string>
+    <string name="ui_buttons">Przyciski</string>
+    <string name="ui_buttons_under_header">Pod nagłówkiem</string>
+    <string name="ui_buttons_bottom">Na dole</string>
+    <string name="ui_buttons_header">W nagłówku</string>
+    <string name="ui_buttons_desc">Gdzie są przyciski mikrofonu, dźwięku i udostępniania. Na dole one i przełącznik Kanały/Czat są w zasięgu kciuka. W nagłówku zajmują miejsce nazwy aplikacji, zostawiając więcej miejsca na kanały i czat.</string>
     <string name="ui_theme">Motyw</string>
     <string name="ui_theme_desc">Automatyczny działa jak tryb ciemny telefonu: ciemny, gdy jest włączony, jasny, gdy wyłączony.</string>
     <string name="ui_theme_dark">Ciemny</string>

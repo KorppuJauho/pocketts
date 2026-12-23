@@ -379,8 +379,11 @@
     <string name="background_place_desc">Ziehe den Rahmen und seine Ecken: Was darin liegt, zeigen alle Bildschirme.</string>
     <string name="background_use">Diesen Teil verwenden</string>
     <string name="ui_admin">Admin-Funktionen anzeigen</string>
-    <string name="ui_controls_bottom">Tasten unten</string>
-    <string name="ui_controls_bottom_desc">Die Mikrofon-, Ton- und Teilen-Tasten und der Channels/Chat-Schalter sitzen unten auf dem Bildschirm, in Reichweite deines Daumens.</string>
+    <string name="ui_buttons">Tasten</string>
+    <string name="ui_buttons_under_header">Unter der Kopfzeile</string>
+    <string name="ui_buttons_bottom">Unten</string>
+    <string name="ui_buttons_header">In der Kopfzeile</string>
+    <string name="ui_buttons_desc">Wo die Mikrofon-, Ton- und Teilen-Tasten sind. Unten sind sie und der Channels/Chat-Umschalter in Reichweite deines Daumens. In der Kopfzeile ersetzen sie den Namen der App und lassen mehr Platz für die Kanäle und den Chat.</string>
     <string name="ui_theme">Design</string>
     <string name="ui_theme_desc">Automatisch folgt dem dunklen Modus des Telefons: dunkel, wenn er an ist, hell, wenn er aus ist.</string>
     <string name="ui_theme_dark">Dunkel</string>

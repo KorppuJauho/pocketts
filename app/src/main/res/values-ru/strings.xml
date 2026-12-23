@@ -385,8 +385,11 @@
     <string name="background_place_desc">Перетащите рамку или потяните за углы: то, что внутри, показывают экраны.</string>
     <string name="background_use">Использовать эту часть</string>
     <string name="ui_admin">Показывать функции администратора</string>
-    <string name="ui_controls_bottom">Кнопки внизу</string>
-    <string name="ui_controls_bottom_desc">Кнопки микрофона, звука и трансляции и переключатель Каналы/Чат находятся внизу экрана, под большим пальцем.</string>
+    <string name="ui_buttons">Кнопки</string>
+    <string name="ui_buttons_under_header">Под заголовком</string>
+    <string name="ui_buttons_bottom">Внизу</string>
+    <string name="ui_buttons_header">В заголовке</string>
+    <string name="ui_buttons_desc">Где находятся кнопки микрофона, звука и трансляции. Внизу они и переключатель Каналы/Чат под большим пальцем. В заголовке они занимают место названия приложения, оставляя больше места каналам и чату.</string>
     <string name="ui_theme">Тема</string>
     <string name="ui_theme_desc">Автоматическая следует тёмному режиму телефона: тёмная, когда он включён, светлая, когда выключен.</string>
     <string name="ui_theme_dark">Тёмная</string>

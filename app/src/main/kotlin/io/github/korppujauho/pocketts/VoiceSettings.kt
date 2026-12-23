@@ -39,12 +39,18 @@ data class VoiceSettings(
     val soundPack: Boolean = false, // the person's own sound pack in place of the tones, when one is imported ([SoundPack])
     val mutedSounds: Set<String> = emptySet(), // the events switched off one by one ([UiSounds.Cue] names): every one plays by default
     val adminTools: Boolean = false, // the person menu offers move, kick and ban (the server decides who may)
-    val controlsAtBottom: Boolean = false, // the buttons and the Channels/Chat switch at the bottom of the screen (within thumb reach)
+    val buttons: Buttons = Buttons.UNDER_HEADER, // Settings › UI › Buttons: where the microphone, sound and share buttons are
     val theme: String = "dark", // Settings › UI › Theme: dark, light, or auto (the phone's dark mode) ([io.github.korppujauho.pocketts.ui.TsColors.of])
     val uiScale: Int = 100, // Settings › UI › Size, in per cent: everything drawn larger or smaller, 85 - 125
     val debugLog: Boolean = false, // the debug log for bug reports (Settings › Advanced), kept on the phone
 ) {
     enum class Activation { VAD, PTT, CONTINUOUS }
+
+    /**
+     * Where the microphone, sound and share buttons are: in their bar under the header, in it at the bottom of the
+     * screen with the Channels/Chat switch (within thumb reach), or in the header itself in place of the app's name.
+     */
+    enum class Buttons { UNDER_HEADER, BOTTOM, HEADER }
 
     val voiceGain: Float get() = Math.pow(10.0, voiceVolumeDb / 20.0).toFloat()
 
@@ -63,7 +69,7 @@ data class VoiceSettings(
         "noise removal $noiseSuppression",
         "AI noise removal $aiNoiseRemoval", "gain control $autoGainControl", "microphone ${(micVolume * 100).toInt()} %",
         "voice $voiceVolumeDb dB", "floating push-to-talk $floatingPtt", "talk button ${if (!talkKeyOn || talkKey == 0) "off" else android.view.KeyEvent.keyCodeToString(talkKey)}", "headset button $headsetPtt",
-        "mute on calls $muteOnCalls", "relay ${turnUrl.isNotEmpty()}", "relay only $relayOnly", "buttons at the bottom $controlsAtBottom", "theme $theme", "size $uiScale %",
+        "mute on calls $muteOnCalls", "relay ${turnUrl.isNotEmpty()}", "relay only $relayOnly", "buttons $buttons", "theme $theme", "size $uiScale %",
     ).joinToString(", ")
 
     companion object {
@@ -131,7 +137,9 @@ data class VoiceSettings(
                 soundPack = p.getBoolean("soundPack", d.soundPack),
                 mutedSounds = p.getStringSet("mutedSounds", null)?.toSet() ?: d.mutedSounds,
                 adminTools = p.getBoolean("adminTools", d.adminTools),
-                controlsAtBottom = p.getBoolean("controlsAtBottom", d.controlsAtBottom),
+                // Before the header was a choice, there was only "Buttons at the bottom": on, it carries over
+                buttons = p.getString("buttons", null)?.let { runCatching { Buttons.valueOf(it) }.getOrNull() }
+                    ?: if (p.getBoolean("controlsAtBottom", false)) Buttons.BOTTOM else d.buttons,
                 theme = p.getString("theme", d.theme) ?: d.theme,
                 uiScale = p.getInt("uiScale", d.uiScale).coerceIn(UI_SCALES.first, UI_SCALES.last),
                 debugLog = p.getBoolean("debugLog", d.debugLog),
@@ -175,7 +183,8 @@ data class VoiceSettings(
             .putBoolean("soundPack", soundPack)
             .putStringSet("mutedSounds", mutedSounds)
             .putBoolean("adminTools", adminTools)
-            .putBoolean("controlsAtBottom", controlsAtBottom)
+            .putString("buttons", buttons.name)
+            .remove("controlsAtBottom") // the choice of three took its place
             .putString("theme", theme)
             .putInt("uiScale", uiScale)
             .putBoolean("debugLog", debugLog)
