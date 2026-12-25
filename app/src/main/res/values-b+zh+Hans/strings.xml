@@ -381,6 +381,7 @@
     <string name="ui_buttons_under_header">在标题栏下方</string>
     <string name="ui_buttons_bottom">在底部</string>
     <string name="ui_buttons_header">在标题栏中</string>
+    <string name="ui_buttons_all_bottom">全部在底部</string>
     <string name="ui_buttons_desc">麦克风、声音和共享按钮的位置。在底部时，它们和“频道/聊天”切换都在拇指可及之处。在标题栏中时，它们取代应用名称，为频道和聊天留出更多空间。</string>
     <string name="ui_theme">主题</string>
     <string name="ui_theme_desc">自动会跟随手机的深色模式：开启时为深色，关闭时为浅色。</string>

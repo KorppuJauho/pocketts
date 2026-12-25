@@ -398,6 +398,7 @@
     <string name="ui_buttons_under_header">زیر سربرگ</string>
     <string name="ui_buttons_bottom">در پایین</string>
     <string name="ui_buttons_header">در سربرگ</string>
+    <string name="ui_buttons_all_bottom">همه در پایین</string>
     <string name="ui_buttons_desc">جای دکمه‌های میکروفون، صدا و اشتراک‌گذاری. در پایین، آن‌ها و کلید کانال‌ها/چت در دسترس انگشت شست شما هستند. در سربرگ، جای نام برنامه را می‌گیرند و جای بیشتری برای کانال‌ها و چت می‌ماند.</string>
     <string name="ui_theme">پوسته</string>
     <string name="ui_theme_desc">خودکار از حالت تیره گوشی پیروی می‌کند: وقتی روشن است تیره، وقتی خاموش است روشن.</string>

@@ -666,12 +666,38 @@ internal fun TalkButtonPicker(current: Int, onUse: (Int) -> Unit, onHeadset: () 
 }
 
 @Composable
-internal fun Radio(text: String, selected: Boolean, onClick: () -> Unit) {
+internal fun Radio(text: String, selected: Boolean, trailing: (@Composable () -> Unit)? = null, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
             RadioButton(selected, onClick, colors = RadioButtonDefaults.colors(selectedColor = Ts.accent, unselectedColor = Ts.muted))
         }
-        Text(text, color = Ts.text, fontSize = 14.sp, modifier = Modifier.padding(start = 10.dp))
+        Text(text, color = Ts.text, fontSize = 14.sp, modifier = Modifier.padding(start = 10.dp).then(if (trailing != null) Modifier.weight(1f) else Modifier))
+        trailing?.invoke()
+    }
+}
+
+/**
+ * A small picture of a screen with the buttons in [place]: the header grey, the buttons in the accent colour (a header
+ * with the buttons in it is all accent), the channels and chat the space between.
+ */
+@Composable
+private fun LayoutSketch(place: VoiceSettings.Buttons) {
+    val shape = TsShape.corner(4.dp)
+    @Composable
+    fun bar(buttons: Boolean) = Box(
+        Modifier.fillMaxWidth().height(5.dp).clip(TsShape.corner(1.5.dp)).background(if (buttons) Ts.accent else Ts.muted.copy(alpha = 0.5f)),
+    )
+    Column(
+        Modifier.size(22.dp, 36.dp).border(1.dp, Ts.muted, shape).padding(3.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        val view = @Composable { Box(Modifier.fillMaxWidth().weight(1f).border(0.5.dp, Ts.muted.copy(alpha = 0.4f), TsShape.corner(1.5.dp))) }
+        when (place) {
+            VoiceSettings.Buttons.UNDER_HEADER -> { bar(false); bar(true); view() }
+            VoiceSettings.Buttons.BOTTOM -> { bar(false); view(); bar(true) }
+            VoiceSettings.Buttons.HEADER -> { bar(true); view() }
+            VoiceSettings.Buttons.ALL_BOTTOM -> { view(); bar(true) }
+        }
     }
 }
 
@@ -913,8 +939,9 @@ private fun Ui(
                 VoiceSettings.Buttons.UNDER_HEADER to R.string.ui_buttons_under_header,
                 VoiceSettings.Buttons.BOTTOM to R.string.ui_buttons_bottom,
                 VoiceSettings.Buttons.HEADER to R.string.ui_buttons_header,
+                VoiceSettings.Buttons.ALL_BOTTOM to R.string.ui_buttons_all_bottom,
             )) {
-                Radio(stringResource(name), v.buttons == place) { onChange(v.copy(buttons = place)) }
+                Radio(stringResource(name), v.buttons == place, trailing = { LayoutSketch(place) }) { onChange(v.copy(buttons = place)) }
             }
         }
     }

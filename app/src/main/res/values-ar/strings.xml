@@ -413,6 +413,7 @@
     <string name="ui_buttons_under_header">تحت الشريط العلوي</string>
     <string name="ui_buttons_bottom">في الأسفل</string>
     <string name="ui_buttons_header">في الشريط العلوي</string>
+    <string name="ui_buttons_all_bottom">الكل في الأسفل</string>
     <string name="ui_buttons_desc">مكان أزرار الميكروفون والصوت والمشاركة. في الأسفل تكون هي ومبدّل القنوات/دردشة في متناول إبهامك. في الشريط العلوي تحلّ محل اسم التطبيق وتترك مساحة أكبر للقنوات والدردشة.</string>
     <string name="ui_theme">السمة</string>
     <string name="ui_theme_desc">التلقائي يتبع الوضع الداكن في الهاتف: داكن عند تشغيله، وفاتح عند إيقافه.</string>

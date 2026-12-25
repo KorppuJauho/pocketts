@@ -49,9 +49,10 @@ data class VoiceSettings(
 
     /**
      * Where the microphone, sound and share buttons are: in their bar under the header, in it at the bottom of the
-     * screen with the Channels/Chat switch (within thumb reach), or in the header itself in place of the app's name.
+     * screen with the Channels/Chat switch (within thumb reach), in the header itself in place of the app's name, or in
+     * the header with the header at the bottom ([ALL_BOTTOM]: everything within thumb reach, the server list's header too).
      */
-    enum class Buttons { UNDER_HEADER, BOTTOM, HEADER }
+    enum class Buttons { UNDER_HEADER, BOTTOM, HEADER, ALL_BOTTOM }
 
     val voiceGain: Float get() = Math.pow(10.0, voiceVolumeDb / 20.0).toFloat()
 

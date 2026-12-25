@@ -407,6 +407,7 @@
     <string name="ui_buttons_under_header">Під заголовком</string>
     <string name="ui_buttons_bottom">Унизу</string>
     <string name="ui_buttons_header">У заголовку</string>
+    <string name="ui_buttons_all_bottom">Усе внизу</string>
     <string name="ui_buttons_desc">Де розташовані кнопки мікрофона, звуку й трансляції. Унизу вони й перемикач Канали/Чат під великим пальцем. У заголовку вони займають місце назви застосунку, залишаючи більше місця каналам і чату.</string>
     <string name="ui_theme">Тема</string>
     <string name="ui_theme_desc">Автоматична слідує темному режиму телефона: темна, коли він увімкнений, світла, коли вимкнений.</string>

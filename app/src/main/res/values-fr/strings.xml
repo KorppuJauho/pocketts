@@ -387,6 +387,7 @@
     <string name="ui_buttons_under_header">Sous l\'en-tête</string>
     <string name="ui_buttons_bottom">En bas</string>
     <string name="ui_buttons_header">Dans l\'en-tête</string>
+    <string name="ui_buttons_all_bottom">Tout en bas</string>
     <string name="ui_buttons_desc">Où se trouvent les boutons du micro, du son et du partage. En bas, eux et le sélecteur Canaux/Chat sont à portée du pouce. Dans l\'en-tête, ils prennent la place du nom de l\'appli et laissent plus de place aux canaux et au chat.</string>
     <string name="ui_theme">Thème</string>
     <string name="ui_theme_desc">Automatique suit le mode sombre du téléphone : sombre s\'il est activé, clair sinon.</string>

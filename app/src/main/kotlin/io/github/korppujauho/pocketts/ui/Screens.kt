@@ -90,9 +90,13 @@ internal const val SHORT_SCREEN_DP = 480
 @Composable
 internal fun isShortScreen() = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < SHORT_SCREEN_DP
 
-/** WebTS's header: the logo and name on the left, an action on the right. Never smaller than Android's size ([NotSmaller]). */
+/**
+ * WebTS's header: the logo and name on the left, an action on the right. Never smaller than Android's size
+ * ([NotSmaller]). [atBottom]: at the screen's bottom, its line above it.
+ */
 @Composable
-fun AppHeader(right: @Composable () -> Unit = {}) = NotSmaller {
+fun AppHeader(atBottom: Boolean = false, right: @Composable () -> Unit = {}) = NotSmaller {
+    if (atBottom) HeaderLine()
     Row(
         Modifier.fillMaxWidth().height(44.dp).background(Ts.header).padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -111,8 +115,12 @@ fun AppHeader(right: @Composable () -> Unit = {}) = NotSmaller {
         Text(stringResource(R.string.app_name), color = Ts.bright, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(1f))
         right()
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.hairline))
+    if (!atBottom) HeaderLine()
 }
+
+/** The line between the header and the rest. */
+@Composable
+internal fun HeaderLine() = Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.hairline))
 
 /** The settings gear in the header's corner. */
 @Composable

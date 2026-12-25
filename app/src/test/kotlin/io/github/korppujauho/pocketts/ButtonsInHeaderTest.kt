@@ -5,7 +5,10 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import io.github.korppujauho.pocketts.ui.PocketTsTheme
 import io.github.korppujauho.pocketts.ui.ServerActions
@@ -91,5 +94,23 @@ class ButtonsInHeaderTest {
         assertEquals(VoiceSettings.Buttons.UNDER_HEADER, VoiceSettings.load(context).buttons)
         VoiceSettings(buttons = VoiceSettings.Buttons.HEADER).save(context)
         assertEquals(VoiceSettings.Buttons.HEADER, VoiceSettings.load(context).buttons)
+        VoiceSettings(buttons = VoiceSettings.Buttons.ALL_BOTTOM).save(context)
+        assertEquals(VoiceSettings.Buttons.ALL_BOTTOM, VoiceSettings.load(context).buttons)
+        prefs.edit().clear().commit()
+    }
+
+    /** Everything at the bottom: the header with the buttons in it, below the channels and the Channels/Chat switch. */
+    @Test
+    fun everythingAtTheBottom() {
+        show(VoiceSettings(buttons = VoiceSettings.Buttons.ALL_BOTTOM, activation = VoiceSettings.Activation.PTT, floatingPtt = false))
+        rule.onAllNodesWithContentDescription("Microphone").assertCountEquals(1)
+        rule.onAllNodesWithContentDescription("Hold to talk").assertCountEquals(1)
+        val mic = rule.onNodeWithContentDescription("Microphone").getBoundsInRoot()
+        val channels = rule.onNodeWithText("Channels").getBoundsInRoot()
+        // The switch above the header, the header in the screen's lower end
+        assert(channels.bottom < mic.top) { "switch $channels, header $mic" }
+        assert(mic.top > 800.dp) { "header $mic" }
+        rule.onNodeWithContentDescription("Microphone").performClick()
+        assertEquals(1, micTaps)
     }
 }

@@ -102,6 +102,24 @@ class ScreenshotTest {
         ServerScreen(Example.state().copy(voice = VoiceSettings(buttons = VoiceSettings.Buttons.HEADER)), Example.noActions, voices = Example.voices())
     }
 
+    /** Everything at the bottom: the header with the buttons in it at the bottom, the switch above it. */
+    @Test
+    fun buttonsAllBottom() = shot("buttons-all-bottom") {
+        ServerScreen(
+            Example.state().copy(voice = VoiceSettings(buttons = VoiceSettings.Buttons.ALL_BOTTOM, activation = VoiceSettings.Activation.PTT)),
+            Example.noActions, voices = Example.voices(),
+        )
+    }
+
+    /** The server list with everything at the bottom: its header at the bottom too. */
+    @Test
+    fun connectAllBottom() = shot("connect-all-bottom") {
+        ConnectScreen(
+            "Jamie", "ts.example.com", "", listOf(Favorite("ts.example.com", "Friends", auto = true), Favorite("voice.example.org:9988")),
+            null, Example.noConnect, voice = VoiceSettings(buttons = VoiceSettings.Buttons.ALL_BOTTOM), settingsActions = Example.noSettings,
+        )
+    }
+
     /** In the header with push-to-talk and a whisper list, on a narrow phone: search and favourites in the ⋮ menu. */
     @Test
     @Config(qualifiers = "w360dp-h780dp-xxhdpi")

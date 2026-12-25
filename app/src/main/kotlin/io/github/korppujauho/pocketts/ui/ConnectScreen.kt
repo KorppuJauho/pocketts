@@ -189,11 +189,14 @@ fun ConnectScreen(
             }
         }
     } else Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
-        AppHeader { if (settingsActions != null) SettingsGear { settings = true } }
+        // Settings › UI › Buttons › Everything at the bottom: this header too, so the app looks the same everywhere
+        val atBottom = voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.ALL_BOTTOM
+        val header = @Composable { AppHeader(atBottom) { if (settingsActions != null) SettingsGear { settings = true } } }
+        if (!atBottom) header()
         // Above the scrolling part: in view whether the connect came from a favourite or the form
         error?.let { WarningBanner(it, onDismissError, Modifier.padding(top = 15.dp)) }
         Column(
-            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(15.dp),
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(15.dp),
             verticalArrangement = Arrangement.spacedBy(15.dp),
         ) {
             if (folders.isNotEmpty()) favouriteList()
@@ -243,6 +246,7 @@ fun ConnectScreen(
                 }
             }
         }
+        if (atBottom) header()
     }
 
     if (settings && settingsActions != null) {
