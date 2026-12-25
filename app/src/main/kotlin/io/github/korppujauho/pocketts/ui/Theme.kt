@@ -313,18 +313,16 @@ fun PocketTsTheme(
         androidx.compose.ui.platform.LocalConfiguration provides (scaled?.second ?: configuration),
     ) {
         MaterialTheme(colorScheme = scheme) {
-            if (picture == null) {
-                Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
-            } else {
+            // One place for the content, with a picture or without: in two, a picture chosen or removed would make every
+            // screen anew, closing Settings where it was just chosen
+            androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
                 // The picture fills the screen (cropped, not stretched); the page's colour darkens it, so the text in
                 // the gaps and on the see-through boxes reads
-                androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                    androidx.compose.foundation.Image(
-                        picture, contentDescription = null, contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                    Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
-                }
+                if (picture != null) androidx.compose.foundation.Image(
+                    picture, contentDescription = null, contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                Surface(Modifier.fillMaxSize(), color = colors.page, content = content)
             }
         }
     }
