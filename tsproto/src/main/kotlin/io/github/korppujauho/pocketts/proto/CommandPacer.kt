@@ -72,7 +72,8 @@ class CommandPacer(private val burst: Int = 10, private val perSecond: Double = 
     companion object {
         const val FLOODING = "524"
 
-        private val CODE = Regex("""(?:^| )return_code=(\S+)""")
+        // It ends at a space, or at the "|" before a command's next row (S3 commands have several)
+        private val CODE = Regex("""(?:^| )return_code=([^\s|]+)""")
 
         fun returnCode(cmd: String): String? = CODE.find(cmd)?.groupValues?.get(1)
 

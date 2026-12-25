@@ -32,6 +32,18 @@ class CommandPacerTest {
     }
 
     @Test
+    fun aCommandWithRowsIsSentAgainToo() {
+        // S3 commands put the file on a row of its own, after the return code
+        val cmd = S3Files.presign(5, "", "/a.txt", "GET", 0, "ft-7")
+        assertEquals("ft-7", CommandPacer.returnCode(cmd))
+        val p = CommandPacer()
+        p.add(cmd)
+        assertEquals(listOf(cmd), p.take(0))
+        assertTrue(p.onError(Commands.parse("error id=524 msg=client\\sis\\sflooding return_code=ft-7"), 10))
+        assertEquals(listOf(cmd), p.take(10_000))
+    }
+
+    @Test
     fun floodRefusalPausesAndSendsAgain() {
         val p = CommandPacer(burst = 10, perSecond = 4.0)
         p.add("ftinitdownload a=1")

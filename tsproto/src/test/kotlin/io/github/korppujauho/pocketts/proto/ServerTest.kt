@@ -21,6 +21,24 @@ class ServerTest {
 
     private val ftPort = System.getenv("TS_TEST_FT_PORT").orEmpty().toIntOrNull()
 
+    // A test server keeping its files in S3 storage (scripts/dev.sh s3-server): its storage's test certificate,
+    // trusted for these tests only. Its files must then work, not just be skipped when not allowed.
+    private val s3Ca = System.getenv("TS_TEST_S3_CA").orEmpty()
+    private val s3Http: S3Files.Http = if (s3Ca.isEmpty()) S3Files.Https() else S3Files.Https(trusting(s3Ca))
+
+    private fun trusting(caFile: String): javax.net.ssl.SSLSocketFactory {
+        val ca = java.security.cert.CertificateFactory.getInstance("X.509").generateCertificate(java.io.File(caFile).inputStream())
+        val keys = java.security.KeyStore.getInstance(java.security.KeyStore.getDefaultType()).apply { load(null); setCertificateEntry("ca", ca) }
+        val trust = javax.net.ssl.TrustManagerFactory.getInstance(javax.net.ssl.TrustManagerFactory.getDefaultAlgorithm()).apply { init(keys) }
+        return javax.net.ssl.SSLContext.getInstance("TLS").apply { init(null, trust.trustManagers, null) }.socketFactory
+    }
+
+    // Files not allowed on a normal test server are skipped; on the S3 one they're the point
+    private fun notAllowed(what: String, e: FileTransfer.Error) {
+        if (s3Ca.isNotEmpty()) throw e
+        println("$what not allowed here (${e.code}: ${e.message})")
+    }
+
     private inner class Peer(val name: String) : TsClient.Listener {
         val lock = ReentrantLock()
         val changed = lock.newCondition()
@@ -33,7 +51,7 @@ class ServerTest {
         var connected = false
         var disconnected: String? = "not yet"
         val client = TsClient(this) { println("[$name] $it") }
-        val files = FileTransfer(client, ftPort)
+        val files = FileTransfer(client, ftPort, s3Http)
 
         private fun update(block: () -> Unit) = lock.withLock { block(); changed.signalAll() }
 
@@ -83,6 +101,8 @@ class ServerTest {
         a.await("A sees B") { a.model.clients.containsKey(bId) }
         b.await("B sees A") { b.model.clients.containsKey(aId) }
         println("Server: ${a.model.serverName}, ${a.model.channels.size} channels")
+        println(if (a.files.s3) "Its files are in S3 storage" else "Its files go the old way")
+        if (s3Ca.isNotEmpty()) assertTrue(a.files.s3, "The S3 test server says it keeps its files in S3")
         val home = a.model.clients[aId]!!.channel
         assertEquals(home, b.model.clients[bId]!!.channel, "Both start in the default channel")
 
@@ -164,7 +184,7 @@ class ServerTest {
             assertEquals(picture.size.toLong(), listed.size)
             assertTrue(!listed.folder && listed.time > 0)
         } catch (e: FileTransfer.Error) {
-            println("Pictures not allowed here (${e.code}: ${e.message})")
+            notAllowed("Pictures", e)
         }
 
         // An avatar: A puts one up, B sees the flag and finds the file by A's identity
@@ -181,7 +201,23 @@ class ServerTest {
             assertContentEquals(avatar, got)
             println("Avatar set and found")
         } catch (e: FileTransfer.Error) {
-            println("Avatars not allowed here (${e.code}: ${e.message})")
+            notAllowed("Avatars", e)
+        }
+
+        // The file browser: a folder, a file in it, renamed and fetched by B, then the folder deleted with it
+        val folder = "/PocketTS test $run"
+        try {
+            a.files.createDirectory(home, folder)
+            assertTrue(a.files.list(home, "/").any { it.folder && it.name == folder.trimStart('/') })
+            a.files.upload(home, "$folder/a.txt", "hello".toByteArray())
+            a.files.rename(home, "$folder/a.txt", "$folder/b.txt")
+            assertEquals(listOf("b.txt"), b.files.list(home, folder).map { it.name })
+            assertContentEquals("hello".toByteArray(), b.files.download(home, "$folder/b.txt", 100))
+            a.files.delete(home, folder)
+            assertTrue(b.files.list(home, "/").none { it.name == folder.trimStart('/') })
+            println("File browser: folder, upload, rename, download and delete")
+        } catch (e: FileTransfer.Error) {
+            notAllowed("Changing files", e)
         }
 
         // A stream's signalling (no media here: that's WebRTC on the phone): A shares, B asks to watch, A's offer
