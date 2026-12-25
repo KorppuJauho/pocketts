@@ -188,7 +188,12 @@ fun ControlButton(
  * button down, so through it a tap starts and the next one stops.
  */
 @Composable
-fun Modifier.holdToTalk(held: Boolean, label: String, whisper: Boolean = false, onHold: (Boolean) -> Unit): Modifier {
+fun Modifier.holdToTalk(
+    held: Boolean, label: String, whisper: Boolean = false,
+    // In place of the plain press and release (the movable button's own, which also moves it)
+    touch: Modifier? = null,
+    onHold: (Boolean) -> Unit,
+): Modifier {
     val action = stringResource(
         if (whisper) (if (held) R.string.a11y_whisper_stop else R.string.a11y_whisper_start)
         else (if (held) R.string.a11y_talk_stop else R.string.a11y_talk_start)
@@ -197,7 +202,7 @@ fun Modifier.holdToTalk(held: Boolean, label: String, whisper: Boolean = false, 
         role = Role.Button
         contentDescription = label
         onClick(action) { onHold(!held); true }
-    }.pressToTalk(onHold)
+    }.then(touch ?: Modifier.pressToTalk(onHold))
 }
 
 private fun Modifier.pressToTalk(onHold: (Boolean) -> Unit): Modifier = pointerInput(Unit) {
@@ -274,12 +279,13 @@ fun WhisperStrip(incoming: () -> List<String>, list: List<String>, onList: () ->
 
 /** The floating push-to-talk button: round, at the bottom right, bigger while held ([small]: over a full-screen stream). */
 @Composable
-fun FloatingPtt(held: Boolean, onHold: (Boolean) -> Unit, modifier: Modifier = Modifier, small: Boolean = false) {
+fun FloatingPtt(held: Boolean, onHold: (Boolean) -> Unit, modifier: Modifier = Modifier, small: Boolean = false, touch: Modifier? = null) {
     val size = (if (small) 48.dp else 60.dp) + if (held) 6.dp else 0.dp
     Box(
         modifier.size(size).shadow(10.dp, TsShape.button).clip(TsShape.button)
             .background(if (held) Ts.talkHeld else Ts.talkButton)
-            .border(1.dp, if (held) Ts.talking else Ts.talkButtonBorder, TsShape.button).holdToTalk(held, stringResource(R.string.hold_to_talk), onHold = onHold),
+            .border(1.dp, if (held) Ts.talking else Ts.talkButtonBorder, TsShape.button)
+            .holdToTalk(held, stringResource(R.string.hold_to_talk), touch = touch, onHold = onHold),
         contentAlignment = Alignment.Center,
     ) {
         // The same icon as the push-to-talk button in the bar: the microphone there means muting
