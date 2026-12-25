@@ -205,13 +205,13 @@
     <string name="avatar_change">Vaihda</string>
     <string name="avatar_desc">Muut näkevät sen tällä palvelimella. Se sovitetaan kokoon 320 × 320.</string>
     <string name="general_floating_ptt">Kelluva puhepainike</string>
-    <string name="general_floating_ptt_desc">Paina puhuaksesi -tilassa pyöreä painike pysyy PocketTS:n näytön alareunassa, joten voit puhua selatessasi keskustelua. Painike muiden sovellusten päällä (alla) on erillinen asetus.</string>
-    <string name="general_overlay_ptt">Puhepainike muiden sovellusten päällä</string>
+    <string name="general_floating_ptt_desc">Paina puhuaksesi -tilassa pyöreä painike PocketTS:n näytön alareunassa. Painike muiden sovellusten päällä on seuraava asetus.</string>
+    <string name="general_overlay_ptt">Paina puhuaksesi muiden sovellusten päällä</string>
     <string name="general_overlay_ptt_desc">Paina puhuaksesi -tilassa pyöreä painike näkyy, kun siirryt muihin sovelluksiin (ei itse PocketTS:ssä). Pidä sitä pohjassa puhuaksesi, vedä siirtääksesi. Android pyytää kerran luvan näyttää PocketTS muiden sovellusten päällä.</string>
     <string name="general_headset_ptt">Kuulokkeiden painike on puhepainike</string>
     <string name="general_headset_ptt_desc">Paina puhuaksesi -tilassa kuulokkeidesi painike aloittaa puhumisen ja toinen painallus lopettaa sen. Toimii myös näytön ollessa pois päältä. Kun tämä on päällä, painike ei toista eikä keskeytä musiikkia.</string>
     <string name="general_call_mute">Mykistä puhelun ajaksi</string>
-    <string name="general_call_mute_desc">Kun puhelin soi tai puhelu alkaa, mikrofoni ja ääni menevät pois päältä (myös katsomasi striimin ääni) ja palaavat, kun puhelu päättyy. Jakamasi striimi tauotetaan, jotta katsojat eivät näe puhelua. Itse mykistämäsi pysyy mykistettynä.</string>
+    <string name="general_call_mute_desc">Mikrofoni ja ääni menevät pois päältä, kun puhelin soi tai puhelu on käynnissä, ja palaavat sen jälkeen. Jakamasi striimi tauotetaan.</string>
     <string name="general_updates">Tarkista päivitykset</string>
     <string name="general_updates_desc">Kerran päivässä PocketTS kysyy GitHubilta, onko uudempi versio julkaistu, ja kertoo siitä yhdistämisnäkymässä. Sinusta ei lähetetä mitään.</string>
     <string name="general_screen_on">Pidä näyttö päällä</string>
@@ -241,7 +241,7 @@
     <string name="playback_sound_volume">Äänien voimakkuus</string>
     <string name="playback_play_sound">Toista ääni</string>
     <string name="sound_pack_title">Äänipaketti</string>
-    <string name="sound_pack_desc">Omat äänesi äänimerkkien tilalle: äänipaketin kansio tai siitä tehty .zip. Sekä TeamSpeak 3 -paketit (joissa on settings.ini) että TeamSpeak 5- ja 6-paketit (tiedostot nimetty tapahtumien mukaan, esimerkiksi connected.wav) käyvät. Tapahtuma, jolle ei ole ääntä, on hiljaa. Tiedostot pysyvät tässä puhelimessa.</string>
+    <string name="sound_pack_desc">Omat äänesi äänimerkkien tilalle: TeamSpeak 3-, 5- tai 6-äänipaketti kansiona tai .zip-tiedostona. Tiedostot jäävät tähän puhelimeen.</string>
     <string name="sound_pack_tones">Äänimerkit</string>
     <string name="sound_pack_events">Ääni %1$d / %2$d tapahtumalle</string>
     <string name="sound_pack_import">Tuo</string>
@@ -328,7 +328,6 @@
     <string name="play_call_speakers">Bluetooth-kaiuttimia ilman mikrofonia ei käytetä</string>
     <string name="play_ear_screen">Näyttö sammuu korvalla</string>
     <string name="play_ear_quieter">Hiljaisempi, koska se on tarkoitettu korvalle</string>
-    <string name="capture_echo_follows">Kaiunpoisto on päällä, kun äänet toistetaan puheluna (Toisto › Äänet toistetaan).</string>
     <string name="a11y_pro">Plussa: %1$s</string>
     <string name="a11y_con">Miinus: %1$s</string>
     <string name="audio_in_use">Käytössä nyt</string>
@@ -358,9 +357,8 @@
     <string name="capture_vad">Puheaktivointi</string>
     <string name="capture_ptt">Paina puhuaksesi</string>
     <string name="capture_continuous">Jatkuva lähetys</string>
-    <string name="capture_ptt_desc">Pidä \"Pidä pohjassa puhuaksesi\" -painiketta pohjassa puhuessasi.</string>
     <string name="capture_level">Taso</string>
-    <string name="capture_level_desc">Palkki näyttää mikrofonisi tason, kun nämä asetukset ovat auki, myös mykistettynä. Puhuminen jatkuu tavalliseen tapaan.</string>
+    <string name="capture_level_desc">Mikrofonisi, myös mykistettynä.</string>
     <string name="capture_vad_level">Puheaktivoinnin taso</string>
     <string name="capture_vad_level_desc">Liu\'uta oikealle estääksesi taustamelun. Jos äänesi katkeilee, liu\'uta vasemmalle.</string>
     <string name="capture_vad_delay">Viive ennen katkaisua</string>
@@ -371,7 +369,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">Taustakuva</string>
-    <string name="background_desc">Puhelimesi kuva näyttöjen takana. Laatikot näyttävät sitä hieman läpi, ja se on tummennettu, jotta teksti pysyy helposti luettavana. Se jää tähän puhelimeen.</string>
+    <string name="background_desc">Puhelimesi kuva näyttöjen takana. Se jää tähän puhelimeen.</string>
     <string name="background_choose">Valitse kuva</string>
     <string name="background_failed">Kuvaa ei voitu käyttää.</string>
     <string name="background_show">Kuva näkyy läpi</string>
@@ -399,7 +397,13 @@
     <string name="ui_language">Kieli</string>
     <string name="ui_language_apply">Ota käyttöön</string>
     <string name="ui_language_phone">Puhelimen kieli</string>
-    <string name="ui_admin_desc">Henkilön valikossa voi myös siirtää hänet toiselle kanavalle, potkaista hänet kanavalta tai palvelimelta ja antaa porttikiellon. Palvelin päättää, onko sinulla lupa: ilman käyttöoikeutta se kieltäytyy.</string>
+    <string name="ui_admin_desc">Siirtäminen, potkaiseminen ja porttikielto henkilön valikossa. Palvelin päättää, onko sinulla lupa.</string>
+    <string name="settings_section_talking">Puhuminen</string>
+    <string name="settings_section_phone">Puhelin</string>
+    <string name="settings_section_updates">Päivitykset</string>
+    <string name="settings_section_voices">Puheäänet</string>
+    <string name="settings_section_look">Ulkoasu</string>
+    <string name="settings_section_admin">Ylläpito</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">Videoyhteys</string>

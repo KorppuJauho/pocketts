@@ -14,8 +14,8 @@ class SettingsIndexTest {
 
     @Test
     fun everySettingIsSearchable() {
-        // A group's or a checkbox's name (also on the next line), and the few rows that name themselves as "title"
-        val titles = Regex("""\b(?:Group|Check)\(\s*(?:label\s*=\s*)?stringResource\(R\.string\.(\w+)\)""").findAll(source).map { it.groupValues[1] } +
+        // A section's, group's, switch's or checkbox's name (also on the next line), and the few rows that name themselves as "title"
+        val titles = Regex("""\b(?:Section|Group|Toggle|Check)\(\s*(?:label\s*=\s*)?stringResource\(R\.string\.(\w+)\)""").findAll(source).map { it.groupValues[1] } +
             Regex("""val title = stringResource\(R\.string\.(\w+)\)""").findAll(source).map { it.groupValues[1] }
         val names = titles.toSet()
         assertTrue("found too few settings in the source: $names", names.size > 25)

@@ -63,7 +63,7 @@ permissions guests may not have.
 - [x] **Push-to-talk**: hold the round floating button, and the PC hears it only while you hold.
 - [x] Push-to-talk with the **"Hold to talk" button** in the control bar.
 - [x] Push-to-talk with the **volume buttons** (Settings › General).
-- [x] **Talk button over other apps** (Settings › General, push-to-talk mode): Android asks to allow it. Go to another
+- [x] **Push-to-talk over other apps** (Settings › General, push-to-talk mode): Android asks to allow it. Go to another
       app: the round button stays on screen. Hold it, and the PC hears you. Drag it somewhere else: it stays there.
       Back in the app, it goes away.
 - [ ] **Headset button** (Settings › General, push-to-talk mode): press the button on wired headphones, then on

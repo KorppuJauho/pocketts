@@ -224,13 +224,13 @@
     <string name="avatar_change">تغيير</string>
     <string name="avatar_desc">يراها الآخرون على هذا الخادم. مقاسها المناسب 320 × 320.</string>
     <string name="general_floating_ptt">زر «اضغط للتحدث» العائم</string>
-    <string name="general_floating_ptt_desc">في وضع «اضغط للتحدث»، يبقى زر دائري أسفل شاشة PocketTS، لتتمكن من التحدث أثناء تمرير الدردشة. الزر فوق التطبيقات الأخرى (أدناه) إعداد منفصل.</string>
-    <string name="general_overlay_ptt">زر التحدث فوق التطبيقات الأخرى</string>
+    <string name="general_floating_ptt_desc">في وضع «اضغط للتحدث»، زر دائري أسفل شاشة PocketTS. الزر فوق التطبيقات الأخرى هو الإعداد التالي.</string>
+    <string name="general_overlay_ptt">«اضغط للتحدث» فوق التطبيقات الأخرى</string>
     <string name="general_overlay_ptt_desc">في وضع «اضغط للتحدث»، يظهر زر دائري عند انتقالك إلى تطبيقات أخرى (وليس داخل PocketTS نفسه). اضغط عليه باستمرار للتحدث، واسحبه لنقله. يطلب Android مرة واحدة السماح لـ PocketTS بالظهور فوق التطبيقات الأخرى.</string>
     <string name="general_headset_ptt">زر سماعة الرأس للتحدث</string>
     <string name="general_headset_ptt_desc">في وضع «اضغط للتحدث»، اضغط الزر على سماعتك لبدء التحدث واضغطه مرة أخرى للتوقف. يعمل والشاشة مطفأة أيضًا. أثناء تفعيله، لا يشغّل الزر الموسيقى ولا يوقفها مؤقتًا.</string>
     <string name="general_call_mute">الكتم أثناء المكالمات الهاتفية</string>
-    <string name="general_call_mute_desc">عندما ترن مكالمة هاتفية أو تبدأ، يُغلق الميكروفون والصوت (وصوت البث الذي تشاهده)، ويعودان عند انتهائها. يتوقف البث الذي تشاركه مؤقتًا، حتى لا يرى المشاهدون المكالمة. ما كتمته بنفسك يبقى مكتومًا.</string>
+    <string name="general_call_mute_desc">يُغلق الميكروفون والصوت أثناء رنين المكالمة الهاتفية أو جريانها، ويعودان بعدها. يتوقف البث الذي تشاركه مؤقتًا.</string>
     <string name="general_updates">التحقق من التحديثات</string>
     <string name="general_updates_desc">مرة يوميًا، يسأل PocketTS موقع GitHub عن صدور إصدار أحدث، ويُظهر ذلك في شاشة الاتصال. لا يُرسل أي شيء عنك.</string>
     <string name="general_screen_on">إبقاء الشاشة مضاءة</string>
@@ -269,7 +269,7 @@
     <string name="playback_sound_volume">مستوى صوت الأحداث</string>
     <string name="playback_play_sound">تشغيل صوت</string>
     <string name="sound_pack_title">حزمة الأصوات</string>
-    <string name="sound_pack_desc">أصواتك الخاصة بدل النغمات: مجلد حزمة أصوات، أو ملف .zip منه. تعمل حزم TeamSpeak 3 (مع ملف settings.ini) وحزم TeamSpeak 5 و6 (ملفات مسمّاة بأسماء الأحداث، مثل connected.wav). يبقى الحدث بلا صوت إن لم يكن له صوت. تبقى الملفات على هذا الهاتف.</string>
+    <string name="sound_pack_desc">أصواتك الخاصة بدل النغمات: حزمة أصوات من TeamSpeak 3 أو 5 أو 6، كمجلد أو ملف .zip. تبقى الملفات على هذا الهاتف.</string>
     <string name="sound_pack_tones">النغمات</string>
     <string name="sound_pack_events">%1$d من %2$d حدثًا لها صوت</string>
     <string name="sound_pack_import">استيراد</string>
@@ -356,7 +356,6 @@
     <string name="play_call_speakers">لا تُستخدم مكبرات صوت Bluetooth التي بلا ميكروفون</string>
     <string name="play_ear_screen">تنطفئ الشاشة عند أذنك</string>
     <string name="play_ear_quieter">أخفض صوتًا، لأنه مخصّص لأذنك</string>
-    <string name="capture_echo_follows">إلغاء الصدى مفعّل عندما تُشغَّل الأصوات كمكالمة هاتفية (التشغيل › تُشغَّل الأصوات كـ).</string>
     <string name="a11y_pro">ميزة: %1$s</string>
     <string name="a11y_con">عيب: %1$s</string>
     <string name="audio_in_use">الصوت المستخدم</string>
@@ -386,9 +385,8 @@
     <string name="capture_vad">التفعيل بالصوت</string>
     <string name="capture_ptt">اضغط للتحدث</string>
     <string name="capture_continuous">إرسال مستمر</string>
-    <string name="capture_ptt_desc">اضغط باستمرار على زر «اضغط باستمرار للتحدث» أثناء كلامك.</string>
     <string name="capture_level">المستوى</string>
-    <string name="capture_level_desc">يُظهر الشريط الميكروفون ما دامت هذه الإعدادات مفتوحة، حتى وهو مكتوم. يستمر التحدث كالمعتاد.</string>
+    <string name="capture_level_desc">الميكروفون، حتى وهو مكتوم.</string>
     <string name="capture_vad_level">مستوى التفعيل بالصوت</string>
     <!-- Direction-free on purpose: in Arabic the slider is mirrored, so "right" and "left" would be wrong -->
     <string name="capture_vad_level_desc">ارفع المستوى لحجب ضوضاء الخلفية. إذا انقطع صوتك، اخفضه.</string>
@@ -400,7 +398,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">صورة الخلفية</string>
-    <string name="background_desc">صورة من هاتفك خلف الشاشات. تُظهرها الصناديق قليلًا وتُعتَّم كي يبقى النص سهل القراءة. تبقى على هذا الهاتف.</string>
+    <string name="background_desc">صورة من هاتفك خلف الشاشات. تبقى على هذا الهاتف.</string>
     <string name="background_choose">اختيار صورة</string>
     <string name="background_failed">تعذّر استخدام الصورة.</string>
     <string name="background_show">ظهور الصورة من الخلف</string>
@@ -428,7 +426,13 @@
     <string name="ui_language">اللغة</string>
     <string name="ui_language_apply">تطبيق</string>
     <string name="ui_language_phone">لغة الهاتف</string>
-    <string name="ui_admin_desc">تتيح قائمة الشخص أيضًا نقله إلى قناة أخرى، وطرده من القناة أو الخادم، وحظره. الخادم يقرر ما إذا كان مسموحًا لك: بدون الصلاحية يرفض.</string>
+    <string name="ui_admin_desc">النقل والطرد والحظر في قائمة الشخص. الخادم يقرر ما إذا كان مسموحًا لك.</string>
+    <string name="settings_section_talking">التحدث</string>
+    <string name="settings_section_phone">الهاتف</string>
+    <string name="settings_section_updates">التحديثات</string>
+    <string name="settings_section_voices">الأصوات</string>
+    <string name="settings_section_look">المظهر</string>
+    <string name="settings_section_admin">الإدارة</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">اتصال الفيديو</string>

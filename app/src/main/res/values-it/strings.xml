@@ -209,13 +209,13 @@
     <string name="avatar_change">Cambia</string>
     <string name="avatar_desc">Gli altri la vedono su questo server. È pensata per 320 × 320.</string>
     <string name="general_floating_ptt">Pulsante push-to-talk mobile</string>
-    <string name="general_floating_ptt_desc">In modalità push-to-talk, un pulsante rotondo resta in fondo alla schermata di PocketTS, così puoi parlare mentre scorri la chat. Il pulsante sopra le altre app (sotto) è un\'impostazione a parte.</string>
-    <string name="general_overlay_ptt">Pulsante per parlare sopra le altre app</string>
+    <string name="general_floating_ptt_desc">In modalità push-to-talk, un pulsante rotondo in fondo alla schermata di PocketTS. Il pulsante sopra le altre app è l\'impostazione successiva.</string>
+    <string name="general_overlay_ptt">Push-to-talk sopra le altre app</string>
     <string name="general_overlay_ptt_desc">In modalità push-to-talk, appare un pulsante rotondo quando passi ad altre app (non in PocketTS stessa). Tienilo premuto per parlare, trascinalo per spostarlo. Android chiede una volta di consentire a PocketTS di apparire sopra le altre app.</string>
     <string name="general_headset_ptt">Tasto delle cuffie come push-to-talk</string>
     <string name="general_headset_ptt_desc">In modalità push-to-talk, premi il tasto delle cuffie per iniziare a parlare e premilo di nuovo per smettere. Funziona anche a schermo spento. Mentre è attivo, il tasto non avvia né mette in pausa la musica.</string>
     <string name="general_call_mute">Silenzia durante le chiamate</string>
-    <string name="general_call_mute_desc">Quando una chiamata squilla o inizia, microfono e audio si disattivano (anche l\'audio di uno stream che guardi) e si riattivano quando finisce. Uno stream che condividi va in pausa, così chi guarda non vede la chiamata. Ciò che avevi disattivato tu resta disattivato.</string>
+    <string name="general_call_mute_desc">Microfono e audio si disattivano mentre una chiamata squilla o è in corso, e si riattivano dopo. Uno stream che condividi va in pausa.</string>
     <string name="general_updates">Controlla aggiornamenti</string>
     <string name="general_updates_desc">Una volta al giorno, PocketTS chiede a GitHub se è uscita una versione più recente e lo indica nella schermata di connessione. Non viene inviato nulla su di te.</string>
     <string name="general_screen_on">Mantieni lo schermo acceso</string>
@@ -248,7 +248,7 @@
     <string name="playback_sound_volume">Volume dei suoni</string>
     <string name="playback_play_sound">Riproduci un suono</string>
     <string name="sound_pack_title">Pacchetto di suoni</string>
-    <string name="sound_pack_desc">I tuoi suoni al posto dei toni: la cartella di un pacchetto di suoni o un suo .zip. Funzionano sia i pacchetti di TeamSpeak 3 (con settings.ini) sia quelli di TeamSpeak 5 e 6 (file con il nome dell\'evento, come connected.wav). Un evento senza suono resta silenzioso. I file restano su questo telefono.</string>
+    <string name="sound_pack_desc">I tuoi suoni al posto dei toni: un pacchetto di suoni di TeamSpeak 3, 5 o 6, come cartella o .zip. I file restano su questo telefono.</string>
     <string name="sound_pack_tones">Toni</string>
     <string name="sound_pack_events">%1$d eventi su %2$d hanno un suono</string>
     <string name="sound_pack_import">Importa</string>
@@ -335,7 +335,6 @@
     <string name="play_call_speakers">Le casse Bluetooth senza microfono non vengono usate</string>
     <string name="play_ear_screen">Lo schermo si spegne all\'orecchio</string>
     <string name="play_ear_quieter">Più basso, perché è pensato per l\'orecchio</string>
-    <string name="capture_echo_follows">La cancellazione dell\'eco è attiva quando le voci sono riprodotte come chiamata (Riproduzione › Riproduci le voci come).</string>
     <string name="a11y_pro">Pro: %1$s</string>
     <string name="a11y_con">Contro: %1$s</string>
     <string name="audio_in_use">Audio in uso</string>
@@ -365,9 +364,8 @@
     <string name="capture_vad">Attivazione vocale</string>
     <string name="capture_ptt">Push-to-talk</string>
     <string name="capture_continuous">Trasmissione continua</string>
-    <string name="capture_ptt_desc">Tieni premuto il pulsante \"Tieni premuto per parlare\" mentre parli.</string>
     <string name="capture_level">Livello</string>
-    <string name="capture_level_desc">La barra mostra il tuo microfono mentre queste impostazioni sono aperte, anche quando è disattivato. Si parla come al solito.</string>
+    <string name="capture_level_desc">Il tuo microfono, anche quando è disattivato.</string>
     <string name="capture_vad_level">Livello di attivazione vocale</string>
     <string name="capture_vad_level_desc">Scorri a destra per bloccare il rumore di fondo. Se la tua voce si interrompe, scorri a sinistra.</string>
     <string name="capture_vad_delay">Ritardo prima della disattivazione</string>
@@ -378,7 +376,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">Immagine di sfondo</string>
-    <string name="background_desc">Un\'immagine del telefono dietro le schermate. I riquadri la lasciano intravedere e viene scurita perché il testo resti leggibile. Resta su questo telefono.</string>
+    <string name="background_desc">Un\'immagine del telefono dietro le schermate. Resta su questo telefono.</string>
     <string name="background_choose">Scegli immagine</string>
     <string name="background_failed">Impossibile usare l\'immagine.</string>
     <string name="background_show">L\'immagine traspare</string>
@@ -406,7 +404,13 @@
     <string name="ui_language">Lingua</string>
     <string name="ui_language_apply">Applica</string>
     <string name="ui_language_phone">Lingua del telefono</string>
-    <string name="ui_admin_desc">Il menu di una persona offre anche di spostarla in un altro canale, espellerla dal canale o dal server e bannarla. Decide il server se puoi farlo: senza il permesso, rifiuta.</string>
+    <string name="ui_admin_desc">Spostare, espellere e bannare dal menu di una persona. Decide il server se puoi farlo.</string>
+    <string name="settings_section_talking">Parlare</string>
+    <string name="settings_section_phone">Telefono</string>
+    <string name="settings_section_updates">Aggiornamenti</string>
+    <string name="settings_section_voices">Voci</string>
+    <string name="settings_section_look">Aspetto</string>
+    <string name="settings_section_admin">Amministrazione</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">Connessione video</string>

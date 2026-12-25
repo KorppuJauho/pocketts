@@ -143,10 +143,4 @@ class AudioInUseTest {
         assertEquals(1, saved.size)
         assertTrue(saved.last().earpiece)
     }
-
-    @Test
-    fun captureSaysWhereEchoCancellationIsSet() {
-        show(null, tab = 2)
-        seen("Echo cancellation is on while voices play as a phone call (Playback › Voices play as).")
-    }
 }

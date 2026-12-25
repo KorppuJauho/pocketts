@@ -207,13 +207,13 @@
     <string name="avatar_change">Изменить</string>
     <string name="avatar_desc">Его видят другие на этом сервере. Он подгоняется под размер 320 × 320.</string>
     <string name="general_floating_ptt">Плавающая кнопка «Нажми и говори»</string>
-    <string name="general_floating_ptt_desc">В режиме «Нажми и говори» круглая кнопка остаётся внизу экрана PocketTS, так что можно говорить, листая чат. Кнопка поверх других приложений (ниже) настраивается отдельно.</string>
-    <string name="general_overlay_ptt">Кнопка разговора поверх других приложений</string>
+    <string name="general_floating_ptt_desc">В режиме «Нажми и говори» — круглая кнопка внизу экрана PocketTS. Кнопка поверх других приложений — следующая настройка.</string>
+    <string name="general_overlay_ptt">«Нажми и говори» поверх других приложений</string>
     <string name="general_overlay_ptt_desc">В режиме «Нажми и говори» круглая кнопка появляется, когда вы переходите в другие приложения (не в самом PocketTS). Удерживайте её, чтобы говорить, перетаскивайте, чтобы переместить. Android один раз попросит разрешить PocketTS показываться поверх других приложений.</string>
     <string name="general_headset_ptt">Кнопка гарнитуры — «Нажми и говори»</string>
     <string name="general_headset_ptt_desc">В режиме «Нажми и говори» нажмите кнопку на наушниках, чтобы начать говорить, и нажмите снова, чтобы закончить. Работает и при выключенном экране. Пока это включено, кнопка не запускает и не ставит на паузу музыку.</string>
     <string name="general_call_mute">Отключать звук во время звонков</string>
-    <string name="general_call_mute_desc">Когда звонит телефон или начинается звонок, микрофон и звук отключаются (и звук трансляции, которую вы смотрите) и включаются снова после его окончания. Ваша трансляция ставится на паузу, чтобы зрители не видели звонок. То, что вы отключили сами, остаётся отключённым.</string>
+    <string name="general_call_mute_desc">Микрофон и звук отключаются, пока звонит телефон или идёт звонок, и включаются после него. Ваша трансляция ставится на паузу.</string>
     <string name="general_updates">Проверять обновления</string>
     <string name="general_updates_desc">Раз в день PocketTS спрашивает у GitHub, не вышла ли новая версия, и сообщает об этом на экране подключения. О вас ничего не отправляется.</string>
     <string name="general_screen_on">Не выключать экран</string>
@@ -247,7 +247,7 @@
     <string name="playback_sound_volume">Громкость звуков</string>
     <string name="playback_play_sound">Воспроизвести звук</string>
     <string name="sound_pack_title">Звуковой пакет</string>
-    <string name="sound_pack_desc">Ваши звуки вместо сигналов: папка звукового пакета или её .zip. Подходят пакеты TeamSpeak 3 (с settings.ini) и TeamSpeak 5 и 6 (файлы названы по событиям, например connected.wav). Событие без звука проходит тихо. Файлы остаются на этом телефоне.</string>
+    <string name="sound_pack_desc">Ваши звуки вместо сигналов: звуковой пакет TeamSpeak 3, 5 или 6 — папкой или .zip. Файлы остаются на этом телефоне.</string>
     <string name="sound_pack_tones">Сигналы</string>
     <string name="sound_pack_events">Звук есть у %1$d из %2$d событий</string>
     <string name="sound_pack_import">Импорт</string>
@@ -334,7 +334,6 @@
     <string name="play_call_speakers">Bluetooth-колонки без микрофона не используются</string>
     <string name="play_ear_screen">Экран гаснет у уха</string>
     <string name="play_ear_quieter">Тише, так как рассчитан на ухо</string>
-    <string name="capture_echo_follows">Подавление эха включено, когда голоса звучат как звонок (Воспроизведение › Голоса звучат как).</string>
     <string name="a11y_pro">Плюс: %1$s</string>
     <string name="a11y_con">Минус: %1$s</string>
     <string name="audio_in_use">Используемый звук</string>
@@ -364,9 +363,8 @@
     <string name="capture_vad">Активация голосом</string>
     <string name="capture_ptt">Нажми и говори</string>
     <string name="capture_continuous">Постоянная передача</string>
-    <string name="capture_ptt_desc">Удерживайте кнопку «Удерживайте, чтобы говорить», пока говорите.</string>
     <string name="capture_level">Уровень</string>
-    <string name="capture_level_desc">Полоса показывает ваш микрофон, пока открыты эти настройки, даже если он выключен. Разговор продолжается как обычно.</string>
+    <string name="capture_level_desc">Ваш микрофон, даже если он выключен.</string>
     <string name="capture_vad_level">Порог активации голосом</string>
     <string name="capture_vad_level_desc">Сдвиньте вправо, чтобы отсечь фоновый шум. Если ваш голос обрывается, сдвиньте влево.</string>
     <string name="capture_vad_delay">Задержка перед отключением</string>
@@ -377,7 +375,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">Фоновый рисунок</string>
-    <string name="background_desc">Картинка с телефона за экранами. Панели немного её пропускают, а сама она затемнена, чтобы текст оставался читаемым. Хранится на этом телефоне.</string>
+    <string name="background_desc">Картинка с телефона за экранами. Хранится на этом телефоне.</string>
     <string name="background_choose">Выбрать картинку</string>
     <string name="background_failed">Не удалось использовать картинку.</string>
     <string name="background_show">Картинка просвечивает</string>
@@ -405,7 +403,13 @@
     <string name="ui_language">Язык</string>
     <string name="ui_language_apply">Применить</string>
     <string name="ui_language_phone">Язык телефона</string>
-    <string name="ui_admin_desc">В меню пользователя также можно переместить его в другой канал, выгнать из канала или с сервера и забанить. Сервер решает, разрешено ли вам это: без разрешения он откажет.</string>
+    <string name="ui_admin_desc">Перемещение, выгон и бан в меню пользователя. Сервер решает, разрешено ли вам это.</string>
+    <string name="settings_section_talking">Разговор</string>
+    <string name="settings_section_phone">Телефон</string>
+    <string name="settings_section_updates">Обновления</string>
+    <string name="settings_section_voices">Голоса</string>
+    <string name="settings_section_look">Внешний вид</string>
+    <string name="settings_section_admin">Администрирование</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">Видеосоединение</string>

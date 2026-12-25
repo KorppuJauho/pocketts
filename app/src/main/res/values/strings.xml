@@ -222,13 +222,13 @@
     <string name="avatar_change">Change</string>
     <string name="avatar_desc">Others see it on this server. It\'s made to fit 320 × 320.</string>
     <string name="general_floating_ptt">Floating push-to-talk button</string>
-    <string name="general_floating_ptt_desc">In push-to-talk mode, a round button stays at the bottom of PocketTS\'s screen, so you can talk while you scroll the chat. The button over other apps (below) is a separate setting.</string>
-    <string name="general_overlay_ptt">Talk button over other apps</string>
+    <string name="general_floating_ptt_desc">In push-to-talk mode, a round button at the bottom of PocketTS\'s screen. The button over other apps is the next setting.</string>
+    <string name="general_overlay_ptt">Push-to-talk over other apps</string>
     <string name="general_overlay_ptt_desc">In push-to-talk mode, a round button shows when you go to other apps (not in PocketTS itself). Hold it to talk, drag it to move it. Android asks once to let PocketTS display over other apps.</string>
     <string name="general_headset_ptt">Headset button is push-to-talk</string>
     <string name="general_headset_ptt_desc">In push-to-talk mode, press the button on your headphones to start talking and press it again to stop. Works with the screen off too. While it\'s on, the button doesn\'t play or pause music.</string>
     <string name="general_call_mute">Mute during phone calls</string>
-    <string name="general_call_mute_desc">When a phone call rings or starts, your microphone and sound go off (and the sound of a stream you watch), and come back on when it ends. A stream you share pauses, so viewers don\'t see the call. Anything you had muted yourself stays muted.</string>
+    <string name="general_call_mute_desc">Your microphone and sound go off while a phone call rings or goes on, and come back on after it. A stream you share pauses.</string>
     <string name="general_updates">Check for updates</string>
     <string name="general_updates_desc">Once a day, PocketTS asks GitHub whether a newer version is out, and says so on the connect screen. Nothing about you is sent.</string>
     <string name="general_screen_on">Keep the screen on</string>
@@ -259,7 +259,7 @@
     <string name="playback_sound_volume">Sound volume</string>
     <string name="playback_play_sound">Play a sound</string>
     <string name="sound_pack_title">Sound pack</string>
-    <string name="sound_pack_desc">Your own sounds in place of the tones: a sound pack\'s folder, or a .zip of it. TeamSpeak 3 packs (with a settings.ini) and TeamSpeak 5 and 6 packs (files named after events, such as connected.wav) both work. An event without a sound stays quiet. The files stay on this phone.</string>
+    <string name="sound_pack_desc">Your own sounds in place of the tones: a TeamSpeak 3, 5 or 6 sound pack, as a folder or a .zip. The files stay on this phone.</string>
     <string name="sound_pack_tones">Tones</string>
     <string name="sound_pack_events">%1$d of %2$d events have a sound</string>
     <string name="sound_pack_import">Import</string>
@@ -346,7 +346,6 @@
     <string name="play_call_speakers">Bluetooth speakers without a microphone aren\'t used</string>
     <string name="play_ear_screen">The screen turns off at your ear</string>
     <string name="play_ear_quieter">Quieter, as it\'s meant for your ear</string>
-    <string name="capture_echo_follows">Echo cancellation is on while voices play as a phone call (Playback › Voices play as).</string>
     <string name="a11y_pro">Plus: %1$s</string>
     <string name="a11y_con">Minus: %1$s</string>
     <string name="audio_in_use">Audio in use</string>
@@ -376,9 +375,8 @@
     <string name="capture_vad">Voice activation</string>
     <string name="capture_ptt">Push-to-talk</string>
     <string name="capture_continuous">Continuous transmission</string>
-    <string name="capture_ptt_desc">Hold the \"Hold to talk\" button while you speak.</string>
     <string name="capture_level">Level</string>
-    <string name="capture_level_desc">The bar shows your microphone while these settings are open, even when it\'s muted. Talking goes on as usual.</string>
+    <string name="capture_level_desc">Your microphone, even while it\'s muted.</string>
     <string name="capture_vad_level">Voice activation level</string>
     <string name="capture_vad_level_desc">Slide right to block background noise. If your voice cuts out, slide left.</string>
     <string name="capture_vad_delay">Delay before deactivation</string>
@@ -389,7 +387,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">Background picture</string>
-    <string name="background_desc">A picture from your phone behind the screens. The boxes let it show through a little, and it\'s darkened so the text stays easy to read. It\'s kept on this phone.</string>
+    <string name="background_desc">A picture from your phone behind the screens. It\'s kept on this phone.</string>
     <string name="background_choose">Choose picture</string>
     <string name="background_failed">The picture couldn\'t be used.</string>
     <string name="background_show">Picture shows through</string>
@@ -417,7 +415,13 @@
     <string name="ui_language">Language</string>
     <string name="ui_language_apply">Apply</string>
     <string name="ui_language_phone">Phone\'s language</string>
-    <string name="ui_admin_desc">A person\'s menu also offers moving them to another channel, kicking them from the channel or the server, and banning them. The server decides whether you\'re allowed: without the permission it says no.</string>
+    <string name="ui_admin_desc">Moving, kicking and banning in a person\'s menu. The server decides whether you\'re allowed.</string>
+    <string name="settings_section_talking">Talking</string>
+    <string name="settings_section_phone">Phone</string>
+    <string name="settings_section_updates">Updates</string>
+    <string name="settings_section_voices">Voices</string>
+    <string name="settings_section_look">Look</string>
+    <string name="settings_section_admin">Admin</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">Video connection</string>
