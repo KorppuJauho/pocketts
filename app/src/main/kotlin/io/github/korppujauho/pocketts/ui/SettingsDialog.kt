@@ -970,18 +970,20 @@ private fun PictureShows(v: VoiceSettings, picture: androidx.compose.ui.graphics
                 picture, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
             )
         }
-        // A channel's box, as the list draws it
+        // The list's box with a channel's in it, as the screens draw them
         Column(
-            Modifier.align(Alignment.Center).fillMaxWidth(0.78f).clip(TsShape.corner(8.dp)).background(c.panel),
+            Modifier.align(Alignment.Center).fillMaxWidth(0.78f).clip(TsShape.corner(8.dp)).background(c.list),
         ) {
             Row(Modifier.fillMaxWidth().background(c.card).padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.view_channels), color = c.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
-            for ((talking, width) in listOf(true to 0.55f, false to 0.4f)) {
-                Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(10.dp).clip(CircleShape).background(if (talking) c.talking else c.avatar))
-                    Spacer(Modifier.width(8.dp))
-                    Box(Modifier.fillMaxWidth(width).height(6.dp).clip(TsShape.corner(3.dp)).background(if (talking) c.talking else c.text))
+            Column(Modifier.padding(7.dp).fillMaxWidth().clip(TsShape.corner(6.dp)).background(c.card)) {
+                for ((talking, width) in listOf(true to 0.55f, false to 0.4f)) {
+                    Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(10.dp).clip(CircleShape).background(if (talking) c.talking else c.avatar))
+                        Spacer(Modifier.width(8.dp))
+                        Box(Modifier.fillMaxWidth(width).height(6.dp).clip(TsShape.corner(3.dp)).background(if (talking) c.talking else c.text))
+                    }
                 }
             }
         }

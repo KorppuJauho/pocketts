@@ -86,7 +86,10 @@ class ThemeChoiceTest {
         assertEquals(emptyList<String>(), weak)
     }
 
-    /** Picture shows through changes only the boxes, from solid to 70 % solid: the picture in the gaps stays as it is. */
+    /**
+     * Picture shows through changes only the boxes, from solid to 70 % solid, and the list's box behind other boxes to
+     * clear: the picture in the gaps stays as it is.
+     */
     @Test
     fun howMuchThePictureShows() {
         for (base in listOf(TsColors.Dark, TsColors.Light)) {
@@ -100,6 +103,9 @@ class ThemeChoiceTest {
                 assertTrue(pick(less).alpha > pick(usual).alpha && pick(usual).alpha > pick(more).alpha)
                 assertTrue(pick(more).alpha >= 0.7f - 0.003f) // a colour's alpha is kept in 255 steps
             }
+            assertEquals(base.panel, less.list)
+            assertEquals(usual.panel, usual.list)
+            assertEquals(0f, more.list.alpha)
             // Only the surfaces: the words keep their colours
             assertEquals(base.text, more.text)
         }

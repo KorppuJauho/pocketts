@@ -27,7 +27,8 @@ private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
 data class TsColors(
     val page: Color = Color(0xFF121212),
     val header: Color = Color(0xFF1A1B1E),
-    val panel: Color = Color(0xFF2B2D31), // the channel tree's and the chat's boxes
+    val panel: Color = Color(0xFF2B2D31), // the chat's box, forms and windows: text sits straight on it
+    val list: Color = panel, // a box that only holds other boxes: the channel tree's, a folder of favourites
     val card: Color = Color(0xFF1E1F22), // controls bar, channel boxes, panel headers
     val button: Color = Color(0xFF2B2D31),
     val buttonBorder: Color = Color(0x1AFFFFFF),
@@ -101,17 +102,19 @@ data class TsColors(
      *
      * [show] is Settings › UI › Picture shows through, 0 - 1: at 0 the boxes are solid, at 0.5 (the default) they
      * keep most of their own colour, at 1 they're still at least 70 % solid, so their text reads over a busy picture.
+     * Only [list] goes all the way, to clear: what's written in it is on boxes of its own.
      */
     fun overPicture(show: Float = 0.5f): TsColors {
         val s = show.coerceIn(0f, 1f)
-        // [at]: how solid a surface is at the default
-        fun box(c: Color, at: Float) = c.copy(
-            alpha = if (s <= 0.5f) lerp(1f, at, s * 2) else lerp(at, maxOf(0.7f, at - 0.2f), (s - 0.5f) * 2),
+        // [at]: how solid a surface is at the default, [most]: at the most see-through
+        fun box(c: Color, at: Float, most: Float = maxOf(0.7f, at - 0.2f)) = c.copy(
+            alpha = if (s <= 0.5f) lerp(1f, at, s * 2) else lerp(at, most, (s - 0.5f) * 2),
         )
         return copy(
             page = page.copy(alpha = 0f),
             header = box(header, 0.86f),
             panel = box(panel, 0.86f),
+            list = box(list, 0.86f, most = 0f),
             card = box(card, 0.8f),
             button = box(button, 0.9f),
             input = box(input, 0.92f),

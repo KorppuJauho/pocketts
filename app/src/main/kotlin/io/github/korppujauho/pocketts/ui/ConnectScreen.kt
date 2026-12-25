@@ -331,7 +331,7 @@ private fun FolderPanel(
 ) {
     val rename = stringResource(R.string.folder_edit)
     Column(
-        modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.panel)
+        modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.list)
             .border(1.dp, if (marked) Ts.accent else Ts.hairline, TsShape.corner(12.dp)),
     ) {
         Row(

@@ -594,7 +594,18 @@ class ScreenshotTest {
         }
     }
 
-    /** The same at its Less end: the boxes solid, the picture in the gaps as clear as ever. */
+    /** The chat at the More end: its lines are straight on its box, which stays solid enough for them. */
+    @Test
+    fun pictureShowsMoreChat() {
+        val picture = stripes().asImageBitmap()
+        captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/background-more-chat.png") {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(1f), picture = picture) {
+                ServerScreen(Example.chatState(), Example.noActions, voices = Example.voices(), startView = View.CHAT)
+            }
+        }
+    }
+
+    /** The channel list at the Less end: the boxes solid, the picture in the gaps as clear as ever. */
     @Test
     fun pictureShowsLess() {
         val picture = stripes().asImageBitmap()
