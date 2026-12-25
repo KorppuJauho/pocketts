@@ -384,6 +384,7 @@
     <string name="ui_buttons_under_header">Unter der Kopfzeile</string>
     <string name="ui_buttons_bottom">Unten</string>
     <string name="ui_buttons_header">In der Kopfzeile</string>
+    <string name="ui_buttons_all_bottom">Alles unten</string>
     <string name="ui_buttons_desc">Wo die Mikrofon-, Ton- und Teilen-Tasten sind. Unten sind sie und der Channels/Chat-Umschalter in Reichweite deines Daumens. In der Kopfzeile ersetzen sie den Namen der App und lassen mehr Platz für die Kanäle und den Chat.</string>
     <string name="ui_theme">Design</string>
     <string name="ui_theme_desc">Automatisch folgt dem dunklen Modus des Telefons: dunkel, wenn er an ist, hell, wenn er aus ist.</string>

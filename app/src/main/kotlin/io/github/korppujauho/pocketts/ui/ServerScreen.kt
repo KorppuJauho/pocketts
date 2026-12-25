@@ -305,9 +305,11 @@ fun ServerScreen(
     val typing = (view == View.CHAT || searching) &&
         androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
     // Settings › UI › Buttons: at the bottom, the buttons and the switch go under the view, closer to the thumb; in the
-    // header, the buttons take the app's name's place and the bar under the header goes
-    val bottom = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.BOTTOM
-    val inHeader = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.HEADER
+    // header, the buttons take the app's name's place and the bar under the header goes; everything at the bottom is
+    // that header at the bottom, the switch above it
+    val allBottom = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.ALL_BOTTOM
+    val bottom = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.BOTTOM || allBottom
+    val inHeader = state.voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.HEADER || allBottom
     // Without the video's graphics (egl), only the screenshot tests' still picture can be shown
     val video = egl != null || io.github.korppujauho.pocketts.ui.LocalVideoStill.current != null
     val unread = state.unread.any { k ->
@@ -515,7 +517,7 @@ fun ServerScreen(
                 Box(Modifier.fillMaxWidth().weight(1f)) { viewContent() }
             }
         } else Column(Modifier.fillMaxSize()) {
-            if (searching) searchBar() else if (inHeader) ButtonsHeader(
+            val header = @Composable { if (searching) searchBar() else if (inHeader) ButtonsHeader(
                 micOff = state.inputMuted || !state.micAllowed, soundOff = state.outputMuted,
                 onMic = actions::toggleMic, onSound = actions::toggleSound,
                 sharing = state.stream.sharing != null, onShare = onShare,
@@ -523,7 +525,7 @@ fun ServerScreen(
                 whisper = if (state.whisperTo.isEmpty) null else ({ HeaderHold(state.whisperHeld, whisper = true, onHold = actions::setWhisper) }),
                 onSearch = if (canSearch) ({ openSearch() }) else null,
                 onFavourites = { serversMenu = true }, favouritesMenu = favouritesMenu,
-                onSettings = { settings = 0 }, onLeave = { actions.disconnect() },
+                onSettings = { settings = 0 }, onLeave = { actions.disconnect() }, atBottom = allBottom,
             ) else AppHeader {
                 HeaderButton(androidx.compose.material.icons.Icons.AutoMirrored.Filled.Logout, stringResource(R.string.disconnect), tint = Ts.red) { actions.disconnect() }
                 if (canSearch) HeaderButton(androidx.compose.material.icons.Icons.Filled.Search, stringResource(R.string.search)) { openSearch() }
@@ -532,8 +534,9 @@ fun ServerScreen(
                     favouritesMenu()
                 }
                 SettingsGear { settings = 0 }
-            }
-            Column(Modifier.fillMaxSize().padding(15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            } }
+            if (!allBottom) header()
+            Column(Modifier.fillMaxWidth().weight(1f).padding(15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val controls = @Composable {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         ControlsBar(
@@ -548,7 +551,7 @@ fun ServerScreen(
                     }
                 }
                 if (!typing && !bottom && !inHeader) controls()
-                if (!typing && inHeader) whisperStrip()
+                if (!typing && inHeader && !allBottom) whisperStrip()
                 streams()
                 val switch = @Composable { ViewSwitch(view, unread = unread) { view = it } }
                 if (!typing && !bottom) switch()
@@ -567,15 +570,17 @@ fun ServerScreen(
                 }
                 if (!typing && bottom) {
                     switch()
-                    controls()
+                    if (inHeader) whisperStrip() else controls()
                 }
             }
+            // At the bottom, it steps aside for the keyboard as the buttons do (but for the search bar, which needs it)
+            if (allBottom && (searching || !typing)) header()
         }
-        // Under the header, or at the top beside the side column on a short screen
-        val notes = if (short) Modifier.padding(start = SIDE_COLUMN, top = 6.dp) else Modifier.padding(top = 56.dp)
+        // Under the header (at the top when the header is at the bottom), or at the top beside the side column on a short screen
+        val notes = if (short) Modifier.padding(start = SIDE_COLUMN, top = 6.dp) else Modifier.padding(top = if (allBottom) 12.dp else 56.dp)
         PokeCards(state.pokes, actions::dismissPoke, Modifier.align(Alignment.TopCenter).then(notes))
         (state.stream.message ?: state.error.takeIf { state.phase == Session.Phase.CONNECTED })?.let {
-            WarningBanner(it, actions::dismissError, Modifier.align(Alignment.TopCenter).then(if (short) notes else Modifier.padding(top = 52.dp)))
+            WarningBanner(it, actions::dismissError, Modifier.align(Alignment.TopCenter).then(if (short) notes else Modifier.padding(top = if (allBottom) 8.dp else 52.dp)))
         }
     }
     }
@@ -848,8 +853,9 @@ private fun ButtonsHeader(
     sharing: Boolean, onShare: (() -> Unit)?,
     talk: (@Composable () -> Unit)?, whisper: (@Composable () -> Unit)?,
     onSearch: (() -> Unit)?, onFavourites: () -> Unit, favouritesMenu: @Composable () -> Unit,
-    onSettings: () -> Unit, onLeave: () -> Unit,
+    onSettings: () -> Unit, onLeave: () -> Unit, atBottom: Boolean = false,
 ) = NotSmaller {
+    if (atBottom) HeaderLine()
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().height(44.dp).background(Ts.header)) {
         val buttons = 5 + listOfNotNull(onShare, talk, whisper, onSearch).size
         val fold = HEADER_BUTTON * buttons + HEADER_DIVIDER * 2 + 12.dp > maxWidth
@@ -896,7 +902,7 @@ private fun ButtonsHeader(
             SettingsGear(onSettings)
         }
     }
-    Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.hairline))
+    if (!atBottom) HeaderLine()
 }
 
 private val HEADER_BUTTON = 40.dp

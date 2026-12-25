@@ -384,6 +384,7 @@
     <string name="ui_buttons_under_header">Başlığın altında</string>
     <string name="ui_buttons_bottom">Altta</string>
     <string name="ui_buttons_header">Başlıkta</string>
+    <string name="ui_buttons_all_bottom">Hepsi altta</string>
     <string name="ui_buttons_desc">Mikrofon, ses ve paylaşma düğmelerinin yeri. Altta, onlar ve Kanallar/Sohbet seçicisi başparmağınızın erişimindedir. Başlıkta, uygulamanın adının yerini alırlar ve kanallara ve sohbete daha çok yer kalır.</string>
     <string name="ui_theme">Tema</string>
     <string name="ui_theme_desc">Otomatik, telefonun karanlık modunu izler: açıkken koyu, kapalıyken açık.</string>

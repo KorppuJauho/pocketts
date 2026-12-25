@@ -403,6 +403,7 @@
     <string name="ui_buttons_under_header">Pod záhlavím</string>
     <string name="ui_buttons_bottom">Dole</string>
     <string name="ui_buttons_header">V záhlaví</string>
+    <string name="ui_buttons_all_bottom">Vše dole</string>
     <string name="ui_buttons_desc">Kde jsou tlačítka mikrofonu, zvuku a sdílení. Dole jsou ona i přepínač Kanály/Chat na dosah palce. V záhlaví nahradí název aplikace a nechají víc místa kanálům a chatu.</string>
     <string name="ui_theme">Motiv</string>
     <string name="ui_theme_desc">Automatický se řídí tmavým režimem telefonu: tmavý, když je zapnutý, světlý, když je vypnutý.</string>
