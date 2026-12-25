@@ -310,7 +310,7 @@ internal fun IdentityChoice(identities: List<IdentityInfo>, key: String, withDef
             trailing = { Icon(Icons.Rounded.ExpandMore, contentDescription = null, tint = Ts.muted) },
         )
         Box(Modifier.matchParentSize().clip(TsShape.corner(12.dp)).clickable(role = Role.DropdownList) { open = true })
-        DropdownMenu(open, onDismissRequest = { open = false }, containerColor = Ts.card) {
+        DropdownMenu(open, onDismissRequest = { open = false }, containerColor = LocalSolidColors.current.card) {
             if (withDefault) DropdownMenuItem(text = { Text(defaultLabel, color = Ts.text) }, onClick = { open = false; onChoose("") })
             for (e in identities) {
                 DropdownMenuItem(

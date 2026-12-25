@@ -218,8 +218,9 @@ fun PokeDialog(person: ServerModel.Client, onSend: (String) -> Unit, onDismiss: 
 
 /** Pokes received: a card each until dismissed, the newest last. */
 @Composable
-fun PokeCards(pokes: List<Chat.Poke>, onDismiss: (Long) -> Unit, modifier: Modifier = Modifier) {
-    if (pokes.isEmpty()) return
+fun PokeCards(pokes: List<Chat.Poke>, onDismiss: (Long) -> Unit, modifier: Modifier = Modifier) = Solid {
+    // Solid over a background picture: the cards are over the screens, not the picture
+    if (pokes.isEmpty()) return@Solid
     val context = LocalContext.current
     val timeFormat = remember { android.text.format.DateFormat.getTimeFormat(context) }
     Column(modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -493,7 +493,7 @@ private fun MessageBox(
                 if (sendingPicture) CircularProgressIndicator(color = Ts.accent, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
                 else Icon(Icons.Filled.Image, contentDescription = stringResource(R.string.chat_send_picture), tint = Ts.text)
             }
-            DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = Ts.card) {
+            DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = LocalSolidColors.current.card) {
                 DropdownMenuItem(text = { Text(stringResource(R.string.chat_choose_pictures), color = Ts.text) }, onClick = {
                     menu = false
                     pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))

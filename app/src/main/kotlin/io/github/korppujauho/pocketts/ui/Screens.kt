@@ -160,7 +160,8 @@ fun HeaderButton(icon: ImageVector, label: String, tint: Color = Ts.text, onClic
  * or by itself after a few seconds.
  */
 @Composable
-fun WarningBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modifier, inset: androidx.compose.ui.unit.Dp = 15.dp) {
+fun WarningBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modifier, inset: androidx.compose.ui.unit.Dp = 15.dp) = Solid {
+    // Solid over a background picture: the banner is over the screens, not the picture
     // Longer while a screen reader is on (as long as Android's own setting for that asks)
     val accessibility = androidx.compose.ui.platform.LocalAccessibilityManager.current
     androidx.compose.runtime.LaunchedEffect(text) {

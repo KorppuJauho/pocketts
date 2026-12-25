@@ -215,7 +215,7 @@ val LocalTsColors = staticCompositionLocalOf { TsColors() }
 val LocalSolidColors = staticCompositionLocalOf { TsColors() }
 
 /**
- * [content] in the theme's solid colours. Popups and windows (Settings, the file browser, menus) sit over the screens,
+ * [content] in the theme's solid colours. Popups, notices and windows (Settings, a poke, menus) sit over the screens,
  * not over the picture: see-through, they'd show the screens' clutter behind them.
  */
 @Composable
