@@ -49,10 +49,27 @@ never do.
 - they see each other and each other's channel moves
 - one hears exactly what the other sends
 - chat messages arrive
+- pictures, an avatar and the file browser work, where the server allows them
 - both leave cleanly
 
 Put the test server's address in `dev.env` as `TS_TEST_SERVER=host:port`. If the server runs in a container, add
 `TS_CONTAINER=<name>` as well, so `scripts/dev.sh ts-server up` and `down` can start and stop it.
+
+### A server with S3 file storage
+
+A TeamSpeak 6 server can keep its files in S3 storage instead of its own folder. Its files then go through HTTPS
+addresses the server hands out, and they're kept apart from files sent the old way. To test that:
+
+```bash
+scripts/dev.sh s3-server up     # a throwaway TeamSpeak 6 server, and RustFS as its storage
+scripts/dev.sh it-s3            # the tests above against it; its files must work there
+scripts/dev.sh s3-server down   # removes the containers, their data, the test keys and the certificate
+```
+
+Both run on the machine's own network, so ports 9987, 30033, 10080 and 9000 must be free (the normal test server can
+stay up when it's published on other ports). The storage is `https://s3.test:9000`, with a certificate from a test
+authority made for the run, which only these containers and the tests trust. The TeamSpeak image is the normal test
+server's (`TS_CONTAINER`), or `TS6_IMAGE`. The storage's image (about 1.1 GB) stays after `down`.
 
 ## Testing streams
 

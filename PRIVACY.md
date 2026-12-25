@@ -27,6 +27,10 @@ PocketTS also connects to:
   your IP address. Normal addresses are never sent there.
 - **TeamSpeak's invite service (invites.teamspeak.com)**, only when you open or paste a TeamSpeak invite
   (`tmspk.gg/…`), to find the server it invites to. It gets the invite's code and, like any website, your IP address.
+- **A server's file storage**, only on a TeamSpeak 6 server whose owner keeps its files in S3 storage (such as
+  Amazon S3 or Cloudflare R2), as the TeamSpeak app does there. The files you open, upload or see as pictures, avatars
+  and icons then come from and go to that storage, over HTTPS, at addresses the server hands out. The storage sees your
+  IP address and which files those are.
 - **Websites that servers and people link to.** A server's banner, avatars from myTeamSpeak, and pictures in the
   chat are loaded from where they're kept. Those sites see your IP address.
 - **A relay (TURN) server for streams**, only if you set one in the settings.
@@ -84,4 +88,4 @@ Changes to this policy are made in this file, and its history shows every change
 project's [issues](https://github.com/KorppuJauho/pocketts/issues). For something private, use the private reporting
 described in [SECURITY.md](SECURITY.md).
 
-Last updated: 30 October 2026.
+Last updated: 25 December 2026.

@@ -8,6 +8,9 @@
 #   scripts/dev.sh screenshots        pictures of the screens (example data) -> docs/screenshots/
 #   scripts/dev.sh ts-server up|down  start/stop the TeamSpeak test server container (TS_CONTAINER)
 #   scripts/dev.sh it                 tests against that server (TS_TEST_SERVER)
+#   scripts/dev.sh s3-server up|down  a second, throwaway TeamSpeak 6 server that keeps its files in S3 storage (RustFS),
+#                                     with its own test keys and certificate; "down" removes all of it
+#   scripts/dev.sh it-s3              the same tests against that one
 #   scripts/dev.sh load [n] [s]       a busy channel on that server: n test clients (12) talk and chat for s seconds
 #                                     (180), to see how the app holds up (its log's "Frames: late %" lines)
 #   scripts/dev.sh devserver up|down  the page phones install test builds from and send their log to (DEV_PORT)
@@ -39,6 +42,15 @@ DEV_PORT="${DEV_PORT:-8686}"
 VIEWER_NAME=pocketts-viewer
 WEBTS_IMAGE="${WEBTS_IMAGE:-ghcr.io/korppujauho/webts:latest}"  # the stream viewer watches through WebTS
 CPUS="${CPUS:-4}"   # keep builds from taking every core
+# The S3 test server: a TeamSpeak 6 server and its storage on this machine's own network (ports 9987, 30033, 10080
+# and 9000), the storage as s3.test with a certificate from a throwaway test authority. Keys and certificate are made
+# by "s3-server up" in S3_DIR, readable only by you, and removed by "down".
+S3_DIR="${S3_DIR:-$HOME/.pocketts-s3test}"
+S3_TS=pocketts-s3-teamspeak
+S3_STORE=pocketts-s3-storage
+S3_IMAGE="${S3_IMAGE:-rustfs/rustfs:latest}"
+S3_BUCKET=pocketts-test
+S3_HOSTS=(--add-host "s3.test:127.0.0.1" --add-host "$S3_BUCKET.s3.test:127.0.0.1")
 
 gradle() {
   # The build output goes to a Docker volume (fast), not next to the sources on the Windows drive.
@@ -99,6 +111,74 @@ case "${1:-}" in
   it)
     need TS_TEST_SERVER
     TS_TEST_SERVER_FOR_TESTS="$TS_TEST_SERVER" gradle :tsproto:test --tests '*ServerTest*' --rerun
+    ;;
+  s3-server)
+    case "${2:-}" in
+      up)
+        if docker ps -a --format '{{.Names}}' | grep -qxE "$S3_TS|$S3_STORE"; then echo "Already up (s3-server down first)"; exit 1; fi
+        if ss -lntu | grep -qE ':(9987|30033|10080|9000)\b'; then echo "Ports 9987, 30033, 10080 or 9000 are taken (another test server?)"; exit 1; fi
+        TS6_IMAGE="${TS6_IMAGE:-$( [ -n "${TS_CONTAINER:-}" ] && docker inspect -f '{{.Config.Image}}' "$TS_CONTAINER" 2>/dev/null || echo teamspeaksystems/teamspeak6-server:latest)}"
+        (
+          umask 077
+          mkdir -p "$S3_DIR/tls"
+          cd "$S3_DIR"
+          # Test keys only, made here and never printed
+          ak=$(openssl rand -hex 12); sk=$(openssl rand -hex 24); qk=$(openssl rand -hex 20)
+          printf 'RUSTFS_ACCESS_KEY=%s\nRUSTFS_SECRET_KEY=%s\nRUSTFS_ADDRESS=127.0.0.1:9000\nRUSTFS_CONSOLE_ENABLE=false\nRUSTFS_SERVER_DOMAINS=s3.test:9000\nRUSTFS_TLS_PATH=/tls\n' "$ak" "$sk" > storage.env
+          printf 'TSSERVER_LICENSE_ACCEPTED=accept\nTSSERVER_S3FT_ENABLED=1\nTSSERVER_S3FT_ACCESS_KEY=%s\nTSSERVER_S3FT_SECRET_KEY=%s\nTSSERVER_S3FT_BUCKET=%s\nTSSERVER_S3FT_DOMAIN=s3.test:9000\nTSSERVER_S3FT_REGION=us-east-1\nTSSERVER_QUERY_HTTP_ENABLED=1\nTSSERVER_QUERY_HTTP_PORT=10080\nTSSERVER_QUERY_ADMIN_API_KEY=%s\n' "$ak" "$sk" "$S3_BUCKET" "$qk" > teamspeak.env
+          printf 'AK=%s\nSK=%s\nQK=%s\n' "$ak" "$sk" "$qk" > keys.env
+          # The storage's certificate, from a test authority that only these containers and the tests trust. Its own
+          # key stays here; tls/ holds only what the containers read (as their own users, so it's readable)
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out tls/ca.pem -days 30 -subj "/CN=PocketTS S3 test" 2>/dev/null
+          openssl req -newkey rsa:2048 -nodes -keyout tls/rustfs_key.pem -out s3.csr -subj "/CN=s3.test" 2>/dev/null
+          printf 'subjectAltName=DNS:s3.test,DNS:*.s3.test\nbasicConstraints=CA:FALSE\nextendedKeyUsage=serverAuth\n' > ext.cnf
+          openssl x509 -req -in s3.csr -CA tls/ca.pem -CAkey ca.key -CAcreateserial -out tls/rustfs_cert.pem -days 30 -extfile ext.cnf 2>/dev/null
+          docker run --rm --entrypoint cat "$TS6_IMAGE" /etc/ssl/certs/ca-certificates.crt > tls/bundle.pem
+          cat tls/ca.pem >> tls/bundle.pem
+          chmod 755 tls && chmod 644 tls/*
+        )
+        docker run -d --name "$S3_STORE" --network host --cpus 1 --memory 1g --env-file "$S3_DIR/storage.env" \
+          -v "$S3_DIR/tls":/tls:ro "$S3_IMAGE" >/dev/null
+        (
+          . "$S3_DIR/keys.env"
+          for _ in $(seq 30); do
+            curl -s -m 2 -o /dev/null --cacert "$S3_DIR/tls/ca.pem" --resolve s3.test:9000:127.0.0.1 https://s3.test:9000/ && break
+            sleep 1
+          done
+          curl -sf -m 10 -o /dev/null --cacert "$S3_DIR/tls/ca.pem" --resolve s3.test:9000:127.0.0.1 \
+            --aws-sigv4 "aws:amz:us-east-1:s3" --user "$AK:$SK" -X PUT "https://s3.test:9000/$S3_BUCKET"
+        ) || { echo "The storage didn't start (docker logs $S3_STORE)"; exit 1; }
+        docker run -d --name "$S3_TS" --network host "${S3_HOSTS[@]}" --cpus 2 --memory 1g \
+          --env-file "$S3_DIR/teamspeak.env" -v pocketts-s3-teamspeak-data:/var/tsserver \
+          -v "$S3_DIR/tls/bundle.pem":/etc/ssl/certs/ca-certificates.crt:ro "$TS6_IMAGE" >/dev/null
+        (
+          . "$S3_DIR/keys.env"
+          q() { curl -s -m 10 -H "x-api-key: $QK" "http://127.0.0.1:10080/1/$1"; }
+          for _ in $(seq 30); do q serverinfo | grep -c virtualserver_default_server_group > /dev/null && break; sleep 1; done
+          # The test clients are guests: they may send, rename and delete files, as on a server that allows it
+          group=$(q serverinfo | sed -n 's/.*"virtualserver_default_server_group":"\([0-9]*\)".*/\1/p')
+          [ -n "$group" ] || exit 1
+          for p in i_ft_file_upload_power i_ft_file_download_power i_ft_file_delete_power i_ft_file_rename_power \
+                   i_ft_file_browse_power i_ft_directory_create_power; do
+            q "servergroupaddperm?sgid=$group&permsid=$p&permvalue=100&permnegated=0&permskip=0" > /dev/null
+          done
+        ) || { echo "The TeamSpeak server didn't start (docker logs $S3_TS)"; exit 1; }
+        docker logs "$S3_TS" 2>&1 | grep -c "S3 File Transfer Service enabled" > /dev/null || { echo "S3 isn't on (docker logs $S3_TS)"; exit 1; }
+        echo "S3 test server up: TeamSpeak at 127.0.0.1:9987, its files in https://s3.test:9000 ($TS6_IMAGE)"
+        ;;
+      down)
+        docker rm -fv "$S3_TS" "$S3_STORE" >/dev/null 2>&1 || true
+        docker volume rm pocketts-s3-teamspeak-data >/dev/null 2>&1 || true
+        rm -rf "$S3_DIR"
+        echo "S3 test server removed (the storage's image stays: docker rmi $S3_IMAGE)"
+        ;;
+      *) echo "s3-server up|down"; exit 1 ;;
+    esac
+    ;;
+  it-s3)
+    [ -f "$S3_DIR/tls/ca.pem" ] || { echo "scripts/dev.sh s3-server up first"; exit 1; }
+    EXTRA=("${S3_HOSTS[@]}" -v "$S3_DIR/tls/ca.pem":/s3/ca.pem:ro -e TS_TEST_S3_CA=/s3/ca.pem)
+    TS_TEST_FT_PORT="" TS_TEST_SERVER_FOR_TESTS=127.0.0.1:9987 gradle :tsproto:test --tests '*ServerTest*' --rerun
     ;;
   load)
     need TS_TEST_SERVER
@@ -194,7 +274,7 @@ case "${1:-}" in
     echo "Upload $OUT/pocketts-play-signing-key.zip in Play Console (it's encrypted for Google), then delete it."
     ;;
   *)
-    sed -n '2,22p' "$0"
+    sed -n '2,25p' "$0"
     exit 1
     ;;
 esac

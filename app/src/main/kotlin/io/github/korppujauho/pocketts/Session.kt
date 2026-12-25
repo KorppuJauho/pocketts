@@ -382,7 +382,7 @@ object Session : TsClient.Listener {
             }
             startAudio()
             client = TsClient(this) { AppLog.log(it) }.also {
-                files = FileTransfer(it, portOverride = filePort)
+                files = FileTransfer(it, portOverride = filePort, log = { line -> AppLog.log(line) })
                 it.connect(
                     TsClient.Options(
                         host = target.host, port = target.port, identity = identity,
