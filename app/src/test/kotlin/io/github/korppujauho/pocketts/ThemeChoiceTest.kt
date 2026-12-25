@@ -88,7 +88,7 @@ class ThemeChoiceTest {
 
     /**
      * Picture shows through changes only the boxes, from solid to 70 % solid, and the list's box behind other boxes to
-     * clear: the picture in the gaps stays as it is.
+     * 5 %: the picture in the gaps stays as it is.
      */
     @Test
     fun howMuchThePictureShows() {
@@ -105,7 +105,7 @@ class ThemeChoiceTest {
             }
             assertEquals(base.panel, less.list)
             assertEquals(usual.panel, usual.list)
-            assertEquals(0f, more.list.alpha)
+            assertEquals(0.05f, more.list.alpha, 0.003f)
             // Only the surfaces: the words keep their colours
             assertEquals(base.text, more.text)
         }

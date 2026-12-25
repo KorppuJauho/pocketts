@@ -102,7 +102,7 @@ data class TsColors(
      *
      * [show] is Settings › UI › Picture shows through, 0 - 1: at 0 the boxes are solid, at 0.5 (the default) they
      * keep most of their own colour, at 1 they're still at least 70 % solid, so their text reads over a busy picture.
-     * Only [list] goes all the way, to clear: what's written in it is on boxes of its own.
+     * Only [list] goes nearly all the way, to 5 %: what's written in it is on boxes of its own.
      */
     fun overPicture(show: Float = 0.5f): TsColors {
         val s = show.coerceIn(0f, 1f)
@@ -114,7 +114,7 @@ data class TsColors(
             page = page.copy(alpha = 0f),
             header = box(header, 0.86f),
             panel = box(panel, 0.86f),
-            list = box(list, 0.86f, most = 0f),
+            list = box(list, 0.86f, most = 0.05f),
             card = box(card, 0.8f),
             button = box(button, 0.9f),
             input = box(input, 0.92f),
