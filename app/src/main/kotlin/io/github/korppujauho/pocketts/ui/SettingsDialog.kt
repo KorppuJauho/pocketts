@@ -951,8 +951,8 @@ private fun Ui(
 }
 
 /**
- * Settings › UI › Background picture › Picture shows through: how much of the picture the screens show. Settings
- * itself stays solid, so a small preview shows it as it's dragged: the picture, the gap's shade, and a box over it.
+ * Settings › UI › Background picture › Picture shows through: how see-through the screens' boxes are. Settings
+ * itself stays solid, so a small preview shows it as it's dragged: the picture, and a box over it.
  */
 @Composable
 private fun PictureShows(v: VoiceSettings, picture: androidx.compose.ui.graphics.ImageBitmap?, onChange: (VoiceSettings) -> Unit) {
@@ -970,7 +970,6 @@ private fun PictureShows(v: VoiceSettings, picture: androidx.compose.ui.graphics
                 picture, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
             )
         }
-        Box(Modifier.fillMaxSize().background(c.page))
         // A channel's box, as the list draws it
         Column(
             Modifier.align(Alignment.Center).fillMaxWidth(0.78f).clip(TsShape.corner(8.dp)).background(c.panel),

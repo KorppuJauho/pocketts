@@ -96,24 +96,20 @@ data class TsColors(
     val light: Boolean = false,
 ) {
     /**
-     * The same colours with a background picture behind them (Settings › UI). The page becomes the black that darkens
-     * the picture, so every gap between the boxes shows it quietly; the boxes keep most of their own colour, a little
-     * see-through, so the picture shows through them too and their text still reads easily.
+     * The same colours with a background picture behind them (Settings › UI). The page is clear, so the gaps between
+     * the boxes show the picture as it is; the boxes are more or less see-through. All text is on a box, not in a gap.
      *
-     * [show] is Settings › UI › Picture shows through, 0 - 1: at 0.5 (the default) the look is as it always was; less
-     * darkens the gaps more and makes the boxes nearly solid, more lets the gaps show the picture nearly clear while
-     * the boxes stay at least 60 % solid, so their text still reads over a busy picture.
+     * [show] is Settings › UI › Picture shows through, 0 - 1: at 0 the boxes are solid, at 0.5 (the default) they
+     * keep most of their own colour, at 1 they're still at least 70 % solid, so their text reads over a busy picture.
      */
     fun overPicture(show: Float = 0.5f): TsColors {
         val s = show.coerceIn(0f, 1f)
-        // Each surface at the default as before; towards Less a little more solid, towards More more see-through
+        // [at]: how solid a surface is at the default
         fun box(c: Color, at: Float) = c.copy(
-            alpha = if (s <= 0.5f) lerp(minOf(1f, at + 0.1f), at, s * 2) else lerp(at, maxOf(0.6f, at - 0.2f), (s - 0.5f) * 2),
+            alpha = if (s <= 0.5f) lerp(1f, at, s * 2) else lerp(at, maxOf(0.7f, at - 0.2f), (s - 0.5f) * 2),
         )
-        val gaps = if (s <= 0.5f) lerp(0.85f, 0.6f, s * 2) else lerp(0.6f, 0.3f, (s - 0.5f) * 2)
         return copy(
-            // A light theme's text is dark: the picture is made lighter under it instead
-            page = (if (light) Color.White else Color.Black).copy(alpha = gaps),
+            page = page.copy(alpha = 0f),
             header = box(header, 0.86f),
             panel = box(panel, 0.86f),
             card = box(card, 0.8f),
@@ -285,9 +281,10 @@ fun PocketTsTheme(
     val view = androidx.compose.ui.platform.LocalView.current
     if (!view.isInEditMode) androidx.compose.runtime.SideEffect {
         val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
-        // A picture is under the colours, which are see-through for it: under them is black, so nothing flashes white
+        // A picture is under the colours, which are see-through for it: under them is black, so nothing flashes white.
+        // While it's still being read, the page's solid colour is there: the clear one would leave nothing to see
         window.setBackgroundDrawable(
-            android.graphics.drawable.ColorDrawable((if (picture != null) Color.Black else colors.page).toArgb())
+            android.graphics.drawable.ColorDrawable((if (picture != null) Color.Black else solid.page).toArgb())
         )
         androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
             isAppearanceLightStatusBars = colors.light
@@ -316,8 +313,7 @@ fun PocketTsTheme(
             // One place for the content, with a picture or without: in two, a picture chosen or removed would make every
             // screen anew, closing Settings where it was just chosen
             androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                // The picture fills the screen (cropped, not stretched); the page's colour darkens it, so the text in
-                // the gaps and on the see-through boxes reads
+                // The picture fills the screen (cropped, not stretched), as it is: the page over it is clear
                 if (picture != null) androidx.compose.foundation.Image(
                     picture, contentDescription = null, contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),

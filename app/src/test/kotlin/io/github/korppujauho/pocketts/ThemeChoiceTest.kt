@@ -86,17 +86,7 @@ class ThemeChoiceTest {
         assertEquals(emptyList<String>(), weak)
     }
 
-    @Test
-    fun aPictureIsLightenedUnderALightTheme() {
-        val through = TsColors.Light.overPicture()
-        assertEquals(Color.White, through.page.copy(alpha = 1f))
-        assertTrue(through.page.alpha in 0.4f..0.8f)
-        assertEquals(TsColors.Light.text, through.text)
-        // Dark's as before: darkened
-        assertEquals(Color.Black, TsColors.Dark.overPicture().page.copy(alpha = 1f))
-    }
-
-    /** Picture shows through: as before at the default, less or more either way, the boxes never under 60 % solid. */
+    /** Picture shows through changes only the boxes, from solid to 70 % solid: the picture in the gaps stays as it is. */
     @Test
     fun howMuchThePictureShows() {
         for (base in listOf(TsColors.Dark, TsColors.Light)) {
@@ -104,10 +94,11 @@ class ThemeChoiceTest {
             val less = base.overPicture(0f)
             val more = base.overPicture(1f)
             val usual = base.overPicture()
-            assertTrue(less.page.alpha > usual.page.alpha && usual.page.alpha > more.page.alpha)
+            for (c in listOf(less, usual, more)) assertEquals(0f, c.page.alpha)
             for (pick in listOf<(TsColors) -> Color>({ it.panel }, { it.card }, { it.header }, { it.input }, { it.button })) {
-                assertTrue(pick(less).alpha >= pick(usual).alpha && pick(usual).alpha >= pick(more).alpha)
-                assertTrue(pick(more).alpha >= 0.6f)
+                assertEquals(pick(base), pick(less))
+                assertTrue(pick(less).alpha > pick(usual).alpha && pick(usual).alpha > pick(more).alpha)
+                assertTrue(pick(more).alpha >= 0.7f - 0.003f) // a colour's alpha is kept in 255 steps
             }
             // Only the surfaces: the words keep their colours
             assertEquals(base.text, more.text)

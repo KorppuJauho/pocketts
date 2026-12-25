@@ -219,7 +219,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             val picture by backgroundImage.collectAsState()
-            // With a picture, the page darkens it and the boxes are a little see-through: chosen once, as it turns on
+            // With a picture, the page is clear and the boxes are see-through: chosen once, as it turns on
             val on by backgroundOn.collectAsState()
             // The theme, size and how much the picture shows, chosen in Settings › UI, applied as they're saved
             val look by remember { Session.state.map { Triple(it.voice.theme, it.voice.uiScale, it.voice.pictureShow) }.distinctUntilChanged() }

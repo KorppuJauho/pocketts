@@ -594,6 +594,17 @@ class ScreenshotTest {
         }
     }
 
+    /** The same at its Less end: the boxes solid, the picture in the gaps as clear as ever. */
+    @Test
+    fun pictureShowsLess() {
+        val picture = stripes().asImageBitmap()
+        captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/background-less.png") {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(0f), picture = picture) {
+                ServerScreen(Example.state(), Example.noActions, voices = Example.voices())
+            }
+        }
+    }
+
     /** Settings › UI › Size at 85 %: more of the channel list in view. */
     @Test
     fun smallerSize() = captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/size-85.png") {
