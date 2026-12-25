@@ -21,14 +21,11 @@ import androidx.compose.ui.layout.ContentScale
  * every colour from here (as [Ts] and [Pop]), so that another set changes the whole look. Video and pictures keep
  * their own black and white, since they aren't part of the look.
  */
-private fun lerp(a: Float, b: Float, t: Float) = a + (b - a) * t
-
 @Immutable
 data class TsColors(
     val page: Color = Color(0xFF121212),
     val header: Color = Color(0xFF1A1B1E),
-    val panel: Color = Color(0xFF2B2D31), // the chat's box, forms and windows: text sits straight on it
-    val list: Color = panel, // a box that only holds other boxes: the channel tree's, a folder of favourites
+    val panel: Color = Color(0xFF2B2D31), // the channel tree's and the chat's boxes
     val card: Color = Color(0xFF1E1F22), // controls bar, channel boxes, panel headers
     val button: Color = Color(0xFF2B2D31),
     val buttonBorder: Color = Color(0x1AFFFFFF),
@@ -100,28 +97,23 @@ data class TsColors(
      * The same colours with a background picture behind them (Settings › UI). The page is clear, so the gaps between
      * the boxes show the picture as it is; the boxes are more or less see-through. All text is on a box, not in a gap.
      *
-     * [show] is Settings › UI › Picture shows through, 0 - 1: at 0 the boxes are solid, at 0.5 (the default) they
-     * keep most of their own colour, at 1 they're still at least 70 % solid, so their text reads over a busy picture.
-     * Only [list] goes nearly all the way, to 5 %: what's written in it is on boxes of its own.
+     * [show] is Settings › UI › Picture shows through: how much of the picture is seen through a box, the same for all
+     * of them. At most [MOST_THROUGH], so their text still reads over a busy picture.
      */
-    fun overPicture(show: Float = 0.5f): TsColors {
-        val s = show.coerceIn(0f, 1f)
-        // [at]: how solid a surface is at the default, [most]: at the most see-through
-        fun box(c: Color, at: Float, most: Float = maxOf(0.7f, at - 0.2f)) = c.copy(
-            alpha = if (s <= 0.5f) lerp(1f, at, s * 2) else lerp(at, most, (s - 0.5f) * 2),
-        )
+    fun overPicture(show: Float = 0.15f): TsColors {
+        val solid = 1f - show.coerceIn(0f, MOST_THROUGH)
+        fun box(c: Color) = c.copy(alpha = solid)
         return copy(
             page = page.copy(alpha = 0f),
-            header = box(header, 0.86f),
-            panel = box(panel, 0.86f),
-            list = box(list, 0.86f, most = 0.05f),
-            card = box(card, 0.8f),
-            button = box(button, 0.9f),
-            input = box(input, 0.92f),
-            lifted = box(lifted, 0.92f),
-            avatar = box(avatar, 0.9f),
-            errorBg = box(errorBg, 0.9f),
-            separator = box(separator, 0.85f),
+            header = box(header),
+            panel = box(panel),
+            card = box(card),
+            button = box(button),
+            input = box(input),
+            lifted = box(lifted),
+            avatar = box(avatar),
+            errorBg = box(errorBg),
+            separator = box(separator),
         )
     }
 
@@ -159,6 +151,9 @@ data class TsColors(
             THEME_AUTO -> if (phoneDark) Dark else Light
             else -> Dark
         }
+
+        /** The most a background picture shows through the boxes ([overPicture]). */
+        const val MOST_THROUGH = 0.3f
 
         const val THEME_DARK = "dark"
         const val THEME_LIGHT = "light"

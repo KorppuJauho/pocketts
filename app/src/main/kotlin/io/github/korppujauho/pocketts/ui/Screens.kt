@@ -351,20 +351,16 @@ fun ControlsBar(
     }
 }
 
-/**
- * A WebTS box: a header strip and the contents below it ([compact]: a lower strip, on a short screen). [color] is
- * [TsColors.list] when the contents are boxes of their own.
- */
+/** A WebTS box: a header strip and the contents below it ([compact]: a lower strip, on a short screen). */
 @Composable
 fun Panel(
     modifier: Modifier = Modifier,
     compact: Boolean = false,
-    color: Color = Ts.panel,
     header: @Composable () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier.clip(TsShape.corner(12.dp)).background(color)
+        modifier.clip(TsShape.corner(12.dp)).background(Ts.panel)
             .border(1.dp, Ts.hairline, TsShape.corner(12.dp)),
     ) {
         Row(

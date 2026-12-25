@@ -86,28 +86,18 @@ class ThemeChoiceTest {
         assertEquals(emptyList<String>(), weak)
     }
 
-    /**
-     * Picture shows through changes only the boxes, from solid to 70 % solid, and the list's box behind other boxes to
-     * 5 %: the picture in the gaps stays as it is.
-     */
+    /** Picture shows through is what's seen through every box, up to 30 %: the picture in the gaps stays as it is. */
     @Test
     fun howMuchThePictureShows() {
         for (base in listOf(TsColors.Dark, TsColors.Light)) {
-            assertEquals(base.overPicture(), base.overPicture(0.5f))
-            val less = base.overPicture(0f)
-            val more = base.overPicture(1f)
-            val usual = base.overPicture()
-            for (c in listOf(less, usual, more)) assertEquals(0f, c.page.alpha)
-            for (pick in listOf<(TsColors) -> Color>({ it.panel }, { it.card }, { it.header }, { it.input }, { it.button })) {
-                assertEquals(pick(base), pick(less))
-                assertTrue(pick(less).alpha > pick(usual).alpha && pick(usual).alpha > pick(more).alpha)
-                assertTrue(pick(more).alpha >= 0.7f - 0.003f) // a colour's alpha is kept in 255 steps
+            for ((show, solid) in mapOf(0f to 1f, 0.15f to 0.85f, 0.3f to 0.7f, 1f to 0.7f)) {
+                val c = base.overPicture(show)
+                assertEquals(0f, c.page.alpha)
+                for (box in listOf(c.panel, c.card, c.header, c.input, c.button)) assertEquals(solid, box.alpha, 0.003f)
+                // Only the surfaces: the words keep their colours
+                assertEquals(base.text, c.text)
             }
-            assertEquals(base.panel, less.list)
-            assertEquals(usual.panel, usual.list)
-            assertEquals(0.05f, more.list.alpha, 0.003f)
-            // Only the surfaces: the words keep their colours
-            assertEquals(base.text, more.text)
+            assertEquals(base.panel, base.overPicture(0f).panel)
         }
     }
 
@@ -117,7 +107,7 @@ class ThemeChoiceTest {
         var screens: Color? = null
         var popups: Color? = null
         rule.setContent {
-            PocketTsTheme(TsColors.Dark.overPicture(1f), solid = TsColors.Dark) {
+            PocketTsTheme(TsColors.Dark.overPicture(0.3f), solid = TsColors.Dark) {
                 screens = io.github.korppujauho.pocketts.ui.Ts.panel
                 io.github.korppujauho.pocketts.ui.Solid { popups = io.github.korppujauho.pocketts.ui.Ts.panel }
             }
@@ -156,10 +146,10 @@ class ThemeChoiceTest {
     @Test
     fun keptAndReadBack() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        VoiceSettings(theme = "light", uiScale = 90, pictureShow = 75).save(context)
+        VoiceSettings(theme = "light", uiScale = 90, pictureShow = 20).save(context)
         val back = VoiceSettings.load(context)
-        assertEquals(75, back.pictureShow)
-        assertEquals(50, VoiceSettings().pictureShow)
+        assertEquals(20, back.pictureShow)
+        assertEquals(15, VoiceSettings().pictureShow)
         assertEquals("light", back.theme)
         assertEquals(90, back.uiScale)
         // Today's look and size until something is chosen

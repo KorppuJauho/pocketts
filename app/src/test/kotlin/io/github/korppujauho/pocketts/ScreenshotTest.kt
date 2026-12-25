@@ -577,8 +577,8 @@ class ScreenshotTest {
             override fun wallpaperPicture() = picture
         }
         captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/settings-background.png") {
-            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(0.7f), picture = picture, solid = io.github.korppujauho.pocketts.ui.TsColors.Dark) {
-                SettingsContent(VoiceSettings(pictureShow = 70), withPicture, {}, startTab = 3, modifier = Modifier.fillMaxSize().padding(8.dp))
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(0.2f), picture = picture, solid = io.github.korppujauho.pocketts.ui.TsColors.Dark) {
+                SettingsContent(VoiceSettings(pictureShow = 20), withPicture, {}, startTab = 3, modifier = Modifier.fillMaxSize().padding(8.dp))
             }
         }
     }
@@ -588,24 +588,13 @@ class ScreenshotTest {
     fun pictureShowsMore() {
         val picture = stripes().asImageBitmap()
         captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/background-more.png") {
-            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(1f), picture = picture) {
+            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(0.3f), picture = picture) {
                 ServerScreen(Example.state(), Example.noActions, voices = Example.voices())
             }
         }
     }
 
-    /** The chat at the More end: its lines are straight on its box, which stays solid enough for them. */
-    @Test
-    fun pictureShowsMoreChat() {
-        val picture = stripes().asImageBitmap()
-        captureRoboImage("${roborazziSystemPropertyOutputDirectory()}/background-more-chat.png") {
-            PocketTsTheme(io.github.korppujauho.pocketts.ui.TsColors.Dark.overPicture(1f), picture = picture) {
-                ServerScreen(Example.chatState(), Example.noActions, voices = Example.voices(), startView = View.CHAT)
-            }
-        }
-    }
-
-    /** The channel list at the Less end: the boxes solid, the picture in the gaps as clear as ever. */
+    /** The same at its Less end: the boxes solid, the picture in the gaps as clear as ever. */
     @Test
     fun pictureShowsLess() {
         val picture = stripes().asImageBitmap()

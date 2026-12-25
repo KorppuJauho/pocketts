@@ -417,8 +417,7 @@ fun ServerScreen(
     // The channels or the chat
     val viewContent: @Composable () -> Unit = {
         when (view) {
-            // "Connecting…" is written straight on the box, the channels aren't
-            View.CHANNELS -> Panel(Modifier.fillMaxSize(), compact = short, color = if (state.phase == Session.Phase.CONNECTING) Ts.panel else Ts.list, header = {
+            View.CHANNELS -> Panel(Modifier.fillMaxSize(), compact = short, header = {
                 if (editMode) {
                     ChannelEditHeader(
                         onAdd = {

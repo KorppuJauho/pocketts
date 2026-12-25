@@ -970,25 +970,23 @@ private fun PictureShows(v: VoiceSettings, picture: androidx.compose.ui.graphics
                 picture, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = Modifier.fillMaxSize(),
             )
         }
-        // The list's box with a channel's in it, as the screens draw them
+        // A channel's box, as the list draws it
         Column(
-            Modifier.align(Alignment.Center).fillMaxWidth(0.78f).clip(TsShape.corner(8.dp)).background(c.list),
+            Modifier.align(Alignment.Center).fillMaxWidth(0.78f).clip(TsShape.corner(8.dp)).background(c.panel),
         ) {
             Row(Modifier.fillMaxWidth().background(c.card).padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.view_channels), color = c.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
-            Column(Modifier.padding(7.dp).fillMaxWidth().clip(TsShape.corner(6.dp)).background(c.card)) {
-                for ((talking, width) in listOf(true to 0.55f, false to 0.4f)) {
-                    Row(Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(10.dp).clip(CircleShape).background(if (talking) c.talking else c.avatar))
-                        Spacer(Modifier.width(8.dp))
-                        Box(Modifier.fillMaxWidth(width).height(6.dp).clip(TsShape.corner(3.dp)).background(if (talking) c.talking else c.text))
-                    }
+            for ((talking, width) in listOf(true to 0.55f, false to 0.4f)) {
+                Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(10.dp).clip(CircleShape).background(if (talking) c.talking else c.avatar))
+                    Spacer(Modifier.width(8.dp))
+                    Box(Modifier.fillMaxWidth(width).height(6.dp).clip(TsShape.corner(3.dp)).background(if (talking) c.talking else c.text))
                 }
             }
         }
     }
-    TsSlider(v.pictureShow.toFloat(), 0f..100f, 19) { onChange(v.copy(pictureShow = (it / 5).roundToInt() * 5)) }
+    TsSlider(v.pictureShow.toFloat(), 0f..TsColors.MOST_THROUGH * 100, 5) { onChange(v.copy(pictureShow = (it / 5).roundToInt() * 5)) }
     RangeEnds(stringResource(R.string.background_show_less), stringResource(R.string.background_show_more))
 }
 

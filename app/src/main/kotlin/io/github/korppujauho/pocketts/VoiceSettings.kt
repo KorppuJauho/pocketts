@@ -41,7 +41,7 @@ data class VoiceSettings(
     val adminTools: Boolean = false, // the person menu offers move, kick and ban (the server decides who may)
     val buttons: Buttons = Buttons.UNDER_HEADER, // Settings › UI › Buttons: where the microphone, sound and share buttons are
     val theme: String = "dark", // Settings › UI › Theme: dark, light, or auto (the phone's dark mode) ([io.github.korppujauho.pocketts.ui.TsColors.of])
-    val pictureShow: Int = 50, // Settings › UI › Background picture › Picture shows through, in per cent (50: as it always was)
+    val pictureShow: Int = 15, // Settings › UI › Background picture › Picture shows through: how much of it is seen through the boxes, 0 - 30 per cent
     val uiScale: Int = 100, // Settings › UI › Size, in per cent: everything drawn larger or smaller, 85 - 125
     val debugLog: Boolean = false, // the debug log for bug reports (Settings › Advanced), kept on the phone
 ) {
@@ -143,7 +143,7 @@ data class VoiceSettings(
                 buttons = p.getString("buttons", null)?.let { runCatching { Buttons.valueOf(it) }.getOrNull() }
                     ?: if (p.getBoolean("controlsAtBottom", false)) Buttons.BOTTOM else d.buttons,
                 theme = p.getString("theme", d.theme) ?: d.theme,
-                pictureShow = p.getInt("pictureShow", d.pictureShow).coerceIn(0, 100),
+                pictureShow = p.getInt("pictureShow", d.pictureShow).coerceIn(0, 30),
                 uiScale = p.getInt("uiScale", d.uiScale).coerceIn(UI_SCALES.first, UI_SCALES.last),
                 debugLog = p.getBoolean("debugLog", d.debugLog),
             )
