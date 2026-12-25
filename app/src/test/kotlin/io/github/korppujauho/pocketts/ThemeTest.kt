@@ -84,17 +84,16 @@ class ThemeTest {
     }
 
     @Test
-    fun aBackgroundPictureShowsThroughDarkened() {
+    fun aBackgroundPictureShowsAsItIs() {
         val plain = TsColors()
         val through = plain.overPicture()
         // Today's screens are solid: nothing behind them would show
         assertEquals(1f, plain.page.alpha)
         assertEquals(1f, plain.panel.alpha)
-        // A picture is seen through the gaps (darkened) and a little through the boxes, which keep their own colour
-        assertTrue(through.page.alpha in 0.4f..0.8f)
+        // A picture is seen as it is in the gaps, and a little through the boxes, which keep their own colour
+        assertEquals(0f, through.page.alpha)
         assertTrue(through.panel.alpha >= 0.8f)
         assertTrue(through.card.alpha >= 0.8f)
-        assertEquals(Color.Black, through.page.copy(alpha = 1f))
         // Only the surfaces are see-through: the words keep the colours they had
         assertEquals(plain.text, through.text)
         assertEquals(plain.muted, through.muted)
@@ -130,6 +129,13 @@ class LightThemeTest {
         compose.setContent { PocketTsTheme { } }
         compose.waitForIdle()
         assertFalse(statusBarsLight())
+        assertEquals(TsColors().page.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
+    }
+
+    @Test
+    fun thePageIsThereUntilThePictureIsRead() {
+        compose.setContent { PocketTsTheme(TsColors().overPicture(), picture = null, solid = TsColors()) { } }
+        compose.waitForIdle()
         assertEquals(TsColors().page.toArgb(), (window().decorView.background as android.graphics.drawable.ColorDrawable).color)
     }
 
