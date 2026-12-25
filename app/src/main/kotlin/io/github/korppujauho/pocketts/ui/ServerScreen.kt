@@ -492,7 +492,12 @@ fun ServerScreen(
             )
         }
     }
-    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
+    // At the bottom, the header steps aside for the keyboard as the buttons do (but for the search bar, which needs it)
+    val headerShown = !short && (!allBottom || searching || !typing)
+    Box(
+        Modifier.fillMaxSize().then(if (headerShown) Modifier.headerBehindBars(allBottom) else Modifier)
+            .windowInsetsPadding(WindowInsets.safeDrawing).imePadding(),
+    ) {
         if (lightOn) {
             // On top of everything (zIndex), and it takes no taps
             Box(Modifier.zIndex(10f).fillMaxSize().border(22.dp, Color.White, TsShape.corner(28.dp)))
@@ -569,8 +574,7 @@ fun ServerScreen(
                     if (inHeader) whisperStrip() else controls()
                 }
             }
-            // At the bottom, it steps aside for the keyboard as the buttons do (but for the search bar, which needs it)
-            if (allBottom && (searching || !typing)) header()
+            if (allBottom && headerShown) header()
         }
         // Under the header (at the top when the header is at the bottom), or at the top beside the side column on a short screen
         val notes = if (short) Modifier.padding(start = SIDE_COLUMN, top = 6.dp) else Modifier.padding(top = if (allBottom) 12.dp else 56.dp)
