@@ -927,20 +927,20 @@ private fun HeaderToggle(
     }
 }
 
-/** Hold to talk ([whisper]: hold to whisper) in the header, as the bar's buttons are: lit while held. */
+/** Hold to talk ([whisper]: hold to whisper) in the header: plain as the buttons beside it, and lit, with a ring, while held. */
 @Composable
 private fun HeaderHold(held: Boolean, whisper: Boolean, onHold: (Boolean) -> Unit) {
     val color = if (whisper) Ts.whisper else Ts.talking
     Box(
         Modifier.size(HEADER_BUTTON).padding(2.dp).clip(TsShape.button)
             .background(if (held) color.copy(alpha = 0.25f) else Color.Transparent)
-            .border(1.dp, if (held) color else color.copy(alpha = 0.45f), TsShape.button)
+            .border(1.dp, if (held) color else Color.Transparent, TsShape.button)
             .holdToTalk(held, stringResource(if (whisper) R.string.hold_to_whisper else R.string.hold_to_talk), whisper = whisper, onHold = onHold),
         contentAlignment = Alignment.Center,
     ) {
         androidx.compose.material3.Icon(
             if (whisper) Icons.Filled.Hearing else Icons.Filled.RecordVoiceOver, contentDescription = null,
-            tint = if (whisper || held) color else Ts.text, modifier = Modifier.size(22.dp),
+            tint = if (held) color else Ts.text, modifier = Modifier.size(22.dp),
         )
     }
 }
