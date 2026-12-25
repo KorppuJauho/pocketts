@@ -342,10 +342,13 @@ private val backgroundVersion = java.util.concurrent.atomic.AtomicInteger()
  */
 private fun decodeBackground(app: android.content.Context) {
     val version = backgroundVersion.incrementAndGet()
-    kotlin.concurrent.thread(name = "background", isDaemon = true) {
-        val image = Wallpaper.load(app)?.asImageBitmap() ?: return@thread
-        if (backgroundVersion.get() == version) backgroundImage.value = image
-    }
+    kotlin.concurrent.thread(name = "background", isDaemon = true) { readBackground(app, version) }
+}
+
+/** [decodeBackground]'s reading, on the calling thread (not the screen's). */
+private fun readBackground(app: android.content.Context, version: Int) {
+    val image = Wallpaper.load(app)?.asImageBitmap() ?: return
+    if (backgroundVersion.get() == version) backgroundImage.value = image
 }
 
 @Composable
@@ -639,8 +642,9 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
         kotlin.concurrent.thread(name = "background", isDaemon = true) {
             val kept = Wallpaper.save(app, picture) // takes the picture with it
             if (kept) {
-                // What the screens show is what was written to the file, decoded anew: a new picture always arrives
-                decodeBackground(app)
+                // What the screens show is what was written to the file, decoded anew: a new picture always arrives.
+                // Before [done]: Settings, still open, then shows the new picture in its preview
+                readBackground(app, backgroundVersion.incrementAndGet())
                 backgroundOn.value = true
             }
             MainActivity.current?.runOnUiThread { done(kept) }
