@@ -218,13 +218,13 @@
     <string name="avatar_change">تغییر</string>
     <string name="avatar_desc">دیگران آن را در این سرور می‌بینند. برای اندازه ۳۲۰ × ۳۲۰ مناسب است.</string>
     <string name="general_floating_ptt">دکمه شناور فشار برای صحبت</string>
-    <string name="general_floating_ptt_desc">در حالت فشار برای صحبت، یک دکمه گرد پایین صفحه PocketTS می‌ماند تا هنگام پیمایش چت هم بتوانید صحبت کنید. دکمه روی برنامه‌های دیگر (پایین‌تر) تنظیم جداگانه‌ای است.</string>
-    <string name="general_overlay_ptt">دکمه صحبت روی برنامه‌های دیگر</string>
+    <string name="general_floating_ptt_desc">در حالت فشار برای صحبت، یک دکمه گرد پایین صفحه PocketTS. دکمه روی برنامه‌های دیگر تنظیم بعدی است.</string>
+    <string name="general_overlay_ptt">فشار برای صحبت روی برنامه‌های دیگر</string>
     <string name="general_overlay_ptt_desc">در حالت فشار برای صحبت، وقتی به برنامه‌های دیگر می‌روید (نه در خود PocketTS) یک دکمه گرد نمایش داده می‌شود. برای صحبت نگهش دارید، برای جابه‌جایی بکشیدش. اندروید یک بار اجازه نمایش PocketTS روی برنامه‌های دیگر را می‌پرسد.</string>
     <string name="general_headset_ptt">فشار برای صحبت با دکمه هدست</string>
     <string name="general_headset_ptt_desc">در حالت فشار برای صحبت، دکمه هدفون را بزنید تا صحبت شروع شود و دوباره بزنید تا تمام شود. با صفحه خاموش هم کار می‌کند. تا وقتی این گزینه روشن است، این دکمه موسیقی را پخش یا متوقف نمی‌کند.</string>
     <string name="general_call_mute">بی‌صدا شدن هنگام تماس تلفنی</string>
-    <string name="general_call_mute_desc">وقتی تماس تلفنی زنگ می‌خورد یا شروع می‌شود، میکروفون و صدای شما (و صدای استریمی که تماشا می‌کنید) خاموش می‌شود و پس از پایان تماس برمی‌گردد. استریمی که به اشتراک می‌گذارید متوقف می‌شود تا بینندگان تماس را نبینند. هر چه خودتان بی‌صدا کرده بودید، بی‌صدا می‌ماند.</string>
+    <string name="general_call_mute_desc">هنگام زنگ خوردن یا جریان تماس تلفنی، میکروفون و صدا خاموش می‌شوند و بعد از آن برمی‌گردند. استریمی که به اشتراک می‌گذارید متوقف می‌شود.</string>
     <string name="general_updates">بررسی به‌روزرسانی</string>
     <string name="general_updates_desc">PocketTS روزی یک بار از GitHub می‌پرسد که آیا نسخه جدیدتری آمده است، و در صفحه اتصال خبر می‌دهد. هیچ اطلاعاتی درباره شما فرستاده نمی‌شود.</string>
     <string name="general_screen_on">روشن ماندن صفحه</string>
@@ -255,7 +255,7 @@
     <string name="playback_sound_volume">بلندی صداها</string>
     <string name="playback_play_sound">پخش یک صدا</string>
     <string name="sound_pack_title">بستهٔ صدا</string>
-    <string name="sound_pack_desc">صداهای خودتان به جای صداهای پیش‌فرض: پوشهٔ یک بستهٔ صدا، یا فایل .zip آن. بسته‌های TeamSpeak 3 (با settings.ini) و بسته‌های TeamSpeak 5 و 6 (فایل‌هایی به نام رویدادها، مثل connected.wav) هر دو کار می‌کنند. رویدادی که صدا ندارد بی‌صدا می‌ماند. فایل‌ها روی همین گوشی می‌مانند.</string>
+    <string name="sound_pack_desc">صداهای خودتان به جای صداهای پیش‌فرض: بستهٔ صدای TeamSpeak 3، 5 یا 6، به‌صورت پوشه یا .zip. فایل‌ها در همین گوشی می‌مانند.</string>
     <string name="sound_pack_tones">صداهای پیش‌فرض</string>
     <string name="sound_pack_events">%1$d رویداد از %2$d صدا دارند</string>
     <string name="sound_pack_import">وارد کردن</string>
@@ -342,7 +342,6 @@
     <string name="play_call_speakers">بلندگوهای بلوتوثی بدون میکروفون استفاده نمی‌شوند</string>
     <string name="play_ear_screen">کنار گوش، صفحه خاموش می‌شود</string>
     <string name="play_ear_quieter">آرام‌تر، چون برای کنار گوش است</string>
-    <string name="capture_echo_follows">حذف اکو وقتی روشن است که صداها به‌صورت تماس تلفنی پخش شوند (پخش › پخش صداها به‌صورت).</string>
     <string name="a11y_pro">مزیت: %1$s</string>
     <string name="a11y_con">عیب: %1$s</string>
     <string name="audio_in_use">صدای در حال استفاده</string>
@@ -372,9 +371,8 @@
     <string name="capture_vad">فعال‌سازی با صدا</string>
     <string name="capture_ptt">فشار برای صحبت</string>
     <string name="capture_continuous">ارسال پیوسته</string>
-    <string name="capture_ptt_desc">هنگام صحبت، دکمه «برای صحبت نگه دارید» را نگه دارید.</string>
     <string name="capture_level">سطح</string>
-    <string name="capture_level_desc">تا وقتی این تنظیمات باز است، نوار صدای میکروفون شما را نشان می‌دهد، حتی وقتی بی‌صداست. صحبت مثل همیشه ادامه دارد.</string>
+    <string name="capture_level_desc">میکروفون شما، حتی وقتی بی‌صداست.</string>
     <string name="capture_vad_level">سطح فعال‌سازی با صدا</string>
     <string name="capture_vad_level_desc">برای جلوگیری از نویز پس‌زمینه، آن را بالا ببرید. اگر صدایتان قطع می‌شود، پایین بیاورید.</string>
     <string name="capture_vad_delay">تأخیر پیش از غیرفعال شدن</string>
@@ -385,7 +383,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">تصویر پس‌زمینه</string>
-    <string name="background_desc">تصویری از گوشی شما در پس همه صفحه‌ها. کادرها کمی آن را نشان می‌دهند و تصویر تیره می‌شود تا متن خوانا بماند. در همین گوشی می‌ماند.</string>
+    <string name="background_desc">تصویری از گوشی شما در پس صفحه‌ها. در همین گوشی می‌ماند.</string>
     <string name="background_choose">انتخاب تصویر</string>
     <string name="background_failed">این تصویر استفاده نشد.</string>
     <string name="background_show">دیده شدن تصویر از پشت</string>
@@ -413,7 +411,13 @@
     <string name="ui_language">زبان</string>
     <string name="ui_language_apply">اعمال</string>
     <string name="ui_language_phone">زبان گوشی</string>
-    <string name="ui_admin_desc">منوی هر فرد گزینه‌های انتقال او به کانال دیگر، اخراج از کانال یا سرور و بن کردن را هم دارد. سرور تصمیم می‌گیرد که اجازه دارید یا نه: بدون مجوز، درخواست را رد می‌کند.</string>
+    <string name="ui_admin_desc">انتقال، اخراج و بن کردن در منوی هر فرد. سرور تصمیم می‌گیرد که اجازه دارید یا نه.</string>
+    <string name="settings_section_talking">صحبت</string>
+    <string name="settings_section_phone">گوشی</string>
+    <string name="settings_section_updates">به‌روزرسانی‌ها</string>
+    <string name="settings_section_voices">صداها</string>
+    <string name="settings_section_look">ظاهر</string>
+    <string name="settings_section_admin">مدیریت</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">اتصال ویدیو</string>

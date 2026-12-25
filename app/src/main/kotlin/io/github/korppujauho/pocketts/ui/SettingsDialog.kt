@@ -4,6 +4,22 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.AdminPanelSettings
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.RecordVoiceOver
+import androidx.compose.material.icons.rounded.Router
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.filled.Close
@@ -13,6 +29,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.material.icons.outlined.Info
@@ -366,8 +383,7 @@ private fun TabContents(
         }
         1 -> Playback(v, voice, actions, onChange)
         2 -> Capture(v, actions, onChange)
-        3 -> {
-            Ui(v, actions, onChange)
+        3 -> Ui(v, actions, onChange) {
             Language(language, applied = savedLanguage, onChange = onLanguage) {
                 onDismiss()
                 // The screen is made again in the new language
@@ -387,6 +403,97 @@ private const val SAVE_AFTER_MS = 400L
 /** The relay server's fields while they're being typed in. */
 private data class Relay(val url: String, val user: String, val password: String) {
     fun into(v: VoiceSettings) = v.copy(turnUrl = url, turnUser = user, turnPassword = password)
+}
+
+/** A section's rows, each a part of its box with a line between them; a row left out (a condition) leaves no line. */
+private class SectionRows {
+    val rows = ArrayList<@Composable () -> Unit>()
+
+    fun row(content: @Composable () -> Unit) {
+        rows += content
+    }
+}
+
+/**
+ * A section of a tab: its icon and name in the accent colour, what it's about behind an ⓘ ([info]), something at the
+ * heading's end ([trailing], such as a switch for the whole section), and its rows in one box. Search finds it by
+ * its name.
+ */
+@Composable
+private fun Section(
+    title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, info: String? = null,
+    trailing: (@Composable () -> Unit)? = null, build: SectionRows.() -> Unit,
+) {
+    val rows = SectionRows().apply(build).rows
+    var about by rememberSaveable(title) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().settingTarget(title), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 32.dp).padding(start = 4.dp).semantics { heading() },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.material3.Icon(icon, contentDescription = null, tint = Ts.accent, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                title, color = Ts.accent, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+            if (info != null) InfoButton(title, about) { about = !about }
+            Spacer(Modifier.weight(1f))
+            trailing?.invoke()
+        }
+        if (info != null && about) Box(Modifier.padding(horizontal = 4.dp)) { Desc(info) }
+        if (rows.isNotEmpty()) Column(
+            Modifier.fillMaxWidth().clip(TsShape.corner(14.dp)).background(Pop.field).border(1.dp, Ts.groupBorder, TsShape.corner(14.dp)),
+        ) {
+            rows.forEachIndexed { i, content ->
+                if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.line))
+                Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    content()
+                }
+            }
+        }
+    }
+}
+
+/** A switch in the settings' colours. */
+@Composable
+private fun TsSwitch(checked: Boolean, enabled: Boolean = true, onChange: ((Boolean) -> Unit)? = null) {
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
+        androidx.compose.material3.Switch(
+            checked, onChange, enabled = enabled,
+            colors = androidx.compose.material3.SwitchDefaults.colors(
+                checkedThumbColor = Color.White, checkedTrackColor = Ts.accent, checkedBorderColor = Ts.accent,
+                uncheckedThumbColor = Ts.muted, uncheckedTrackColor = Ts.card, uncheckedBorderColor = Ts.line,
+            ),
+        )
+    }
+}
+
+/**
+ * A setting that's on or off: its name (and ⓘ, [info]) and a switch at the row's end; a tap anywhere on the row
+ * switches it. [note] is always in view under it.
+ */
+@Composable
+private fun Toggle(
+    text: String, checked: Boolean, enabled: Boolean = true, info: String? = null, note: String? = null, onChange: (Boolean) -> Unit,
+) {
+    var about by rememberSaveable(text) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().settingTarget(text), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 36.dp)
+                .toggleable(checked, enabled = enabled, role = androidx.compose.ui.semantics.Role.Switch) { onChange(it) },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text(text, color = if (enabled) Ts.text else Ts.muted, fontSize = 14.5.sp, modifier = Modifier.weight(1f, fill = false))
+                if (info != null) InfoButton(text, about) { about = !about }
+            }
+            Spacer(Modifier.width(10.dp))
+            TsSwitch(checked, enabled)
+        }
+        if (info != null && about) Desc(info)
+        if (note != null) Desc(note)
+    }
 }
 
 /**
@@ -479,28 +586,29 @@ private fun TalkButtonRow(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     var about by rememberSaveable(title) { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
     val toggle = { on: Boolean -> if (on && v.talkKey == 0) picking = true else onChange(v.copy(talkKeyOn = on)) }
-    Row(Modifier.settingTarget(title), verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.fillMaxWidth().settingTarget(title), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(
-            Modifier.weight(1f).clickable { toggle(!v.talkKeyOn) }.padding(vertical = 4.dp),
+            Modifier.fillMaxWidth().heightIn(min = 36.dp)
+                .toggleable(v.talkKeyOn, role = androidx.compose.ui.semantics.Role.Switch) { toggle(it) },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
-                Checkbox(v.talkKeyOn, toggle, colors = CheckboxDefaults.colors(checkedColor = Ts.accent, uncheckedColor = Ts.muted))
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text(title, color = Ts.text, fontSize = 14.5.sp, modifier = Modifier.weight(1f, fill = false))
+                InfoButton(title, about) { about = !about }
             }
-            Text(title, color = Ts.text, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(start = 10.dp))
+            Text(
+                talkButtonName(v.talkKey), color = if (v.talkKeyOn && v.talkKey != 0) Ts.bright else Ts.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp).clip(TsShape.pill).background(Pop.field)
+                    .border(1.dp, Ts.groupBorder, TsShape.pill).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+            )
+            TsSwitch(v.talkKeyOn)
         }
-        Text(
-            talkButtonName(v.talkKey), color = if (v.talkKeyOn && v.talkKey != 0) Ts.bright else Ts.muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
-            maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 8.dp).clip(TsShape.pill).background(Pop.field)
-                .border(1.dp, Ts.groupBorder, TsShape.pill).clickable(role = androidx.compose.ui.semantics.Role.Button) { picking = true }
-                .padding(horizontal = 12.dp, vertical = 6.dp),
-        )
-        InfoButton(title, about) { about = !about }
+        if (about) Desc(stringResource(R.string.talk_button_desc))
+        // A radio's PTT key: its broadcasts talk too ([io.github.korppujauho.pocketts.PttBroadcasts]), so say so in view
+        if (v.talkKeyOn && v.talkKey == io.github.korppujauho.pocketts.TalkKey.PTT) Desc(stringResource(R.string.talk_button_radio))
     }
-    if (about) Desc(stringResource(R.string.talk_button_desc))
-    // A radio's PTT key: its broadcasts talk too ([io.github.korppujauho.pocketts.PttBroadcasts]), so say so in view
-    if (v.talkKeyOn && v.talkKey == io.github.korppujauho.pocketts.TalkKey.PTT) Desc(stringResource(R.string.talk_button_radio))
     if (picking) TalkButtonPicker(
         v.talkKey,
         // A button chosen turns it on; cleared, it goes off
@@ -590,17 +698,19 @@ private fun ProfilePicture(self: SelfInfo, actions: SettingsActions) {
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
     ) { uri -> if (uri != null) actions.setAvatar(uri) }
-    Group(stringResource(R.string.avatar_title), info = stringResource(R.string.avatar_desc)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            PersonAvatar(self.person, self.server, 88)
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SecondaryButton(stringResource(R.string.avatar_change)) {
-                    pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+    Section(stringResource(R.string.avatar_title), Icons.Rounded.AccountCircle) {
+        row {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                PersonAvatar(self.person, self.server, 72)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SecondaryButton(stringResource(R.string.avatar_change)) {
+                        pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    }
+                    if (self.person?.avatar?.isNotEmpty() == true) SecondaryButton(stringResource(R.string.remove)) { actions.removeAvatar() }
                 }
-                if (self.person?.avatar?.isNotEmpty() == true) SecondaryButton(stringResource(R.string.remove)) { actions.removeAvatar() }
             }
+            self.avatarStatus?.let { Desc(it) }
         }
-        self.avatarStatus?.let { Desc(it) }
     }
 }
 
@@ -637,12 +747,15 @@ private fun Identities(actions: SettingsActions) {
 @Composable
 private fun ChannelPasswordsGroup(actions: SettingsActions) {
     var forgotten by remember { mutableStateOf(false) }
-    Group(stringResource(R.string.passwords_title), note = stringResource(R.string.passwords_desc)) {
-        SecondaryButton(stringResource(R.string.passwords_forget)) {
-            actions.forgetChannelPasswords()
-            forgotten = true
+    Section(stringResource(R.string.passwords_title), Icons.Rounded.Key) {
+        row {
+            Desc(stringResource(R.string.passwords_desc))
+            SecondaryButton(stringResource(R.string.passwords_forget)) {
+                actions.forgetChannelPasswords()
+                forgotten = true
+            }
+            if (forgotten) Desc(stringResource(R.string.passwords_forgotten))
         }
-        if (forgotten) Desc(stringResource(R.string.passwords_forgotten))
     }
 }
 
@@ -651,16 +764,18 @@ private fun ChatHistory(actions: SettingsActions) {
     var asking by remember { mutableStateOf(false) }
     var cleared by remember { mutableStateOf(false) }
     val rules = io.github.korppujauho.pocketts.proto.ChatHistory
-    Group(
-        stringResource(R.string.history_title),
-        note = stringResource(
+    Section(
+        stringResource(R.string.history_title), Icons.Rounded.History,
+        info = stringResource(
             R.string.history_desc,
             androidx.compose.ui.res.pluralStringResource(R.plurals.history_days, rules.DAYS, rules.DAYS),
             androidx.compose.ui.res.pluralStringResource(R.plurals.history_lines, rules.LINES, rules.LINES),
         ),
     ) {
-        SecondaryButton(stringResource(R.string.history_clear)) { asking = true }
-        if (cleared) Desc(stringResource(R.string.history_cleared))
+        row {
+            SecondaryButton(stringResource(R.string.history_clear)) { asking = true }
+            if (cleared) Desc(stringResource(R.string.history_cleared))
+        }
     }
     if (asking) {
         TsDialog(
@@ -681,29 +796,39 @@ private fun ChatHistory(actions: SettingsActions) {
 
 @Composable
 private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
-    Group {
-        Check(stringResource(R.string.general_floating_ptt), v.floatingPtt, info = stringResource(R.string.general_floating_ptt_desc)) { onChange(v.copy(floatingPtt = it)) }
+    Section(stringResource(R.string.settings_section_talking), Icons.Rounded.RecordVoiceOver) {
+        row {
+            Toggle(stringResource(R.string.general_floating_ptt), v.floatingPtt) { onChange(v.copy(floatingPtt = it)) }
+        }
+        row {
+            Toggle(stringResource(R.string.general_overlay_ptt), v.overlayPtt) { onChange(v.copy(overlayPtt = it)) }
+        }
+        row { TalkButtonRow(v, onChange) }
+        row {
+            Toggle(stringResource(R.string.general_headset_ptt), v.headsetPtt, info = stringResource(R.string.general_headset_ptt_desc)) { onChange(v.copy(headsetPtt = it)) }
+        }
     }
-    Group {
-        Check(stringResource(R.string.general_overlay_ptt), v.overlayPtt, info = stringResource(R.string.general_overlay_ptt_desc)) { onChange(v.copy(overlayPtt = it)) }
+    Section(stringResource(R.string.settings_section_phone), Icons.Rounded.PhoneAndroid) {
+        row {
+            Toggle(stringResource(R.string.general_call_mute), v.muteOnCalls) { onChange(v.copy(muteOnCalls = it)) }
+        }
+        row { Toggle(stringResource(R.string.general_screen_on), v.keepScreenOn) { onChange(v.copy(keepScreenOn = it)) } }
     }
-    Group {
-        TalkButtonRow(v, onChange)
+    Section(stringResource(R.string.view_channels), Icons.Rounded.AccountTree) {
+        row {
+            Toggle(stringResource(R.string.general_spacers), v.joinSpacers, info = stringResource(R.string.general_spacers_desc)) { onChange(v.copy(joinSpacers = it)) }
+        }
     }
-    Group {
-        Check(stringResource(R.string.general_headset_ptt), v.headsetPtt, info = stringResource(R.string.general_headset_ptt_desc)) { onChange(v.copy(headsetPtt = it)) }
+    if (io.github.korppujauho.pocketts.UpdateCheck.enabled) Section(stringResource(R.string.settings_section_updates), Icons.Rounded.SystemUpdate) {
+        row {
+            Toggle(stringResource(R.string.general_updates), v.checkUpdates, info = stringResource(R.string.general_updates_desc)) { onChange(v.copy(checkUpdates = it)) }
+        }
     }
-    Group {
-        Check(stringResource(R.string.general_call_mute), v.muteOnCalls, info = stringResource(R.string.general_call_mute_desc)) { onChange(v.copy(muteOnCalls = it)) }
-    }
-    if (io.github.korppujauho.pocketts.UpdateCheck.enabled) Group {
-        Check(stringResource(R.string.general_updates), v.checkUpdates, info = stringResource(R.string.general_updates_desc)) { onChange(v.copy(checkUpdates = it)) }
-    }
-    Group {
-        Check(stringResource(R.string.general_screen_on), v.keepScreenOn, info = stringResource(R.string.general_screen_on_desc)) { onChange(v.copy(keepScreenOn = it)) }
-    }
-    Group {
-        Check(stringResource(R.string.general_spacers), v.joinSpacers, info = stringResource(R.string.general_spacers_desc)) { onChange(v.copy(joinSpacers = it)) }
+    // Here rather than with the looks: it changes what a person's menu offers, and server admins look for it here
+    Section(stringResource(R.string.settings_section_admin), Icons.Rounded.AdminPanelSettings) {
+        row {
+            Toggle(stringResource(R.string.ui_admin), v.adminTools, info = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
+        }
     }
 }
 
@@ -772,23 +897,29 @@ private fun Background(v: VoiceSettings, actions: SettingsActions, onChange: (Vo
     }
 }
 
-/** How the app looks and what it offers. */
+/** How the app looks. */
 @Composable
-private fun Ui(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
-    ThemeChoice(v, onChange)
-    SizeChoice(v, onChange)
-    Background(v, actions, onChange)
-    Group {
-        Check(stringResource(R.string.ui_admin), v.adminTools, note = stringResource(R.string.ui_admin_desc)) { onChange(v.copy(adminTools = it)) }
+private fun Ui(
+    v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit, language: @Composable () -> Unit,
+) {
+    Section(stringResource(R.string.settings_section_look), Icons.Rounded.Palette) {
+        row { ThemeChoice(v, onChange) }
+        row { SizeChoice(v, onChange) }
+        row { Background(v, actions, onChange) }
     }
-    Group(stringResource(R.string.ui_buttons), note = stringResource(R.string.ui_buttons_desc)) {
-        for ((place, name) in listOf(
-            VoiceSettings.Buttons.UNDER_HEADER to R.string.ui_buttons_under_header,
-            VoiceSettings.Buttons.BOTTOM to R.string.ui_buttons_bottom,
-            VoiceSettings.Buttons.HEADER to R.string.ui_buttons_header,
-        )) {
-            Radio(stringResource(name), v.buttons == place) { onChange(v.copy(buttons = place)) }
+    Section(stringResource(R.string.ui_buttons), Icons.Rounded.Dashboard) {
+        row {
+            for ((place, name) in listOf(
+                VoiceSettings.Buttons.UNDER_HEADER to R.string.ui_buttons_under_header,
+                VoiceSettings.Buttons.BOTTOM to R.string.ui_buttons_bottom,
+                VoiceSettings.Buttons.HEADER to R.string.ui_buttons_header,
+            )) {
+                Radio(stringResource(name), v.buttons == place) { onChange(v.copy(buttons = place)) }
+            }
         }
+    }
+    Section(stringResource(R.string.ui_language), Icons.Rounded.Language) {
+        row { language() }
     }
 }
 
@@ -839,7 +970,7 @@ private fun PictureShows(v: VoiceSettings, picture: androidx.compose.ui.graphics
  */
 @Composable
 private fun ThemeChoice(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
-    Group(stringResource(R.string.ui_theme), info = stringResource(R.string.ui_theme_desc)) {
+    Group(stringResource(R.string.ui_theme)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             for ((id, name) in listOf(
                 TsColors.THEME_DARK to R.string.ui_theme_dark,
@@ -914,7 +1045,7 @@ private fun ThemeSample(c: TsColors, modifier: Modifier) {
 @Composable
 private fun SizeChoice(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     val steps = VoiceSettings.UI_SCALES
-    Group(stringResource(R.string.ui_size), "${v.uiScale}%", info = stringResource(R.string.ui_size_desc)) {
+    Group(stringResource(R.string.ui_size), "${v.uiScale}%") {
         TsSlider(v.uiScale.toFloat(), steps.first.toFloat()..steps.last.toFloat(), (steps.last - steps.first) / steps.step - 1) {
             onChange(v.copy(uiScale = (it / steps.step).roundToInt() * steps.step))
         }
@@ -931,7 +1062,8 @@ private fun Language(tag: String, applied: String, onChange: (String) -> Unit, o
     val choices = listOf("" to stringResource(R.string.ui_language_phone)) + io.github.korppujauho.pocketts.AppLanguage.choices
     val chosen = choices.firstOrNull { it.first == tag }?.second ?: choices.first().second
     var open by remember { mutableStateOf(false) }
-    Group(stringResource(R.string.ui_language)) {
+    // Its section is named Language: no name of its own here
+    Group {
         Box {
             Row(
                 Modifier.fillMaxWidth().clip(TsShape.corner(12.dp)).background(Ts.card)
@@ -975,11 +1107,13 @@ private fun Advanced(
 ) {
     var asking by remember { mutableStateOf(false) }
     val left = Modifier.onFocusChanged { if (!it.isFocused) onRelayDone() }
-    Group(stringResource(R.string.relay_title), info = stringResource(R.string.relay_desc)) {
-        TsField(relay.url, { onRelay(relay.copy(url = it)) }, stringResource(R.string.relay_address), left, placeholder = "turn:relay.example.com:3478")
-        TsField(relay.user, { onRelay(relay.copy(user = it)) }, stringResource(R.string.relay_user), left)
-        TsField(relay.password, { onRelay(relay.copy(password = it)) }, stringResource(R.string.relay_password), left, password = true)
-        Check(stringResource(R.string.relay_only), v.relayOnly) { onChange(v.copy(relayOnly = it)) }
+    Section(stringResource(R.string.relay_title), Icons.Rounded.Router, info = stringResource(R.string.relay_desc)) {
+        row {
+            TsField(relay.url, { onRelay(relay.copy(url = it)) }, stringResource(R.string.relay_address), left, placeholder = "turn:relay.example.com:3478")
+            TsField(relay.user, { onRelay(relay.copy(user = it)) }, stringResource(R.string.relay_user), left)
+            TsField(relay.password, { onRelay(relay.copy(password = it)) }, stringResource(R.string.relay_password), left, password = true)
+        }
+        row { Toggle(stringResource(R.string.relay_only), v.relayOnly) { onChange(v.copy(relayOnly = it)) } }
     }
     if (asking) {
         TsDialog(
@@ -996,12 +1130,10 @@ private fun Advanced(
             Desc(stringResource(R.string.debug_log_off_desc))
         }
     }
-    Group {
-        Desc(stringResource(R.string.advanced_file_port))
-    }
+    Box(Modifier.padding(horizontal = 4.dp)) { Desc(stringResource(R.string.advanced_file_port)) }
     // For bug reports: kept on the phone, without names or addresses (see AppLog); the app never sends it
-    Group(stringResource(R.string.debug_log_title)) {
-        Check(stringResource(R.string.debug_log), v.debugLog, info = stringResource(R.string.debug_log_desc)) {
+    Section(stringResource(R.string.debug_log_title), Icons.Rounded.BugReport) { row {
+        Toggle(stringResource(R.string.debug_log), v.debugLog, info = stringResource(R.string.debug_log_desc)) {
             if (it) onChange(v.copy(debugLog = true)) else asking = true
         }
         if (v.debugLog) {
@@ -1030,7 +1162,7 @@ private fun Advanced(
                 }
             }
         }
-    }
+    } }
 }
 
 /** A two-way choice in one row, as the server screen's Channels/Chat switch. */
@@ -1062,20 +1194,22 @@ internal fun Segmented(options: List<String>, selected: Int, oneLine: Boolean = 
 
 @Composable
 private fun Playback(v: VoiceSettings, saved: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
-    PlayAs(v, onChange)
-    AudioInUseGroup(v, saved, actions)
-    Group {
-        Check(stringResource(R.string.playback_headset), v.useHeadset, info = stringResource(R.string.playback_headset_desc)) { onChange(v.copy(useHeadset = it)) }
-    }
-    Group(
-        stringResource(R.string.playback_voice_volume), "${if (v.voiceVolumeDb > 0) "+" else ""}${v.voiceVolumeDb} dB",
-        info = stringResource(if (v.callAudio) R.string.playback_call_volume else R.string.playback_media_volume),
-    ) {
-        TsSlider(v.voiceVolumeDb.toFloat(), -20f..12f, 31) { onChange(v.copy(voiceVolumeDb = it.roundToInt())) }
-        RangeEnds(stringResource(R.string.quiet), stringResource(R.string.loud))
-    }
-    Group {
-        SecondaryButton(stringResource(R.string.playback_test_sound)) { actions.playTestSound() }
+    Section(stringResource(R.string.settings_section_voices), Icons.AutoMirrored.Rounded.VolumeUp) {
+        row { PlayAs(v, onChange) }
+        row { AudioInUseGroup(v, saved, actions) }
+        row {
+            Toggle(stringResource(R.string.playback_headset), v.useHeadset, info = stringResource(R.string.playback_headset_desc)) { onChange(v.copy(useHeadset = it)) }
+        }
+        row {
+            Group(
+                stringResource(R.string.playback_voice_volume), "${if (v.voiceVolumeDb > 0) "+" else ""}${v.voiceVolumeDb} dB",
+                info = stringResource(if (v.callAudio) R.string.playback_call_volume else R.string.playback_media_volume),
+            ) {
+                TsSlider(v.voiceVolumeDb.toFloat(), -20f..12f, 31) { onChange(v.copy(voiceVolumeDb = it.roundToInt())) }
+                RangeEnds(stringResource(R.string.quiet), stringResource(R.string.loud))
+            }
+            SecondaryButton(stringResource(R.string.playback_test_sound)) { actions.playTestSound() }
+        }
     }
     SoundNotifications(v, actions, onChange)
 }
@@ -1087,31 +1221,29 @@ private fun Playback(v: VoiceSettings, saved: VoiceSettings, actions: SettingsAc
 @Composable
 private fun SoundNotifications(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
     val title = stringResource(R.string.sound_notifications)
-    var about by rememberSaveable { mutableStateOf(false) }
-    Column(Modifier.settingTarget(title), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.card))
-        Row(
-            Modifier.fillMaxWidth().padding(top = 6.dp)
-                .toggleable(v.uiSounds, role = androidx.compose.ui.semantics.Role.Checkbox) { onChange(v.copy(uiSounds = it)) },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(title, color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-            InfoButton(title, about) { about = !about }
-            Spacer(Modifier.weight(1f))
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.material3.LocalMinimumInteractiveComponentSize provides 0.dp) {
-                Checkbox(v.uiSounds, null, colors = CheckboxDefaults.colors(checkedColor = Ts.accent, uncheckedColor = Ts.muted))
+    var pack by remember { mutableStateOf(actions.soundPack()) }
+    // On or off as a whole: the switch is in the section's heading, and the rest shows only while it's on
+    Section(
+        title, Icons.Rounded.NotificationsActive,
+        trailing = {
+            Box(
+                Modifier.toggleable(v.uiSounds, role = androidx.compose.ui.semantics.Role.Switch) { onChange(v.copy(uiSounds = it)) }
+                    // Its end lined up with the switches in the boxes under it
+                    .semantics { contentDescription = title }.padding(start = 4.dp, top = 4.dp, bottom = 4.dp, end = 15.dp),
+            ) { TsSwitch(v.uiSounds) }
+        },
+    ) {
+        if (v.uiSounds) {
+            row { SoundPackGroup(v, pack, { pack = it }, actions, onChange) }
+            row {
+                Group(stringResource(R.string.playback_sound_volume), "${(v.uiSoundVolume * 100).roundToInt()}%") {
+                    TsSlider(v.uiSoundVolume, 0f..1f, 19) { onChange(v.copy(uiSoundVolume = (it * 20).roundToInt() / 20f)) }
+                    SecondaryButton(stringResource(R.string.playback_play_sound)) { UiSounds.listen(Cue.MESSAGE_IN, v) }
+                }
             }
         }
-        if (about) Desc(stringResource(R.string.playback_event_sounds_desc))
     }
-    if (!v.uiSounds) return
-    var pack by remember { mutableStateOf(actions.soundPack()) }
-    SoundPackGroup(v, pack, { pack = it }, actions, onChange)
-    Group(stringResource(R.string.playback_sound_volume), "${(v.uiSoundVolume * 100).roundToInt()}%") {
-        TsSlider(v.uiSoundVolume, 0f..1f, 19) { onChange(v.copy(uiSoundVolume = (it * 20).roundToInt() / 20f)) }
-        SecondaryButton(stringResource(R.string.playback_play_sound)) { UiSounds.listen(Cue.MESSAGE_IN, v) }
-    }
-    EventSounds(v, pack, onChange)
+    if (v.uiSounds) EventSounds(v, pack, onChange)
 }
 
 /** The events by kind, in the order they're shown (every [Cue] once). */
@@ -1520,40 +1652,52 @@ private fun deviceName(d: io.github.korppujauho.pocketts.AudioInUse.Device): Str
 
 @Composable
 private fun Capture(v: VoiceSettings, actions: SettingsActions, onChange: (VoiceSettings) -> Unit) {
-    Group(stringResource(R.string.capture_mic_volume), "${(v.micVolume * 100).roundToInt()}%") {
-        TsSlider(v.micVolume, 0f..3f, 29) { onChange(v.copy(micVolume = (it * 10).roundToInt() / 10f)) }
-    }
-    Group(stringResource(R.string.capture_activation)) {
-        Radio(stringResource(R.string.capture_vad), v.activation == Activation.VAD) { onChange(v.copy(activation = Activation.VAD)) }
-        Radio(stringResource(R.string.capture_ptt), v.activation == Activation.PTT) { onChange(v.copy(activation = Activation.PTT)) }
-        Radio(stringResource(R.string.capture_continuous), v.activation == Activation.CONTINUOUS) { onChange(v.copy(activation = Activation.CONTINUOUS)) }
-    }
-    if (v.activation == Activation.PTT) Desc(stringResource(R.string.capture_ptt_desc))
-    Group(stringResource(R.string.capture_level)) {
-        LevelMeter(actions, if (v.activation == Activation.VAD) v.vadThreshold else null)
-        Desc(stringResource(R.string.capture_level_desc))
-    }
-    if (v.activation == Activation.VAD) {
-        Group(stringResource(R.string.capture_vad_level), "%.1f%%".format(v.vadThreshold * 100), info = stringResource(R.string.capture_vad_level_desc)) {
-            TsSlider(v.vadThreshold, 0f..0.1f, 99) { onChange(v.copy(vadThreshold = (it * 1000).roundToInt() / 1000f)) }
+    Section(stringResource(R.string.audio_microphone), Icons.Rounded.Mic) {
+        row {
+            Group(stringResource(R.string.capture_mic_volume), "${(v.micVolume * 100).roundToInt()}%") {
+                TsSlider(v.micVolume, 0f..3f, 29) { onChange(v.copy(micVolume = (it * 10).roundToInt() / 10f)) }
+            }
         }
-        Group(stringResource(R.string.capture_vad_delay), "%.1f s".format(v.vadTailMs / 1000f)) {
-            TsSlider(v.vadTailMs / 1000f, 0.1f..2f, 18) { onChange(v.copy(vadTailMs = (it * 10).roundToInt() * 100)) }
+        row {
+            Group(stringResource(R.string.capture_activation)) {
+                Radio(stringResource(R.string.capture_vad), v.activation == Activation.VAD) { onChange(v.copy(activation = Activation.VAD)) }
+                Radio(stringResource(R.string.capture_ptt), v.activation == Activation.PTT) { onChange(v.copy(activation = Activation.PTT)) }
+                Radio(stringResource(R.string.capture_continuous), v.activation == Activation.CONTINUOUS) { onChange(v.copy(activation = Activation.CONTINUOUS)) }
+            }
+        }
+        // Next to the level it's set by
+        row {
+            Group(stringResource(R.string.capture_level)) {
+                LevelMeter(actions, if (v.activation == Activation.VAD) v.vadThreshold else null)
+                Desc(stringResource(R.string.capture_level_desc))
+            }
+        }
+        if (v.activation == Activation.VAD) {
+            row {
+                Group(stringResource(R.string.capture_vad_level), "%.1f%%".format(v.vadThreshold * 100), info = stringResource(R.string.capture_vad_level_desc)) {
+                    TsSlider(v.vadThreshold, 0f..0.1f, 99) { onChange(v.copy(vadThreshold = (it * 1000).roundToInt() / 1000f)) }
+                }
+            }
+            row {
+                Group(stringResource(R.string.capture_vad_delay), "%.1f s".format(v.vadTailMs / 1000f)) {
+                    TsSlider(v.vadTailMs / 1000f, 0.1f..2f, 18) { onChange(v.copy(vadTailMs = (it * 10).roundToInt() * 100)) }
+                }
+            }
         }
     }
-    Group(stringResource(R.string.capture_processing)) {
-        Check(stringResource(R.string.capture_noise), v.noiseSuppression) { onChange(v.copy(noiseSuppression = it)) }
-        Check(stringResource(R.string.capture_ai_noise), v.aiNoiseRemoval, info = stringResource(R.string.capture_ai_noise_desc)) { onChange(v.copy(aiNoiseRemoval = it)) }
-        // RNNoise's license (BSD: its notice goes with the app)
-        var license by remember { mutableStateOf(false) }
-        Text(
-            stringResource(R.string.capture_ai_noise_license), color = Ts.accent, fontSize = 12.5.sp,
-            modifier = Modifier.clickable { license = true }.padding(vertical = 2.dp),
-        )
-        if (license) LicenseDialog("licenses/rnnoise.txt", "RNNoise") { license = false }
-        // Set by how voices play (Playback): on with a phone call
-        Desc(stringResource(R.string.capture_echo_follows))
-        Check(stringResource(R.string.capture_agc), v.autoGainControl) { onChange(v.copy(autoGainControl = it)) }
+    Section(stringResource(R.string.capture_processing), Icons.Rounded.Tune) {
+        row { Toggle(stringResource(R.string.capture_noise), v.noiseSuppression) { onChange(v.copy(noiseSuppression = it)) } }
+        row {
+            Toggle(stringResource(R.string.capture_ai_noise), v.aiNoiseRemoval, info = stringResource(R.string.capture_ai_noise_desc)) { onChange(v.copy(aiNoiseRemoval = it)) }
+            // RNNoise's license (BSD: its notice goes with the app)
+            var license by remember { mutableStateOf(false) }
+            Text(
+                stringResource(R.string.capture_ai_noise_license), color = Ts.accent, fontSize = 12.5.sp,
+                modifier = Modifier.clickable { license = true }.padding(vertical = 2.dp),
+            )
+            if (license) LicenseDialog("licenses/rnnoise.txt", "RNNoise") { license = false }
+        }
+        row { Toggle(stringResource(R.string.capture_agc), v.autoGainControl) { onChange(v.copy(autoGainControl = it)) } }
     }
 }
 

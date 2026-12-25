@@ -205,13 +205,13 @@
     <string name="avatar_change">Değiştir</string>
     <string name="avatar_desc">Bu sunucudaki diğer kişiler görür. 320 × 320 boyutuna sığacak şekilde hazırlanır.</string>
     <string name="general_floating_ptt">Kayan bas-konuş düğmesi</string>
-    <string name="general_floating_ptt_desc">Bas-konuş modunda PocketTS ekranının altında yuvarlak bir düğme durur, böylece sohbeti kaydırırken de konuşabilirsin. Diğer uygulamaların üzerindeki düğme (aşağıda) ayrı bir ayardır.</string>
-    <string name="general_overlay_ptt">Diğer uygulamaların üzerinde konuşma düğmesi</string>
+    <string name="general_floating_ptt_desc">Bas-konuş modunda PocketTS ekranının altında yuvarlak bir düğme. Diğer uygulamaların üzerindeki düğme bir sonraki ayardır.</string>
+    <string name="general_overlay_ptt">Diğer uygulamaların üzerinde bas-konuş</string>
     <string name="general_overlay_ptt_desc">Bas-konuş modunda, diğer uygulamalara geçtiğinde yuvarlak bir düğme görünür (PocketTS içinde görünmez). Konuşmak için basılı tut, taşımak için sürükle. Android, PocketTS uygulamasının diğer uygulamaların üzerinde görünmesi için bir kez izin ister.</string>
     <string name="general_headset_ptt">Kulaklık düğmesiyle bas-konuş</string>
     <string name="general_headset_ptt_desc">Bas-konuş modunda, konuşmaya başlamak için kulaklığındaki düğmeye bas, durmak için tekrar bas. Ekran kapalıyken de çalışır. Bu ayar açıkken düğme müziği oynatıp duraklatmaz.</string>
     <string name="general_call_mute">Telefon görüşmelerinde sessize al</string>
-    <string name="general_call_mute_desc">Bir telefon araması çaldığında ya da başladığında mikrofonun ve sesin kapanır (izlediğin yayının sesi de), arama bitince yeniden açılır. Paylaştığın yayın duraklar, böylece izleyiciler aramayı görmez. Kendin kapattığın her şey kapalı kalır.</string>
+    <string name="general_call_mute_desc">Telefon çalarken ya da görüşme sürerken mikrofonun ve sesin kapanır, sonra yeniden açılır. Paylaştığın yayın duraklar.</string>
     <string name="general_updates">Güncellemeleri kontrol et</string>
     <string name="general_updates_desc">PocketTS günde bir kez GitHub üzerinden daha yeni bir sürüm çıkıp çıkmadığına bakar ve çıktıysa bağlanma ekranında söyler. Seninle ilgili hiçbir şey gönderilmez.</string>
     <string name="general_screen_on">Ekranı açık tut</string>
@@ -241,7 +241,7 @@
     <string name="playback_sound_volume">Olay sesi düzeyi</string>
     <string name="playback_play_sound">Bir ses çal</string>
     <string name="sound_pack_title">Ses paketi</string>
-    <string name="sound_pack_desc">Tonlar yerine kendi seslerin: bir ses paketinin klasörü ya da onun .zip dosyası. TeamSpeak 3 paketleri (settings.ini ile) ve TeamSpeak 5 ve 6 paketleri (olay adlı dosyalar, ör. connected.wav) çalışır. Sesi olmayan bir olay sessiz kalır. Dosyalar bu telefonda kalır.</string>
+    <string name="sound_pack_desc">Tonlar yerine kendi seslerin: TeamSpeak 3, 5 ya da 6 ses paketi, klasör ya da .zip olarak. Dosyalar bu telefonda kalır.</string>
     <string name="sound_pack_tones">Tonlar</string>
     <string name="sound_pack_events">%2$d olaydan %1$d tanesinin sesi var</string>
     <string name="sound_pack_import">İçe aktar</string>
@@ -328,7 +328,6 @@
     <string name="play_call_speakers">Mikrofonu olmayan Bluetooth hoparlörler kullanılmaz</string>
     <string name="play_ear_screen">Telefon kulağındayken ekran kapanır</string>
     <string name="play_ear_quieter">Kulak için yapıldığından daha kısık</string>
-    <string name="capture_echo_follows">Konuşmalar telefon araması olarak çalınırken yankı engelleme açıktır (Oynatma › Konuşmaların çalınma şekli).</string>
     <string name="a11y_pro">Artı: %1$s</string>
     <string name="a11y_con">Eksi: %1$s</string>
     <string name="audio_in_use">Kullanımdaki ses</string>
@@ -358,9 +357,8 @@
     <string name="capture_vad">Sesle etkinleştirme</string>
     <string name="capture_ptt">Bas-konuş</string>
     <string name="capture_continuous">Sürekli iletim</string>
-    <string name="capture_ptt_desc">Konuşurken \"Konuşmak için basılı tut\" düğmesini basılı tut.</string>
     <string name="capture_level">Seviye</string>
-    <string name="capture_level_desc">Bu ayarlar açıkken çubuk, mikrofonun kapalı olsa bile mikrofonundan geleni gösterir. Konuşma her zamanki gibi sürer.</string>
+    <string name="capture_level_desc">Mikrofonun, kapalıyken bile.</string>
     <string name="capture_vad_level">Sesle etkinleştirme seviyesi</string>
     <string name="capture_vad_level_desc">Arka plan gürültüsünü engellemek için sağa kaydır. Sesin kesiliyorsa sola kaydır.</string>
     <string name="capture_vad_delay">Devre dışı kalmadan önceki gecikme</string>
@@ -371,7 +369,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">Arka plan resmi</string>
-    <string name="background_desc">Ekranların arkasında telefonundan bir resim. Kutular onu biraz gösterir ve yazı okunaklı kalsın diye karartılır. Bu telefonda saklanır.</string>
+    <string name="background_desc">Ekranların arkasında telefonundan bir resim. Bu telefonda saklanır.</string>
     <string name="background_choose">Resim seç</string>
     <string name="background_failed">Resim kullanılamadı.</string>
     <string name="background_show">Resim arkadan görünür</string>
@@ -399,7 +397,13 @@
     <string name="ui_language">Dil</string>
     <string name="ui_language_apply">Uygula</string>
     <string name="ui_language_phone">Telefonun dili</string>
-    <string name="ui_admin_desc">Bir kişinin menüsünde ayrıca onu başka bir kanala taşıma, kanaldan ya da sunucudan atma ve yasaklama seçenekleri de olur. Buna iznin olup olmadığına sunucu karar verir: iznin yoksa reddeder.</string>
+    <string name="ui_admin_desc">Kişinin menüsünde taşıma, atma ve yasaklama. Buna iznin olup olmadığına sunucu karar verir.</string>
+    <string name="settings_section_talking">Konuşma</string>
+    <string name="settings_section_phone">Telefon</string>
+    <string name="settings_section_updates">Güncellemeler</string>
+    <string name="settings_section_voices">Sesler</string>
+    <string name="settings_section_look">Görünüm</string>
+    <string name="settings_section_admin">Yönetim</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">Video bağlantısı</string>

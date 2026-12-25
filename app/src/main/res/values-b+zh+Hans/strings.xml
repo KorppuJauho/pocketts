@@ -204,13 +204,13 @@
     <string name="avatar_change">更换</string>
     <string name="avatar_desc">其他人会在此服务器上看到它。它会被裁剪为 320 × 320。</string>
     <string name="general_floating_ptt">悬浮按键说话按钮</string>
-    <string name="general_floating_ptt_desc">在按键说话模式下，一个圆形按钮会停留在 PocketTS 屏幕底部，让你在滚动聊天时也能说话。显示在其他应用上方的按钮（见下方）是单独的设置。</string>
-    <string name="general_overlay_ptt">在其他应用上方显示说话按钮</string>
+    <string name="general_floating_ptt_desc">在按键说话模式下，PocketTS 屏幕底部的圆形按钮。显示在其他应用上方的按钮是下一项设置。</string>
+    <string name="general_overlay_ptt">在其他应用上方按键说话</string>
     <string name="general_overlay_ptt_desc">在按键说话模式下，当你切换到其他应用时（PocketTS 本身内不显示）会出现一个圆形按钮。按住它说话，拖动它可移动位置。Android 会询问一次是否允许 PocketTS 显示在其他应用上方。</string>
     <string name="general_headset_ptt">耳机按钮用于按键说话</string>
     <string name="general_headset_ptt_desc">在按键说话模式下，按一下耳机上的按钮开始说话，再按一下停止。屏幕关闭时也有效。开启后，该按钮不会播放或暂停音乐。</string>
     <string name="general_call_mute">通话时静音</string>
-    <string name="general_call_mute_desc">来电响铃或通话开始时，麦克风和声音会关闭（包括你正在观看的直播的声音），通话结束后恢复。你共享的直播会暂停，观众看不到来电。你自己静音的仍保持静音。</string>
+    <string name="general_call_mute_desc">来电响铃或通话期间，麦克风和声音会关闭，结束后恢复。你共享的直播会暂停。</string>
     <string name="general_updates">检查更新</string>
     <string name="general_updates_desc">PocketTS 每天会向 GitHub 询问一次是否有新版本，并在连接界面上提示。不会发送任何关于你的信息。</string>
     <string name="general_screen_on">保持屏幕常亮</string>
@@ -238,7 +238,7 @@
     <string name="playback_sound_volume">提示音音量</string>
     <string name="playback_play_sound">播放提示音</string>
     <string name="sound_pack_title">声音包</string>
-    <string name="sound_pack_desc">用你自己的声音替代提示音：声音包的文件夹，或它的 .zip。TeamSpeak 3 声音包（带 settings.ini）和 TeamSpeak 5、6 声音包（文件以事件命名，如 connected.wav）都可以使用。没有声音的事件保持安静。文件只保存在这部手机上。</string>
+    <string name="sound_pack_desc">用你自己的声音替代提示音：TeamSpeak 3、5 或 6 的声音包，文件夹或 .zip 均可。文件只保存在本机。</string>
     <string name="sound_pack_tones">提示音</string>
     <string name="sound_pack_events">%2$d 个事件中有 %1$d 个有声音</string>
     <string name="sound_pack_import">导入</string>
@@ -325,7 +325,6 @@
     <string name="play_call_speakers">不使用没有麦克风的蓝牙音箱</string>
     <string name="play_ear_screen">贴近耳朵时屏幕熄灭</string>
     <string name="play_ear_quieter">声音更小，因为是贴耳使用</string>
-    <string name="capture_echo_follows">语音以通话方式播放时，回声消除开启（播放 › 语音播放方式）。</string>
     <string name="a11y_pro">优点：%1$s</string>
     <string name="a11y_con">缺点：%1$s</string>
     <string name="audio_in_use">当前音频</string>
@@ -355,9 +354,8 @@
     <string name="capture_vad">语音激活</string>
     <string name="capture_ptt">按键说话</string>
     <string name="capture_continuous">持续传输</string>
-    <string name="capture_ptt_desc">说话时按住「按住说话」按钮。</string>
     <string name="capture_level">音量电平</string>
-    <string name="capture_level_desc">打开这些设置时，进度条会显示你的麦克风电平，静音时也会显示。说话照常进行。</string>
+    <string name="capture_level_desc">显示你的麦克风，静音时也会显示。</string>
     <string name="capture_vad_level">语音激活阈值</string>
     <string name="capture_vad_level_desc">向右滑动可屏蔽背景噪音。如果你的声音断断续续，请向左滑动。</string>
     <string name="capture_vad_delay">停用前的延迟</string>
@@ -368,7 +366,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">背景图片</string>
-    <string name="background_desc">用手机里的图片作为界面背景。面板会略微透出它，图片也会压暗，文字仍然清晰可读。图片只保存在本机。</string>
+    <string name="background_desc">用手机里的图片作为界面背景。图片只保存在本机。</string>
     <string name="background_choose">选择图片</string>
     <string name="background_failed">无法使用这张图片。</string>
     <string name="background_show">图片透出程度</string>
@@ -396,7 +394,13 @@
     <string name="ui_language">语言</string>
     <string name="ui_language_apply">应用</string>
     <string name="ui_language_phone">跟随手机语言</string>
-    <string name="ui_admin_desc">用户菜单中还会提供将其移动到其他频道、将其从频道或服务器中踢出以及封禁的功能。由服务器决定你是否有权这样做：没有权限时会被拒绝。</string>
+    <string name="ui_admin_desc">在用户菜单中移动、踢出和封禁。由服务器决定你是否有权这样做。</string>
+    <string name="settings_section_talking">说话</string>
+    <string name="settings_section_phone">手机</string>
+    <string name="settings_section_updates">更新</string>
+    <string name="settings_section_voices">语音</string>
+    <string name="settings_section_look">外观</string>
+    <string name="settings_section_admin">管理</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">视频连接</string>

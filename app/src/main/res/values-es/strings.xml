@@ -206,13 +206,13 @@
     <string name="avatar_change">Cambiar</string>
     <string name="avatar_desc">Los demás la ven en este servidor. Se ajusta a 320 × 320.</string>
     <string name="general_floating_ptt">Botón flotante de pulsar para hablar</string>
-    <string name="general_floating_ptt_desc">En el modo pulsar para hablar, un botón redondo se queda en la parte inferior de la pantalla de PocketTS para que puedas hablar mientras te desplazas por el chat. El botón sobre otras apps (abajo) es un ajuste aparte.</string>
-    <string name="general_overlay_ptt">Botón para hablar sobre otras apps</string>
+    <string name="general_floating_ptt_desc">En el modo pulsar para hablar, un botón redondo en la parte inferior de la pantalla de PocketTS. El botón sobre otras apps es el siguiente ajuste.</string>
+    <string name="general_overlay_ptt">Pulsar para hablar sobre otras apps</string>
     <string name="general_overlay_ptt_desc">En el modo pulsar para hablar, aparece un botón redondo cuando vas a otras apps (no en el propio PocketTS). Mantenlo pulsado para hablar y arrástralo para moverlo. Android pide una vez permiso para mostrar PocketTS sobre otras apps.</string>
     <string name="general_headset_ptt">El botón de los auriculares es pulsar para hablar</string>
     <string name="general_headset_ptt_desc">En el modo pulsar para hablar, pulsa el botón de tus auriculares para empezar a hablar y vuelve a pulsarlo para parar. Funciona también con la pantalla apagada. Mientras está activado, el botón no reproduce ni pausa música.</string>
     <string name="general_call_mute">Silenciar durante las llamadas</string>
-    <string name="general_call_mute_desc">Cuando suena o empieza una llamada, el micrófono y el sonido se apagan (también el sonido de la transmisión que ves), y vuelven al terminar. La transmisión que compartes se pausa para que los espectadores no vean la llamada. Lo que hayas silenciado tú sigue silenciado.</string>
+    <string name="general_call_mute_desc">El micrófono y el sonido se apagan mientras suena o dura una llamada, y vuelven después. La transmisión que compartes se pausa.</string>
     <string name="general_updates">Buscar actualizaciones</string>
     <string name="general_updates_desc">Una vez al día, PocketTS pregunta a GitHub si hay una versión más nueva y lo indica en la pantalla de conexión. No se envía nada sobre ti.</string>
     <string name="general_screen_on">Mantener la pantalla encendida</string>
@@ -244,7 +244,7 @@
     <string name="playback_sound_volume">Volumen de los sonidos</string>
     <string name="playback_play_sound">Reproducir un sonido</string>
     <string name="sound_pack_title">Paquete de sonidos</string>
-    <string name="sound_pack_desc">Tus propios sonidos en lugar de los tonos: la carpeta de un paquete de sonidos o un .zip de ella. Funcionan los paquetes de TeamSpeak 3 (con settings.ini) y los de TeamSpeak 5 y 6 (archivos con el nombre del evento, como connected.wav). Un evento sin sonido queda en silencio. Los archivos se quedan en este teléfono.</string>
+    <string name="sound_pack_desc">Tus propios sonidos en lugar de los tonos: un paquete de sonidos de TeamSpeak 3, 5 o 6, como carpeta o .zip. Los archivos se quedan en este teléfono.</string>
     <string name="sound_pack_tones">Tonos</string>
     <string name="sound_pack_events">%1$d de %2$d eventos tienen sonido</string>
     <string name="sound_pack_import">Importar</string>
@@ -331,7 +331,6 @@
     <string name="play_call_speakers">No se usan los altavoces Bluetooth sin micrófono</string>
     <string name="play_ear_screen">La pantalla se apaga junto al oído</string>
     <string name="play_ear_quieter">Más bajo, porque está pensado para el oído</string>
-    <string name="capture_echo_follows">La cancelación de eco está activada mientras las voces suenan como llamada (Reproducción › Las voces suenan como).</string>
     <string name="a11y_pro">A favor: %1$s</string>
     <string name="a11y_con">En contra: %1$s</string>
     <string name="audio_in_use">Audio en uso</string>
@@ -361,9 +360,8 @@
     <string name="capture_vad">Activación por voz</string>
     <string name="capture_ptt">Pulsar para hablar</string>
     <string name="capture_continuous">Transmisión continua</string>
-    <string name="capture_ptt_desc">Mantén pulsado el botón \"Mantén pulsado para hablar\" mientras hablas.</string>
     <string name="capture_level">Nivel</string>
-    <string name="capture_level_desc">La barra muestra tu micrófono mientras estos ajustes están abiertos, también silenciado. Puedes seguir hablando como siempre.</string>
+    <string name="capture_level_desc">Tu micrófono, también silenciado.</string>
     <string name="capture_vad_level">Nivel de activación por voz</string>
     <string name="capture_vad_level_desc">Desliza a la derecha para bloquear el ruido de fondo. Si tu voz se corta, desliza a la izquierda.</string>
     <string name="capture_vad_delay">Retardo antes de desactivar</string>
@@ -374,7 +372,7 @@
 
     <!-- Settings › UI -->
     <string name="background_title">Imagen de fondo</string>
-    <string name="background_desc">Una imagen de tu teléfono detrás de las pantallas. Los paneles la dejan ver un poco y está oscurecida para que el texto se lea bien. Se guarda en este teléfono.</string>
+    <string name="background_desc">Una imagen de tu teléfono detrás de las pantallas. Se guarda en este teléfono.</string>
     <string name="background_choose">Elegir imagen</string>
     <string name="background_failed">No se ha podido usar la imagen.</string>
     <string name="background_show">La imagen se ve a través</string>
@@ -402,7 +400,13 @@
     <string name="ui_language">Idioma</string>
     <string name="ui_language_apply">Aplicar</string>
     <string name="ui_language_phone">Idioma del teléfono</string>
-    <string name="ui_admin_desc">El menú de una persona también ofrece moverla a otro canal, expulsarla del canal o del servidor y banearla. El servidor decide si puedes hacerlo: sin el permiso, lo rechaza.</string>
+    <string name="ui_admin_desc">Mover, expulsar y banear desde el menú de una persona. El servidor decide si puedes hacerlo.</string>
+    <string name="settings_section_talking">Hablar</string>
+    <string name="settings_section_phone">Teléfono</string>
+    <string name="settings_section_updates">Actualizaciones</string>
+    <string name="settings_section_voices">Voces</string>
+    <string name="settings_section_look">Aspecto</string>
+    <string name="settings_section_admin">Administración</string>
 
     <!-- Settings › Advanced -->
     <string name="relay_title">Conexión de vídeo</string>

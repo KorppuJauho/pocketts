@@ -51,22 +51,31 @@ data class SettingEntry(val tab: Int, @StringRes val title: Int, @StringRes val 
 
 /**
  * Every setting, tab by tab, in the order the tabs show them. A new setting needs a line here; SettingsIndexTest
- * checks SettingsDialog.kt's settings are all in it.
+ * checks SettingsDialog.kt's settings are all in it. Some explanations are here only for searching: Settings no
+ * longer shows them (the profile picture's, the push-to-talk buttons', muting during calls, keeping the screen on,
+ * sound notifications, theme, size and buttons), but their words still find the setting.
  */
 internal val SETTINGS_INDEX = listOf(
     // General
     SettingEntry(0, R.string.identities_title, R.string.identities_desc),
     SettingEntry(0, R.string.avatar_title, R.string.avatar_desc),
+    SettingEntry(0, R.string.settings_section_talking),
     SettingEntry(0, R.string.general_floating_ptt, R.string.general_floating_ptt_desc),
     SettingEntry(0, R.string.general_overlay_ptt, R.string.general_overlay_ptt_desc),
     SettingEntry(0, R.string.talk_button, R.string.talk_button_desc),
     SettingEntry(0, R.string.general_headset_ptt, R.string.general_headset_ptt_desc),
+    SettingEntry(0, R.string.settings_section_phone),
     SettingEntry(0, R.string.general_call_mute, R.string.general_call_mute_desc),
-    SettingEntry(0, R.string.general_updates, R.string.general_updates_desc),
     SettingEntry(0, R.string.general_screen_on, R.string.general_screen_on_desc),
+    SettingEntry(0, R.string.view_channels),
     SettingEntry(0, R.string.general_spacers, R.string.general_spacers_desc),
+    SettingEntry(0, R.string.settings_section_updates),
+    SettingEntry(0, R.string.general_updates, R.string.general_updates_desc),
+    SettingEntry(0, R.string.settings_section_admin),
+    SettingEntry(0, R.string.ui_admin, R.string.ui_admin_desc),
     SettingEntry(0, R.string.history_title, R.string.history_desc),
     // Playback
+    SettingEntry(1, R.string.settings_section_voices),
     SettingEntry(1, R.string.play_as),
     SettingEntry(1, R.string.audio_in_use),
     SettingEntry(1, R.string.playback_headset, R.string.playback_headset_desc),
@@ -75,6 +84,7 @@ internal val SETTINGS_INDEX = listOf(
     SettingEntry(1, R.string.sound_pack_title, R.string.sound_pack_desc),
     SettingEntry(1, R.string.playback_sound_volume),
     // Capture
+    SettingEntry(2, R.string.audio_microphone),
     SettingEntry(2, R.string.capture_mic_volume),
     SettingEntry(2, R.string.capture_activation),
     SettingEntry(2, R.string.capture_level),
@@ -85,10 +95,10 @@ internal val SETTINGS_INDEX = listOf(
     SettingEntry(2, R.string.capture_ai_noise, R.string.capture_ai_noise_desc),
     SettingEntry(2, R.string.capture_agc),
     // UI
+    SettingEntry(3, R.string.settings_section_look),
     SettingEntry(3, R.string.ui_theme, R.string.ui_theme_desc),
     SettingEntry(3, R.string.ui_size, R.string.ui_size_desc),
     SettingEntry(3, R.string.background_title, R.string.background_desc),
-    SettingEntry(3, R.string.ui_admin, R.string.ui_admin_desc),
     SettingEntry(3, R.string.ui_buttons, R.string.ui_buttons_desc),
     SettingEntry(3, R.string.ui_language),
     // Advanced
