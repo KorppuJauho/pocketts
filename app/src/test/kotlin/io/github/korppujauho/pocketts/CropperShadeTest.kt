@@ -1,5 +1,8 @@
 package io.github.korppujauho.pocketts
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isDialog
@@ -38,5 +41,27 @@ class CropperShadeTest {
         val side = (0 until pixels.width / 2).map { pixels[it, pixels.height / 2] }.first { it.red > 0.2f }
         assertTrue("inside the frame is clear: $middle", middle.red > 0.95f && middle.green > 0.95f)
         assertTrue("outside the frame is shaded: $side", side.red < 0.6f)
+    }
+
+    /** At any Settings › UI › Size: the frame starts in the picture's middle, and everything around it is shaded. */
+    @Test
+    fun theFrameFitsThePictureAtAnySize() {
+        val white = android.graphics.Bitmap.createBitmap(800, 600, android.graphics.Bitmap.Config.ARGB_8888).apply {
+            eraseColor(android.graphics.Color.WHITE)
+        }
+        var scale by mutableStateOf(0.85f)
+        rule.setContent { PocketTsTheme(scale = scale) { BackgroundCropper(white, 411f / 891f, onCancel = {}) {} } }
+        for (size in listOf(0.85f, 1f, 1.25f)) {
+            scale = size
+            rule.waitForIdle()
+            val pixels = rule.onNode(isDialog()).captureToImage().toPixelMap()
+            // Across the middle: dark, the shaded picture, the clear frame, the shaded picture, dark
+            val row = (0 until pixels.width).map { pixels[it, pixels.height / 2].red }
+            val picture = row.indexOfFirst { it > 0.2f }..row.indexOfLast { it > 0.2f }
+            val clear = row.indexOfFirst { it > 0.95f }..row.indexOfLast { it > 0.95f }
+            val left = clear.first - picture.first
+            val right = picture.last - clear.last
+            assertTrue("size $size: shaded $left px on the left and $right px on the right", left > 20 && kotlin.math.abs(left - right) <= 4)
+        }
     }
 }
