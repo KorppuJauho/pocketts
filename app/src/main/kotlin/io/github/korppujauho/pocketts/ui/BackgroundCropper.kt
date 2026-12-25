@@ -62,12 +62,14 @@ fun BackgroundCropper(
     onUse: (android.graphics.Bitmap) -> Unit,
 ) {
     val image = remember(picture) { picture.asImageBitmap() }
-    val density = LocalDensity.current
     // The picture as shown, and the frame over it, both in the picture's shown pixels
     var shown by remember { mutableStateOf(Size.Zero) }
     var frame by remember { mutableStateOf<android.graphics.RectF?>(null) }
 
     Dialog(onDismissRequest = onCancel, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        // The dialog's own, not the screen's under it: a dialog is drawn in the phone's density, and Settings › UI ›
+        // Size changes the screen's. With the screen's here, the frame was measured smaller or larger than the picture
+        val density = LocalDensity.current
         // Always dark, as a photo editor is, in any theme: the picture stands out, and the words read on the dark
         androidx.compose.runtime.CompositionLocalProvider(LocalTsColors provides TsColors.Dark) {
         Box(Modifier.fillMaxSize().background(Color(0xF2101214)).windowInsetsPadding(WindowInsets.safeDrawing).padding(14.dp)) {
