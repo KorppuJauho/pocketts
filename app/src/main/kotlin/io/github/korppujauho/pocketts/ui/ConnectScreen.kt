@@ -141,6 +141,8 @@ fun ConnectScreen(
     val tabs = buildList { if (folders.isNotEmpty()) add(ShortTab.FAVOURITES); add(ShortTab.CONNECT); add(ShortTab.COMMUNITY) }
     var shortTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(tabs.first()) }
     if (shortTab !in tabs) shortTab = tabs.first()
+    // Settings › UI › Buttons › Everything at the bottom: this header too, so the app looks the same everywhere
+    val atBottom = voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.ALL_BOTTOM
     if (isShortScreen()) Column(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding().padding(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -188,9 +190,7 @@ fun ConnectScreen(
                 }
             }
         }
-    } else Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
-        // Settings › UI › Buttons › Everything at the bottom: this header too, so the app looks the same everywhere
-        val atBottom = voice.buttons == io.github.korppujauho.pocketts.VoiceSettings.Buttons.ALL_BOTTOM
+    } else Column(Modifier.fillMaxSize().headerBehindBars(atBottom).windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
         val header = @Composable { AppHeader(atBottom) { if (settingsActions != null) SettingsGear { settings = true } } }
         if (!atBottom) header()
         // Above the scrolling part: in view whether the connect came from a favourite or the form

@@ -46,10 +46,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -116,6 +119,22 @@ fun AppHeader(atBottom: Boolean = false, right: @Composable () -> Unit = {}) = N
         right()
     }
     if (!atBottom) HeaderLine()
+}
+
+/**
+ * Over a background picture, the header's colour goes on behind the phone's status bar (with the header [atBottom],
+ * behind the navigation bar): else a strip of the clear picture is left between the header and the screen's edge.
+ * Without a picture there's the page's plain colour, as ever. For the whole screen, before its insets' padding.
+ */
+@Composable
+internal fun Modifier.headerBehindBars(atBottom: Boolean): Modifier {
+    if (Ts.page.alpha == 1f) return this
+    val color = Ts.header
+    val insets = WindowInsets.safeDrawing
+    return drawBehind {
+        val bar = (if (atBottom) insets.getBottom(this) else insets.getTop(this)).toFloat()
+        drawRect(color, Offset(0f, if (atBottom) size.height - bar else 0f), Size(size.width, bar))
+    }
 }
 
 /** The line between the header and the rest. */
