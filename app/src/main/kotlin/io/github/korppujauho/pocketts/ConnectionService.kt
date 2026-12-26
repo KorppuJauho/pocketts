@@ -39,14 +39,40 @@ class ConnectionService : Service() {
             camera: Boolean = Session.state.value.stream.sharing == io.github.korppujauho.pocketts.proto.Streams.Kind.CAMERA,
             projection: Boolean = Session.state.value.stream.sharing == io.github.korppujauho.pocketts.proto.Streams.Kind.SCREEN,
         ) {
-            context.startForegroundService(
-                Intent(context, ConnectionService::class.java).setAction(ACTION_SHOW).putExtra(EXTRA_TEXT, text)
-                    .putExtra(EXTRA_CAMERA, camera).putExtra(EXTRA_PROJECTION, projection)
-            )
+            synchronized(starts) {
+                onTheWay++
+                stopWanted = false
+            }
+            try {
+                context.startForegroundService(
+                    Intent(context, ConnectionService::class.java).setAction(ACTION_SHOW).putExtra(EXTRA_TEXT, text)
+                        .putExtra(EXTRA_CAMERA, camera).putExtra(EXTRA_PROJECTION, projection)
+                )
+            } catch (e: Exception) {
+                synchronized(starts) { onTheWay-- }
+                throw e
+            }
         }
 
+        /**
+         * Stops the service. Android closes the whole app when a service is stopped between being started and saying
+         * it's in the foreground (a connection that ends at once), so then it's left to stop itself once it has.
+         */
         fun stop(context: Context) {
-            context.stopService(Intent(context, ConnectionService::class.java))
+            synchronized(starts) {
+                if (onTheWay > 0) stopWanted = true
+                else context.stopService(Intent(context, ConnectionService::class.java))
+            }
+        }
+
+        private val starts = Any()
+        private var onTheWay = 0 // starts asked for that the service hasn't got yet
+        private var stopWanted = false // stopped meanwhile: the last of them stops the service
+
+        /** A start reached the service, now in the foreground; true when it was stopped meanwhile. */
+        private fun arrived(): Boolean = synchronized(starts) {
+            if (onTheWay > 0) onTheWay--
+            onTheWay == 0 && stopWanted
         }
 
         @Volatile private var shownText = "" // what the notification says now ("" = not shown)
@@ -158,6 +184,12 @@ class ConnectionService : Service() {
         } catch (e: Exception) {
             AppLog.log("Foreground with kinds $types refused, playback only: $e")
             startForeground(ID, build(this, text), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        }
+        if (arrived()) {
+            onForeground = null
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf(startId) // unless started again just now
+            return START_NOT_STICKY
         }
         onForeground?.let { run ->
             onForeground = null
