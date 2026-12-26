@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.11.1 (2026-12-26)
+
+- **No crash when a headset disconnects:** with voices playing as a phone call, the app could close itself just as a
+  headset disconnected. The voices now move to the loudspeaker or the earpiece. Found in Google Play's crash reports.
+- **No crash when a connection ends at once:** the app could close itself when a connection ended right after it was
+  started, for example after opening a link to a server that isn't there. Found in Google Play's crash reports.
+- **Leaving while connecting:** leaving while the server's address was still being looked up connected to it anyway a
+  moment later. Now it stays left.
+
 ## 1.11.0 (2026-12-26)
 
 - **Light theme:** Settings › UI has Theme: Dark, Light, or Automatic, which follows the phone's dark mode. An updated
