@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.11.0 (2026-12-26)
+
+- **Light theme:** Settings › UI has Theme: Dark, Light, or Automatic, which follows the phone's dark mode. An updated
+  app stays dark until another is chosen, and a new install starts with Automatic.
+- **Size:** a slider in Settings › UI makes everything in the app smaller or larger, from 85 % to 125 %, on top of the
+  phone's own display size.
+- **Background picture:** a picture from the phone behind the screens, in Settings › UI. A frame chooses the part to
+  show, and "Picture shows through" sets how much of it is seen through the boxes. The picture stays on the phone.
+  Made by Kun-ov0.
+- **Search:** the magnifier in the header finds people and channels, marks them in the channel list and jumps from one
+  to the next. The one in Settings finds a setting on any tab, by its name or its explanation.
+- **Places for the buttons:** Settings › UI › Buttons has two new choices for the microphone, sound and share buttons.
+  In the header leaves more room for the channels and the chat, and Everything at the bottom puts the header there
+  too, within reach of a thumb. "Buttons at the bottom" is now At the bottom, and whoever had it on keeps it.
+- **Movable talk button:** the floating push-to-talk button can be dragged to either side and any height, and stays
+  there. Holding it talks as before.
+- **Clearer Settings:** each tab is in sections, with switches in place of ticks and shorter explanations. Admin
+  functions moved from UI to General.
+- **Unsent messages:** the channel chat and each private chat keep their own unsent text while connected, so text
+  typed for one can't be sent to another.
+- **Servers with S3 file storage:** a TeamSpeak 6 server can keep its files in S3 storage. On such a server, PocketTS
+  now uses that storage for channel files, chat pictures, avatars and icons, as the TeamSpeak app does.
+- **Connection info:** others who open your connection info in the TeamSpeak app see your ping, packet loss and
+  bandwidth in place of zeros. Made by Kun-ov0.
+- **Web banners:** a banner on a slow website gets more time to load, and is tried again when it fails.
+
 ## 1.10.1 (2026-12-17)
 
 - **Server addresses with a port at hosting companies:** some hosts give a server a short address with a port, such

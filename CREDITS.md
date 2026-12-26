@@ -27,6 +27,9 @@ People who have helped make PocketTS. Thank you!
   and tested both on an Inrico TM-7 Plus network radio. His logs showed how its button can talk with the screen off,
   and he found the button's click reaching the others
   ([#178](https://github.com/KorppuJauho/pocketts/issues/178)).
+- **[Kun-ov0](https://github.com/Kun-ov0)**: made the background picture
+  ([#199](https://github.com/KorppuJauho/pocketts/pull/199)) and the answer to others' connection info requests
+  ([#200](https://github.com/KorppuJauho/pocketts/pull/200)).
 - **[Dr1mH4X](https://github.com/Dr1mH4X)**: the notes in [tsclient-rs](https://github.com/Dr1mH4X/tsclient-rs) on
   TeamSpeak 6's S3 file transfer (its commands, and where avatars and icons live there), which PocketTS's S3 support
   follows.
