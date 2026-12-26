@@ -341,6 +341,12 @@ object Session : TsClient.Listener {
         }
     }
 
+    // Counts the tries to connect, and leaving during one: a try whose number has passed was left while its address was
+    // being looked up, and goes no further. Both change under the lock, so leaving comes either before the client is
+    // made or after it.
+    private val trying = Any()
+    private var tries = 0
+
     /** Connects to [target]; a reconnect keeps the chat and the pokes. */
     private fun start(keepChat: Boolean) {
         val t = this.target ?: return
@@ -366,30 +372,37 @@ object Session : TsClient.Listener {
         watchNetwork()
         CallWatcher.start(app, ::onPhoneCall)
         ConnectionService.start(app, app.getString(R.string.notification_connecting, address))
+        val mine = synchronized(trying) { ++tries }
         worker.execute {
             val identity = try {
                 Settings(app).identity(identityKey) // made on first use, which takes a moment
             } catch (e: Settings.IdentityUnreadable) {
-                finish(e.message)
+                if (synchronized(trying) { mine == tries }) finish(e.message)
                 return@execute
             }
             val target = ServerAddress.resolve(typed, AndroidDns, ServerAddress.MyTeamSpeakNicknames) { AppLog.log(it) }
-            AppLog.log("Connecting to ${LogPrivacy.server(target.host)}:${target.port} (${target.how})")
-            model.clear()
-            if (!keepChat) {
-                chat.clear()
-                restoreHistory(address)
-            }
-            startAudio()
-            client = TsClient(this) { AppLog.log(it) }.also {
-                files = FileTransfer(it, portOverride = filePort, log = { line -> AppLog.log(line) })
-                it.connect(
-                    TsClient.Options(
-                        host = target.host, port = target.port, identity = identity,
-                        nickname = nickname.ifBlank { "PocketTS user" }, serverPassword = serverPassword,
-                        defaultChannel = t.channel, defaultChannelPassword = t.channelPassword,
+            synchronized(trying) {
+                if (mine != tries) {
+                    AppLog.log("Left before the server's address was found")
+                    return@execute
+                }
+                AppLog.log("Connecting to ${LogPrivacy.server(target.host)}:${target.port} (${target.how})")
+                model.clear()
+                if (!keepChat) {
+                    chat.clear()
+                    restoreHistory(address)
+                }
+                startAudio()
+                client = TsClient(this) { AppLog.log(it) }.also {
+                    files = FileTransfer(it, portOverride = filePort, log = { line -> AppLog.log(line) })
+                    it.connect(
+                        TsClient.Options(
+                            host = target.host, port = target.port, identity = identity,
+                            nickname = nickname.ifBlank { "PocketTS user" }, serverPassword = serverPassword,
+                            defaultChannel = t.channel, defaultChannelPassword = t.channelPassword,
+                        )
                     )
-                )
+                }
             }
         }
     }
@@ -398,11 +411,7 @@ object Session : TsClient.Listener {
         target = null // we leave: no reconnecting
         drafts.clear()
         retryTask?.cancel(false)
-        if (_state.value.reconnecting > 0 && client == null) {
-            finish(null)
-            return
-        }
-        val c = client
+        val c = synchronized(trying) { client.also { if (it == null) tries++ } }
         if (c == null) {
             finish(null)
             return
