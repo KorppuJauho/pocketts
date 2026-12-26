@@ -24,7 +24,7 @@ class AudioRoute(
     private var on = false
     private var earpiece = false
     private var useHeadset = true
-    // Times Android moved the voice off the device asked for and it was asked for again, since the last choice: some
+    // Times a device was asked for again since the last choice, as Android moved the voice off it or it was gone: some
     // phones don't let go, and asking forever would have the two take turns
     private var reasserted = 0
 
@@ -87,6 +87,7 @@ class AudioRoute(
     }
 
     private val again = Runnable { if (on) choose() }
+    private val retry = Runnable { if (on) pick() }
 
     // Asked, asked again, and given time: where does the voice go when it should be the loudspeaker?
     private val verdict = Runnable {
@@ -108,6 +109,7 @@ class AudioRoute(
         if (!on) return
         on = false
         main.removeCallbacks(again)
+        main.removeCallbacks(retry)
         main.removeCallbacks(verdict)
         am.unregisterAudioDeviceCallback(devices)
         if (Build.VERSION.SDK_INT >= 31) {
@@ -146,7 +148,17 @@ class AudioRoute(
         if (Build.VERSION.SDK_INT >= 31) {
             val best = wanted() ?: return
             val was = am.communicationDevice?.id
-            if (!am.setCommunicationDevice(best)) AppLog.log("Voice couldn't be sent to a device of type ${best.type}: Android refused")
+            val taken = try {
+                am.setCommunicationDevice(best)
+            } catch (e: IllegalArgumentException) {
+                // Listed, but gone: a headset that is just disconnecting. Asked for again in a moment, when Android's
+                // list has caught up (its own word of the change may have come already)
+                AppLog.log("Voice couldn't be sent to a device of type ${best.type}: it's gone")
+                main.removeCallbacks(retry)
+                if (reasserted++ < 3) main.postDelayed(retry, 500)
+                return
+            }
+            if (!taken) AppLog.log("Voice couldn't be sent to a device of type ${best.type}: Android refused")
             else if (was != best.id) {
                 AppLog.log("Voice goes to ${io.github.korppujauho.pocketts.proto.LogPrivacy.person(best.productName)} (type ${best.type})")
             }
