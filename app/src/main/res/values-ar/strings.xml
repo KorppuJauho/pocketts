@@ -659,7 +659,7 @@
     <!-- A private chat's person left: %1$s is their name -->
     <string name="private_left">غادر %1$s الخادم</string>
     <string name="private_left_unknown">غادر الخادم</string>
-    <string name="level_not_connected">لم يتم الاتصال: يتطلب الخادم مستوى أمان الهوية %1$d. يمكنك رفع مستواك من الإعدادات › متقدم.</string>
+    <string name="level_not_connected">لم يتم الاتصال: يتطلب الخادم مستوى أمان الهوية %1$d. يمكنك رفع مستواك من الإعدادات › عام › الهويات.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">تعذّر الاتصال: لا رد من الخادم. تحقق من العنوان والمنفذ.</string>
@@ -835,7 +835,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">هذه ليست هوية TeamSpeak.</string>
-    <string name="identity_unreadable">لا يمكن فتح الهوية المحفوظة على هذا الهاتف. استورد هويتك من الإعدادات › متقدم › هوية TeamSpeak، أو أنشئ هوية جديدة هناك.</string>
+    <string name="identity_unreadable">لا يمكن فتح الهوية المحفوظة على هذا الهاتف. استورد هويتك من الإعدادات › عام › الهويات، أو أنشئ هوية جديدة هناك.</string>
     <string name="identity_export_unreadable">لا يمكن قراءة الهوية، لذا لا يمكن حفظها.</string>
     <string name="file_not_written">تعذّرت كتابة هذا الملف.</string>
     <string name="file_not_opened">لا يمكن فتح هذا الملف.</string>

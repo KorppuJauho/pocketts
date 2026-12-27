@@ -580,7 +580,7 @@
     <string name="not_an_address">Tuo ei näytä palvelimen osoitteelta</string>
     <string name="private_left">%1$s poistui palvelimelta</string>
     <string name="private_left_unknown">Hän poistui palvelimelta</string>
-    <string name="level_not_connected">Ei yhdistetty: palvelin vaatii identiteetin turvallisuustason %1$d. Voit nostaa omaasi kohdassa Asetukset › Lisäasetukset.</string>
+    <string name="level_not_connected">Ei yhdistetty: palvelin vaatii identiteetin turvallisuustason %1$d. Voit nostaa omaasi kohdassa Asetukset › Yleiset › Identiteetit.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Yhdistäminen epäonnistui: palvelin ei vastaa. Tarkista osoite ja portti.</string>
@@ -735,7 +735,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">Tuo ei ole TeamSpeak-identiteetti.</string>
-    <string name="identity_unreadable">Tallennettua identiteettiä ei voi avata tällä puhelimella. Tuo omasi kohdassa Asetukset › Lisäasetukset › TeamSpeak-identiteetti tai luo siellä uusi.</string>
+    <string name="identity_unreadable">Tallennettua identiteettiä ei voi avata tällä puhelimella. Tuo omasi kohdassa Asetukset › Yleiset › Identiteetit tai luo siellä uusi.</string>
     <string name="identity_export_unreadable">Identiteettiä ei voi lukea, joten sitä ei voi tallentaa.</string>
     <string name="file_not_written">Tiedostoa ei voitu kirjoittaa.</string>
     <string name="file_not_opened">Tiedostoa ei voi avata.</string>

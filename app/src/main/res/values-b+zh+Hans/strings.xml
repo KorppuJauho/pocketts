@@ -568,7 +568,7 @@
     <string name="not_an_address">这看起来不像服务器地址</string>
     <string name="private_left">%1$s 已离开服务器</string>
     <string name="private_left_unknown">对方已离开服务器</string>
-    <string name="level_not_connected">未连接：服务器要求身份安全级别达到 %1$d。你可以在「设置 › 高级」中提升你的级别。</string>
+    <string name="level_not_connected">未连接：服务器要求身份安全级别达到 %1$d。你可以在「设置 › 常规 › 身份」中提升你的级别。</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">无法连接：服务器没有响应。请检查地址和端口。</string>
@@ -720,7 +720,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">这不是 TeamSpeak 身份。</string>
-    <string name="identity_unreadable">无法在这部手机上打开已保存的身份。请在「设置 › 高级 › TeamSpeak 身份」中导入你的身份，或在那里新建一个。</string>
+    <string name="identity_unreadable">无法在这部手机上打开已保存的身份。请在「设置 › 常规 › 身份」中导入你的身份，或在那里新建一个。</string>
     <string name="identity_export_unreadable">无法读取身份，因此无法保存。</string>
     <string name="file_not_written">无法写入该文件。</string>
     <string name="file_not_opened">无法打开该文件。</string>

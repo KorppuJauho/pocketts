@@ -635,7 +635,7 @@
     <!-- A private chat's person left: %1$s is their name -->
     <string name="private_left">%1$s більше немає на сервері</string>
     <string name="private_left_unknown">Співрозмовника більше немає на сервері</string>
-    <string name="level_not_connected">Не підключено: сервер вимагає рівень безпеки ідентичності %1$d. Підвищити свій можна в Налаштування › Додатково.</string>
+    <string name="level_not_connected">Не підключено: сервер вимагає рівень безпеки ідентичності %1$d. Підвищити свій можна в Налаштування › Загальні › Ідентичності.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Не вдалося підключитися: сервер не відповідає. Перевірте адресу й порт.</string>
@@ -805,7 +805,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">Це не ідентичність TeamSpeak.</string>
-    <string name="identity_unreadable">Збережену ідентичність не вдається відкрити на цьому телефоні. Імпортуйте свою в Налаштування › Додатково › Ідентичність TeamSpeak або створіть там нову.</string>
+    <string name="identity_unreadable">Збережену ідентичність не вдається відкрити на цьому телефоні. Імпортуйте свою в Налаштування › Загальні › Ідентичності або створіть там нову.</string>
     <string name="identity_export_unreadable">Ідентичність не вдається прочитати, тому її не можна зберегти.</string>
     <string name="file_not_written">Не вдалося записати цей файл.</string>
     <string name="file_not_opened">Не вдається відкрити цей файл.</string>

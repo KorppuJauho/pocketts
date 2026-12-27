@@ -631,7 +631,7 @@
     <!-- A private chat's person left: %1$s is their name -->
     <string name="private_left">%1$s nie ma już na serwerze</string>
     <string name="private_left_unknown">Ta osoba opuściła serwer</string>
-    <string name="level_not_connected">Nie połączono: serwer wymaga tożsamości o poziomie bezpieczeństwa %1$d. Możesz podnieść swój w sekcji Ustawienia › Zaawansowane.</string>
+    <string name="level_not_connected">Nie połączono: serwer wymaga tożsamości o poziomie bezpieczeństwa %1$d. Możesz podnieść swój w sekcji Ustawienia › Ogólne › Tożsamości.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Nie udało się połączyć: brak odpowiedzi serwera. Sprawdź adres i port.</string>
@@ -801,7 +801,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">To nie jest tożsamość TeamSpeak.</string>
-    <string name="identity_unreadable">Zapisanej tożsamości nie da się otworzyć na tym telefonie. Zaimportuj swoją w sekcji Ustawienia › Zaawansowane › Tożsamość TeamSpeak albo utwórz tam nową.</string>
+    <string name="identity_unreadable">Zapisanej tożsamości nie da się otworzyć na tym telefonie. Zaimportuj swoją w sekcji Ustawienia › Ogólne › Tożsamości albo utwórz tam nową.</string>
     <string name="identity_export_unreadable">Nie można odczytać tożsamości, więc nie można jej zapisać.</string>
     <string name="file_not_written">Nie udało się zapisać tego pliku.</string>
     <string name="file_not_opened">Nie można otworzyć tego pliku.</string>

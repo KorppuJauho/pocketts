@@ -608,7 +608,7 @@
     <!-- A private chat's person left: %1$s is their name -->
     <string name="private_left">%1$s از سرور خارج شد</string>
     <string name="private_left_unknown">از سرور خارج شد</string>
-    <string name="level_not_connected">اتصال برقرار نشد: سرور به سطح امنیت هویت %1$d نیاز دارد. می‌توانید سطح خود را در تنظیمات › پیشرفته افزایش دهید.</string>
+    <string name="level_not_connected">اتصال برقرار نشد: سرور به سطح امنیت هویت %1$d نیاز دارد. می‌توانید سطح خود را در تنظیمات › عمومی › هویت‌ها افزایش دهید.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">اتصال ممکن نشد: سرور پاسخی نداد. آدرس و پورت را بررسی کنید.</string>
@@ -772,7 +772,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">این یک هویت TeamSpeak نیست.</string>
-    <string name="identity_unreadable">هویت ذخیره‌شده روی این گوشی باز نمی‌شود. هویت خود را در تنظیمات › پیشرفته › هویت TeamSpeak وارد کنید، یا همان‌جا یک هویت جدید بسازید.</string>
+    <string name="identity_unreadable">هویت ذخیره‌شده روی این گوشی باز نمی‌شود. هویت خود را در تنظیمات › عمومی › هویت‌ها وارد کنید، یا همان‌جا یک هویت جدید بسازید.</string>
     <string name="identity_export_unreadable">هویت خوانده نمی‌شود، پس ذخیره هم نمی‌شود.</string>
     <string name="file_not_written">نوشتن آن فایل ممکن نشد.</string>
     <string name="file_not_opened">آن فایل باز نمی‌شود.</string>
