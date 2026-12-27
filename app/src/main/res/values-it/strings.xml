@@ -599,7 +599,7 @@
     <string name="not_an_address">Non sembra un indirizzo di server</string>
     <string name="private_left">%1$s ha lasciato il server</string>
     <string name="private_left_unknown">Ha lasciato il server</string>
-    <string name="level_not_connected">Non connesso: il server richiede il livello di sicurezza dell\'identità %1$d. Puoi alzare il tuo in Impostazioni › Avanzate.</string>
+    <string name="level_not_connected">Non connesso: il server richiede il livello di sicurezza dell\'identità %1$d. Puoi alzare il tuo in Impostazioni › Generali › Identità.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Impossibile connettersi: nessuna risposta dal server. Controlla indirizzo e porta.</string>
@@ -763,7 +763,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">Non è un\'identità TeamSpeak.</string>
-    <string name="identity_unreadable">L\'identità salvata non si può aprire su questo telefono. Importa la tua in Impostazioni › Avanzate › Identità TeamSpeak, o creane una nuova lì.</string>
+    <string name="identity_unreadable">L\'identità salvata non si può aprire su questo telefono. Importa la tua in Impostazioni › Generali › Identità, o creane una nuova lì.</string>
     <string name="identity_export_unreadable">Impossibile leggere l\'identità, quindi non si può salvare.</string>
     <string name="file_not_written">Impossibile scrivere quel file.</string>
     <string name="file_not_opened">Impossibile aprire quel file.</string>

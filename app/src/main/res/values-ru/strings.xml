@@ -604,7 +604,7 @@
     <string name="not_an_address">Это не похоже на адрес сервера</string>
     <string name="private_left">%1$s покинул сервер</string>
     <string name="private_left_unknown">Собеседник покинул сервер</string>
-    <string name="level_not_connected">Не подключено: сервер требует уровень безопасности идентификатора %1$d. Повысить свой можно в разделе Настройки › Дополнительно.</string>
+    <string name="level_not_connected">Не подключено: сервер требует уровень безопасности идентификатора %1$d. Повысить свой можно в разделе Настройки › Общие › Идентичности.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Не удалось подключиться: сервер не отвечает. Проверьте адрес и порт.</string>
@@ -765,7 +765,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">Это не идентификатор TeamSpeak.</string>
-    <string name="identity_unreadable">Сохранённый идентификатор не открывается на этом телефоне. Импортируйте свой в разделе Настройки › Дополнительно › Идентификатор TeamSpeak или создайте там новый.</string>
+    <string name="identity_unreadable">Сохранённый идентификатор не открывается на этом телефоне. Импортируйте свой в разделе Настройки › Общие › Идентичности или создайте там новый.</string>
     <string name="identity_export_unreadable">Идентификатор не читается, поэтому его нельзя сохранить.</string>
     <string name="file_not_written">Не удалось записать файл.</string>
     <string name="file_not_opened">Не удаётся открыть файл.</string>

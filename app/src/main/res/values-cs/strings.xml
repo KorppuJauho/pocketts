@@ -631,7 +631,7 @@
     <!-- A private chat's person left: %1$s is their name -->
     <string name="private_left">Uživatel %1$s opustil server</string>
     <string name="private_left_unknown">Uživatel opustil server</string>
-    <string name="level_not_connected">Nepřipojeno: server vyžaduje úroveň zabezpečení identity %1$d. Zvýšit ji můžete v Nastavení › Pokročilé.</string>
+    <string name="level_not_connected">Nepřipojeno: server vyžaduje úroveň zabezpečení identity %1$d. Zvýšit ji můžete v Nastavení › Obecné › Identity.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Připojení se nezdařilo: server neodpovídá. Zkontrolujte adresu a port.</string>
@@ -801,7 +801,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">Toto není identita TeamSpeak.</string>
-    <string name="identity_unreadable">Uloženou identitu nelze na tomto telefonu otevřít. Importujte svou identitu v Nastavení › Pokročilé › Identita TeamSpeak nebo tam vytvořte novou.</string>
+    <string name="identity_unreadable">Uloženou identitu nelze na tomto telefonu otevřít. Importujte svou identitu v Nastavení › Obecné › Identity nebo tam vytvořte novou.</string>
     <string name="identity_export_unreadable">Identitu nelze přečíst, a proto ji nelze uložit.</string>
     <string name="file_not_written">Soubor se nepodařilo zapsat.</string>
     <string name="file_not_opened">Soubor nelze otevřít.</string>

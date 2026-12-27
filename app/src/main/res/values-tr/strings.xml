@@ -580,7 +580,7 @@
     <string name="not_an_address">Bu bir sunucu adresine benzemiyor</string>
     <string name="private_left">%1$s sunucudan ayrıldı</string>
     <string name="private_left_unknown">Sunucudan ayrıldı</string>
-    <string name="level_not_connected">Bağlanılmadı: sunucu, kimlik güvenlik seviyesi %1$d istiyor. Seninkini Ayarlar › Gelişmiş bölümünde yükseltebilirsin.</string>
+    <string name="level_not_connected">Bağlanılmadı: sunucu, kimlik güvenlik seviyesi %1$d istiyor. Seninkini Ayarlar › Genel › Kimlikler bölümünde yükseltebilirsin.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Bağlanılamadı: sunucudan yanıt yok. Adresi ve portu kontrol et.</string>
@@ -735,7 +735,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">Bu bir TeamSpeak kimliği değil.</string>
-    <string name="identity_unreadable">Kayıtlı kimlik bu telefonda açılamıyor. Kendi kimliğini Ayarlar › Gelişmiş › TeamSpeak kimliği bölümünde içe aktar ya da orada yeni bir tane oluştur.</string>
+    <string name="identity_unreadable">Kayıtlı kimlik bu telefonda açılamıyor. Kendi kimliğini Ayarlar › Genel › Kimlikler bölümünde içe aktar ya da orada yeni bir tane oluştur.</string>
     <string name="identity_export_unreadable">Kimlik okunamıyor, bu yüzden kaydedilemiyor.</string>
     <string name="file_not_written">Bu dosya yazılamadı.</string>
     <string name="file_not_opened">Bu dosya açılamıyor.</string>

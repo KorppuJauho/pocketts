@@ -48,11 +48,11 @@ PocketTS also connects to:
 
 PocketTS doesn't use Android's cloud backup. When you move to a new phone with Android's own transfer, your settings
 and favourites may come along, but your identity, passwords and chat history don't. To move your identity, export it
-(Settings › Advanced) and import it on the new phone.
+(Settings › General › Identities) and import it on the new phone.
 
 Pictures you save go into your gallery (Pictures/PocketTS). Pictures you share go only to the app you pick.
 
-Removing the app removes all of this. Settings › Advanced can also let go of your identity.
+Removing the app removes all of this. Settings › General › Identities can also let go of your identity.
 
 ## The debug log (optional, off by default)
 
@@ -88,4 +88,4 @@ Changes to this policy are made in this file, and its history shows every change
 project's [issues](https://github.com/KorppuJauho/pocketts/issues). For something private, use the private reporting
 described in [SECURITY.md](SECURITY.md).
 
-Last updated: 25 December 2026.
+Last updated: 27 December 2026.

@@ -613,7 +613,7 @@
     <!-- A private chat's person left: %1$s is their name -->
     <string name="private_left">%1$s left the server</string>
     <string name="private_left_unknown">They left the server</string>
-    <string name="level_not_connected">Not connected: the server needs identity security level %1$d. You can raise yours in Settings › Advanced.</string>
+    <string name="level_not_connected">Not connected: the server needs identity security level %1$d. You can raise yours in Settings › General › Identities.</string>
 
     <!-- Why a connection ended -->
     <string name="end_no_answer">Couldn\'t connect: no answer from the server. Check the address and port.</string>
@@ -777,7 +777,7 @@
 
     <!-- The identity -->
     <string name="identity_not_valid">That isn\'t a TeamSpeak identity.</string>
-    <string name="identity_unreadable">The saved identity can\'t be opened on this phone. Import yours in Settings › Advanced › TeamSpeak identity, or make a new one there.</string>
+    <string name="identity_unreadable">The saved identity can\'t be opened on this phone. Import yours in Settings › General › Identities, or make a new one there.</string>
     <string name="identity_export_unreadable">The identity can\'t be read, so it can\'t be saved.</string>
     <string name="file_not_written">That file couldn\'t be written.</string>
     <string name="file_not_opened">That file can\'t be opened.</string>
