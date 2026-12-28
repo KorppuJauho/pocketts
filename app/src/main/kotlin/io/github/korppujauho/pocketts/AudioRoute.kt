@@ -21,7 +21,7 @@ class AudioRoute(
 ) {
     private val am = context.getSystemService(AudioManager::class.java)
     private val main = Handler(Looper.getMainLooper())
-    private var on = false
+    @Volatile private var on = false // the sound starts and stops on the session's thread, Android tells of devices on the main one
     private var earpiece = false
     private var useHeadset = true
     // Times a device was asked for again since the last choice, as Android moved the voice off it or it was gone: some
@@ -117,7 +117,7 @@ class AudioRoute(
             am.clearCommunicationDevice()
         } else am.isSpeakerphoneOn = false
         am.mode = AudioManager.MODE_NORMAL
-        if (atEar?.isHeld == true) atEar.release()
+        screenAtEar()
     }
 
     private val headsets = listOf(
@@ -181,7 +181,11 @@ class AudioRoute(
     private var oldEarpiece = false // before Android 12: the earpiece plays, as far as can be told
     private var oldSpeaker = false // before Android 12: the loudspeaker was asked for
 
-    /** The screen goes off at the ear only while the earpiece plays. */
+    /**
+     * The screen goes off at the ear only while the earpiece plays. One thread at a time: two letting go of the lock at
+     * once crashed the app, and one taking it as the other stopped would have kept it.
+     */
+    @Synchronized
     private fun screenAtEar() {
         val lock = atEar ?: return
         val ear = on && if (Build.VERSION.SDK_INT >= 31) am.communicationDevice?.type == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE else oldEarpiece
