@@ -430,6 +430,13 @@
     <string name="settings_section_admin">Адміністрування</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">Про застосунок</string>
+    <string name="about_text">Неофіційний клієнт TeamSpeak. Вільне ПЗ за ліцензією GPL-3.0, без гарантій.</string>
+    <string name="about_copyright">© KorppuJauho та учасники проєкту</string>
+    <string name="about_license">Ліцензія</string>
+    <string name="whats_new">Що нового</string>
+    <string name="full_changelog">Усі зміни</string>
+    <string name="source_code">Вихідний код</string>
     <string name="relay_title">Відеозʼєднання</string>
     <string name="relay_desc">Трансляції йдуть напряму між вами та іншою стороною. За деякими мережами потрібен ретранслятор (TURN-сервер): якщо він у вас є, введіть його тут.</string>
     <string name="relay_address">Ретранслятор (turn:host:port)</string>

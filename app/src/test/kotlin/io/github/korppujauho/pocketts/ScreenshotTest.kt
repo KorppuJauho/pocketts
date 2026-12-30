@@ -512,6 +512,25 @@ class ScreenshotTest {
         }
     }
 
+    // An example version, so a release doesn't change the pictures
+    private val about = io.github.korppujauho.pocketts.ui.AboutApp("1.2.3", "Google Play")
+
+    @Test
+    fun settingsAdvanced() = shot("settings-advanced") {
+        SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = about)
+    }
+
+    @Test
+    fun whatsNewPopup() = popup("popup-whats-new") {
+        val changes = WhatsNew.parse("""
+            |- **No crash when a headset disconnects:** with voices playing as a phone call, the app could close itself just
+            |  as a headset disconnected. The voices now move to the loudspeaker or the earpiece.
+            |- **Movable talk button:** the floating push-to-talk button can be dragged to either side and any height, and
+            |  stays there. Holding it talks as before.
+        """.trimMargin())
+        io.github.korppujauho.pocketts.ui.WhatsNewDialog(about.version, changes) {}
+    }
+
     @Test
     fun settingsUi() = shot("settings-ui") {
         SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 3, modifier = Modifier.fillMaxSize())

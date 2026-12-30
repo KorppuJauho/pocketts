@@ -410,6 +410,13 @@
     <string name="settings_section_admin">Administração</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">Sobre</string>
+    <string name="about_text">Cliente não oficial do TeamSpeak. Software livre sob a licença GPL-3.0, sem garantia.</string>
+    <string name="about_copyright">© KorppuJauho e colaboradores</string>
+    <string name="about_license">Licença</string>
+    <string name="whats_new">Novidades</string>
+    <string name="full_changelog">Todas as mudanças</string>
+    <string name="source_code">Código-fonte</string>
     <string name="relay_title">Conexão de vídeo</string>
     <string name="relay_desc">As transmissões vão direto entre você e a outra ponta. Atrás de algumas redes, elas precisam de um retransmissor (um servidor TURN): informe um aqui se você tiver.</string>
     <string name="relay_address">Retransmissor (turn:host:porta)</string>

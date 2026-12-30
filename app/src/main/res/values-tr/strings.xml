@@ -407,6 +407,13 @@
     <string name="settings_section_admin">Yönetim</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">Hakkında</string>
+    <string name="about_text">Resmî olmayan TeamSpeak istemcisi. GPL-3.0 lisanslı özgür yazılım, garantisizdir.</string>
+    <string name="about_copyright">© KorppuJauho ve katkıda bulunanlar</string>
+    <string name="about_license">Lisans</string>
+    <string name="whats_new">Yenilikler</string>
+    <string name="full_changelog">Tüm değişiklikler</string>
+    <string name="source_code">Kaynak kodu</string>
     <string name="relay_title">Video bağlantısı</string>
     <string name="relay_desc">Yayınlar doğrudan seninle karşı taraf arasında gider. Bazı ağların arkasında bir aktarıcı (TURN sunucusu) gerekir: varsa buraya gir.</string>
     <string name="relay_address">Aktarıcı (turn:host:port)</string>
