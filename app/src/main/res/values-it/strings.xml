@@ -414,6 +414,13 @@
     <string name="settings_section_admin">Amministrazione</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">Informazioni</string>
+    <string name="about_text">Client TeamSpeak non ufficiale. Software libero con licenza GPL-3.0, senza garanzia.</string>
+    <string name="about_copyright">© KorppuJauho e collaboratori</string>
+    <string name="about_license">Licenza</string>
+    <string name="whats_new">Novità</string>
+    <string name="full_changelog">Tutte le modifiche</string>
+    <string name="source_code">Codice sorgente</string>
     <string name="relay_title">Connessione video</string>
     <string name="relay_desc">Gli stream vanno direttamente tra te e l\'altra parte. Dietro alcune reti serve un relay (un server TURN): inseriscine uno qui se ce l\'hai.</string>
     <string name="relay_address">Relay (turn:host:porta)</string>

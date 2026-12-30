@@ -404,6 +404,13 @@
     <string name="settings_section_admin">管理</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">关于</string>
+    <string name="about_text">非官方 TeamSpeak 客户端。以 GPL-3.0 许可证发布的自由软件，不提供担保。</string>
+    <string name="about_copyright">© KorppuJauho 及贡献者</string>
+    <string name="about_license">许可证</string>
+    <string name="whats_new">更新内容</string>
+    <string name="full_changelog">完整更新日志</string>
+    <string name="source_code">源代码</string>
     <string name="relay_title">视频连接</string>
     <string name="relay_desc">直播在你和对方之间直接传输。在某些网络环境下需要中继（TURN 服务器）：如果你有中继，请在此填写。</string>
     <string name="relay_address">中继（turn:主机:端口）</string>

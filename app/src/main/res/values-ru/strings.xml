@@ -413,6 +413,13 @@
     <string name="settings_section_admin">Администрирование</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">О приложении</string>
+    <string name="about_text">Неофициальный клиент TeamSpeak. Свободное ПО по лицензии GPL-3.0, без гарантий.</string>
+    <string name="about_copyright">© KorppuJauho и участники проекта</string>
+    <string name="about_license">Лицензия</string>
+    <string name="whats_new">Что нового</string>
+    <string name="full_changelog">Все изменения</string>
+    <string name="source_code">Исходный код</string>
     <string name="relay_title">Видеосоединение</string>
     <string name="relay_desc">Трансляции идут напрямую между вами и другой стороной. В некоторых сетях им нужен ретранслятор (TURN-сервер): укажите его здесь, если он у вас есть.</string>
     <string name="relay_address">Ретранслятор (turn:хост:порт)</string>

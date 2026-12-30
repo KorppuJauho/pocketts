@@ -12,6 +12,7 @@ import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PhoneAndroid
@@ -205,6 +206,7 @@ fun SettingsContent(
     modifier: Modifier = Modifier,
     self: SelfInfo? = null,
     startSearch: String? = null, // the search open with this typed (screenshots)
+    about: AboutApp = AboutApp(),
 ) = Solid {
     // Solid over a background picture: Settings is over the screens, not the picture
     var tab by rememberSaveable { mutableStateOf(startTab) }
@@ -265,7 +267,7 @@ fun SettingsContent(
     val body = @Composable {
         if (finding) SettingsResults(query, tabs, pick)
         else androidx.compose.runtime.CompositionLocalProvider(LocalSettingFocus provides focus) {
-            TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it })
+            TabContents(tab, v, voice, actions, self, relay, language, savedLanguage, onDismiss, { v = it }, { relay = it }, { language = it }, about)
         }
     }
     val searchButton = @Composable {
@@ -372,7 +374,7 @@ fun SettingsContent(
 private fun TabContents(
     tab: Int, v: VoiceSettings, voice: VoiceSettings, actions: SettingsActions, self: SelfInfo?,
     relay: Relay, language: String, savedLanguage: String, onDismiss: () -> Unit,
-    onChange: (VoiceSettings) -> Unit, onRelay: (Relay) -> Unit, onLanguage: (String) -> Unit,
+    onChange: (VoiceSettings) -> Unit, onRelay: (Relay) -> Unit, onLanguage: (String) -> Unit, about: AboutApp,
 ) {
     when (tab) {
         0 -> {
@@ -391,6 +393,7 @@ private fun TabContents(
             }
         }
         else -> {
+            About(about)
             Advanced(v, relay, onRelay, { onChange(relay.into(v)) }, onChange)
             ChannelPasswordsGroup(actions)
         }
@@ -1189,6 +1192,69 @@ private fun Advanced(
             }
         }
     } }
+}
+
+/** Which version Settings › Advanced › About shows: the installed one, or an example (screenshots). */
+data class AboutApp(
+    val version: String = io.github.korppujauho.pocketts.BuildConfig.VERSION_NAME,
+    val from: String = io.github.korppujauho.pocketts.AppVersion.from,
+)
+
+// The changelog's page and not the releases: those offer the APK, which Google Play's version shouldn't lead to
+private const val CHANGELOG = "https://github.com/KorppuJauho/pocketts/blob/main/CHANGELOG.md"
+private const val SOURCE_CODE = "https://github.com/KorppuJauho/pocketts"
+
+/**
+ * Which PocketTS this is and where it's from (for a bug report), its license, what changed in it, and its source code.
+ * The license lines are the notices the GPL asks a changed version to go on showing.
+ */
+@Composable
+private fun About(app: AboutApp) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val changes = remember { io.github.korppujauho.pocketts.WhatsNew.load(context) }
+    var license by remember { mutableStateOf(false) }
+    var news by remember { mutableStateOf(false) }
+    Section(stringResource(R.string.about_title), androidx.compose.material.icons.Icons.Outlined.Info) { row {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "${stringResource(R.string.app_name)} ${app.version}", color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 15.sp,
+                modifier = Modifier.weight(1f),
+            )
+            Text(app.from, color = Ts.muted, fontSize = 12.5.sp)
+        }
+        Desc(stringResource(R.string.about_text))
+        Desc(stringResource(R.string.about_copyright))
+        Text(
+            stringResource(R.string.about_license), color = Ts.accent, fontSize = 12.5.sp,
+            modifier = Modifier.clickable { license = true }.padding(vertical = 2.dp),
+        )
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (changes.isNotEmpty()) PillButton(stringResource(R.string.whats_new), modifier = Modifier.weight(1f)) { news = true }
+            PillButton(stringResource(R.string.source_code), modifier = Modifier.weight(1f)) { uri.openUri(SOURCE_CODE) }
+        }
+    } }
+    if (license) LicenseDialog("licenses/pocketts.txt", stringResource(R.string.app_name)) { license = false }
+    if (news) WhatsNewDialog(app.version, changes) { news = false }
+}
+
+/** What changed in this version (in English, as the changelog is), and the way to the whole changelog. */
+@Composable
+internal fun WhatsNewDialog(version: String, changes: List<io.github.korppujauho.pocketts.WhatsNew.Change>, onDismiss: () -> Unit) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    TsDialog(
+        onDismiss = onDismiss, title = stringResource(R.string.whats_new), icon = Icons.Rounded.NewReleases,
+        subtitle = "${stringResource(R.string.app_name)} $version",
+        buttons = {
+            PillButton(stringResource(R.string.full_changelog)) { uri.openUri(CHANGELOG) }
+            PillButton(stringResource(R.string.close), PillKind.PRIMARY, onClick = onDismiss)
+        },
+    ) {
+        for (c in changes) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            if (c.title.isNotEmpty()) Text(c.title, color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(c.text, color = Ts.muted, fontSize = 13.sp, lineHeight = 18.sp)
+        }
+    }
 }
 
 /** A two-way choice in one row, as the server screen's Channels/Chat switch. */

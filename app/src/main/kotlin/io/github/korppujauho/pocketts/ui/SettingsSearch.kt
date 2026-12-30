@@ -102,6 +102,7 @@ internal val SETTINGS_INDEX = listOf(
     SettingEntry(3, R.string.ui_buttons, R.string.ui_buttons_desc),
     SettingEntry(3, R.string.ui_language),
     // Advanced
+    SettingEntry(4, R.string.about_title, R.string.about_text),
     SettingEntry(4, R.string.relay_title, R.string.relay_desc),
     SettingEntry(4, R.string.relay_only),
     SettingEntry(4, R.string.debug_log_title),

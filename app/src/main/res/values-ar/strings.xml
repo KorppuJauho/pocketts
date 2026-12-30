@@ -436,6 +436,13 @@
     <string name="settings_section_admin">الإدارة</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_text">عميل TeamSpeak غير رسمي. برنامج حر بترخيص GPL-3.0، دون أي ضمان.</string>
+    <string name="about_copyright">© KorppuJauho والمساهمون</string>
+    <string name="about_license">الترخيص</string>
+    <string name="whats_new">الجديد</string>
+    <string name="full_changelog">كل التغييرات</string>
+    <string name="source_code">الشفرة المصدرية</string>
     <string name="relay_title">اتصال الفيديو</string>
     <string name="relay_desc">يمر البث مباشرة بينك وبين الطرف الآخر. خلف بعض الشبكات يحتاج إلى مُرحِّل (خادم TURN): أدخله هنا إن كان لديك.</string>
     <string name="relay_address">المُرحِّل (turn:host:port)</string>

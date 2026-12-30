@@ -407,6 +407,13 @@
     <string name="settings_section_admin">Verwaltung</string>
 
     <!-- Settings › Advanced -->
+    <string name="about_title">Über</string>
+    <string name="about_text">Inoffizieller TeamSpeak-Client. Freie Software unter der GPL-3.0, ohne Garantie.</string>
+    <string name="about_copyright">© KorppuJauho und Mitwirkende</string>
+    <string name="about_license">Lizenz</string>
+    <string name="whats_new">Neuigkeiten</string>
+    <string name="full_changelog">Alle Änderungen</string>
+    <string name="source_code">Quellcode</string>
     <string name="relay_title">Videoverbindung</string>
     <string name="relay_desc">Streams laufen direkt zwischen dir und der Gegenseite. Hinter manchen Netzen brauchen sie ein Relay (einen TURN-Server): Trag hier eines ein, falls du eines hast.</string>
     <string name="relay_address">Relay (turn:host:port)</string>

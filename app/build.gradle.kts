@@ -130,6 +130,35 @@ kotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
+/** What Settings › Advanced › About shows: this version's part of the changelog, and the app's license. */
+abstract class AboutAssets : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val changelog: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val license: RegularFileProperty
+    @get:Input abstract val version: Property<String>
+    @get:OutputDirectory abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun write() {
+        val lines = changelog.get().asFile.readLines()
+        val from = lines.indexOfFirst { it == "## ${version.get()}" || it.startsWith("## ${version.get()} ") }
+        // None when the changelog doesn't have the version (WhatsNewTest fails then, also in the release workflow)
+        val part = if (from < 0) emptyList() else lines.drop(from + 1).takeWhile { !it.startsWith("## ") }
+        val out = output.get().asFile
+        out.resolve("whats-new.md").writeText(part.joinToString("\n").trim() + "\n")
+        out.resolve("licenses").mkdirs()
+        license.get().asFile.copyTo(out.resolve("licenses/pocketts.txt"), overwrite = true)
+    }
+}
+
+androidComponents.onVariants { variant ->
+    val about = tasks.register<AboutAssets>("aboutAssets${variant.name.replaceFirstChar { it.uppercase() }}") {
+        changelog.set(rootProject.file("CHANGELOG.md"))
+        license.set(rootProject.file("LICENSE"))
+        version.set(android.defaultConfig.versionName)
+    }
+    variant.sources.assets?.addGeneratedSourceDirectory(about, AboutAssets::output)
+}
+
 dependencies {
     implementation(project(":tsproto"))
     implementation(platform(libs.compose.bom))
