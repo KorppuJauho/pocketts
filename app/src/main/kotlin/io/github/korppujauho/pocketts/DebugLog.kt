@@ -2,6 +2,7 @@ package io.github.korppujauho.pocketts
 
 import android.content.Context
 import android.net.Uri
+import android.os.Build
 import androidx.core.content.FileProvider
 import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
@@ -85,15 +86,24 @@ class DebugLog(context: Context) {
 
         /**
          * The log as one text file to share through Android's share menu (older lines first), or null when there's
-         * nothing in it yet.
+         * nothing in it yet. It starts with which version and phone it's from: the lines that say so are among the
+         * first to drop off, and deleting the log takes them too.
          */
         fun share(context: Context): Uri? {
             val dir = folder(context)
             val text = listOf(File(dir, BEFORE), File(dir, NOW)).filter { it.exists() }.joinToString("") { it.readText() }
             if (text.isBlank()) return null
             val out = File(context.cacheDir, "shared").apply { mkdirs() }.let { File(it, "PocketTS-debug-log.txt") }
-            out.writeText(text)
+            out.writeText(header(context) + text)
             return FileProvider.getUriForFile(context, "${context.packageName}.files", out)
         }
+
+        private fun header(context: Context) = """
+            |${context.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), ${AppVersion.from}
+            |${context.packageName}
+            |${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}
+            |
+            |
+        """.trimMargin()
     }
 }
