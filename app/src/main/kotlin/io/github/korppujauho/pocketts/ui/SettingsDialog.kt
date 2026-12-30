@@ -394,8 +394,10 @@ private fun TabContents(
         }
         else -> {
             About(about)
-            Advanced(v, relay, onRelay, { onChange(relay.into(v)) }, onChange)
+            DebugLog(v, onChange)
             ChannelPasswordsGroup(actions)
+            // Last: few need a relay, and it's the hardest to fill in
+            VideoConnection(v, relay, onRelay, { onChange(relay.into(v)) }, onChange)
         }
     }
 }
@@ -1126,15 +1128,11 @@ private fun Language(tag: String, applied: String, onChange: (String) -> Unit, o
     }
 }
 
-/**
- * [relay]: the relay's fields as typed, kept ([onRelayDone]) when one is left; a half-typed address isn't used.
- * Turning the debug log off asks first: that deletes it.
- */
+/** [relay]: the relay's fields as typed, kept ([onRelayDone]) when one is left; a half-typed address isn't used. */
 @Composable
-private fun Advanced(
+private fun VideoConnection(
     v: VoiceSettings, relay: Relay, onRelay: (Relay) -> Unit, onRelayDone: () -> Unit, onChange: (VoiceSettings) -> Unit,
 ) {
-    var asking by remember { mutableStateOf(false) }
     val left = Modifier.onFocusChanged { if (!it.isFocused) onRelayDone() }
     Section(stringResource(R.string.relay_title), Icons.Rounded.Router, info = stringResource(R.string.relay_desc)) {
         row {
@@ -1144,6 +1142,13 @@ private fun Advanced(
         }
         row { Toggle(stringResource(R.string.relay_only), v.relayOnly) { onChange(v.copy(relayOnly = it)) } }
     }
+    Box(Modifier.padding(horizontal = 4.dp)) { Desc(stringResource(R.string.advanced_file_port)) }
+}
+
+/** Turning the debug log off asks first: that deletes it. */
+@Composable
+private fun DebugLog(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
+    var asking by remember { mutableStateOf(false) }
     if (asking) {
         TsDialog(
             onDismiss = { asking = false }, title = stringResource(R.string.debug_log_off_title),
@@ -1159,7 +1164,6 @@ private fun Advanced(
             Desc(stringResource(R.string.debug_log_off_desc))
         }
     }
-    Box(Modifier.padding(horizontal = 4.dp)) { Desc(stringResource(R.string.advanced_file_port)) }
     // For bug reports: kept on the phone, without names or addresses (see AppLog); the app never sends it
     Section(stringResource(R.string.debug_log_title), Icons.Rounded.BugReport) { row {
         Toggle(stringResource(R.string.debug_log), v.debugLog, info = stringResource(R.string.debug_log_desc)) {

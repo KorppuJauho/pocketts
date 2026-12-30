@@ -517,7 +517,7 @@ class ScreenshotTest {
 
     @Test
     fun settingsAdvanced() = shot("settings-advanced") {
-        SettingsContent(VoiceSettings(debugLog = true), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = about)
+        SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = about)
     }
 
     @Test
