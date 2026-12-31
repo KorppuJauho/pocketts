@@ -1,3 +1,6 @@
+// Part of PocketTS, https://github.com/KorppuJauho/pocketts. Licensed under the GNU GPL v3.0 (see LICENSE), with
+// additional terms under its section 7 (see ADDITIONAL_TERMS.md).
+
 package io.github.korppujauho.pocketts.ui
 
 import androidx.compose.foundation.clickable

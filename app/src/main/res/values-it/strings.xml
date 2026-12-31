@@ -418,6 +418,7 @@
     <string name="about_text">Client TeamSpeak non ufficiale. Software libero con licenza GPL-3.0, senza garanzia.</string>
     <string name="about_copyright">© KorppuJauho e collaboratori</string>
     <string name="about_license">Licenza</string>
+    <string name="about_terms">Condizioni per le versioni modificate</string>
     <string name="whats_new">Novità</string>
     <string name="full_changelog">Tutte le modifiche</string>
     <string name="source_code">Codice sorgente</string>

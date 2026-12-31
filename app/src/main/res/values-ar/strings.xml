@@ -440,6 +440,7 @@
     <string name="about_text">عميل TeamSpeak غير رسمي. برنامج حر بترخيص GPL-3.0، دون أي ضمان.</string>
     <string name="about_copyright">© KorppuJauho والمساهمون</string>
     <string name="about_license">الترخيص</string>
+    <string name="about_terms">شروط النسخ المعدّلة</string>
     <string name="whats_new">الجديد</string>
     <string name="full_changelog">كل التغييرات</string>
     <string name="source_code">الشفرة المصدرية</string>

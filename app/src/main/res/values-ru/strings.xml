@@ -417,6 +417,7 @@
     <string name="about_text">Неофициальный клиент TeamSpeak. Свободное ПО по лицензии GPL-3.0, без гарантий.</string>
     <string name="about_copyright">© KorppuJauho и участники проекта</string>
     <string name="about_license">Лицензия</string>
+    <string name="about_terms">Условия для изменённых версий</string>
     <string name="whats_new">Что нового</string>
     <string name="full_changelog">Все изменения</string>
     <string name="source_code">Исходный код</string>

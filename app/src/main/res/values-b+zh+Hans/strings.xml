@@ -408,6 +408,7 @@
     <string name="about_text">非官方 TeamSpeak 客户端。以 GPL-3.0 许可证发布的自由软件，不提供担保。</string>
     <string name="about_copyright">© KorppuJauho 及贡献者</string>
     <string name="about_license">许可证</string>
+    <string name="about_terms">修改版条款</string>
     <string name="whats_new">更新内容</string>
     <string name="full_changelog">完整更新日志</string>
     <string name="source_code">源代码</string>
