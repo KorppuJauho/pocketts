@@ -1,3 +1,6 @@
+// Part of PocketTS, https://github.com/KorppuJauho/pocketts. Licensed under the GNU GPL v3.0 (see LICENSE), with
+// additional terms under its section 7 (see ADDITIONAL_TERMS.md).
+
 package io.github.korppujauho.pocketts.proto
 
 /** What we know about the server: channels, who is where, who is talking. Fed with every command (on one thread). */

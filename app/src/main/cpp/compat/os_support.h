@@ -1,3 +1,6 @@
+// Part of PocketTS, https://github.com/KorppuJauho/pocketts. Licensed under the GNU GPL v3.0 (see LICENSE), with
+// additional terms under its section 7 (see ADDITIONAL_TERMS.md).
+
 // RNNoise 0.2's vector code (vec.h, vec_neon.h) includes Opus's os_support.h, which RNNoise's release doesn't ship.
 // This stands in for it with the little that code uses.
 #ifndef OS_SUPPORT_H

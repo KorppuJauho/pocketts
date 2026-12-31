@@ -1,3 +1,6 @@
+// Part of PocketTS, https://github.com/KorppuJauho/pocketts. Licensed under the GNU GPL v3.0 (see LICENSE), with
+// additional terms under its section 7 (see ADDITIONAL_TERMS.md).
+
 // The bridge between Kotlin (io.github.korppujauho.pocketts.Rnnoise) and RNNoise: one state per microphone, fed
 // 20 ms at a time (960 samples at 48 kHz), which is two of RNNoise's 10 ms frames.
 #include <jni.h>

@@ -66,6 +66,9 @@ The people who have helped are in [CREDITS.md](CREDITS.md).
 [GNU General Public License v3.0](LICENSE). You're welcome to fork PocketTS, change it and share your version, as
 long as you share its source code under the same license.
 
+The [additional terms](ADDITIONAL_TERMS.md) ask two things of a modified version: say that it's based on PocketTS, and
+make clear that it's a modified one.
+
 The PocketTS name and icon are mine. If you release your own version as an app (in an app store or as your own
 downloads), give it a different name and icon so nobody mistakes it for PocketTS.
 

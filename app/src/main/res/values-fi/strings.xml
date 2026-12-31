@@ -411,6 +411,7 @@
     <string name="about_text">Epävirallinen TeamSpeak-sovellus. Vapaa ohjelmisto GPL-3.0-lisenssillä, ilman takuuta.</string>
     <string name="about_copyright">© KorppuJauho ja muut tekijät</string>
     <string name="about_license">Lisenssi</string>
+    <string name="about_terms">Ehdot muokatuille versioille</string>
     <string name="whats_new">Uutta</string>
     <string name="full_changelog">Kaikki muutokset</string>
     <string name="source_code">Lähdekoodi</string>

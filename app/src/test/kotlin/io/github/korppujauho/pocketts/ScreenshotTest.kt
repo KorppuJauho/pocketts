@@ -30,6 +30,8 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -518,6 +520,16 @@ class ScreenshotTest {
     @Test
     fun settingsAdvanced() = shot("settings-advanced") {
         SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = about)
+    }
+
+    @Test
+    fun termsPopup() {
+        compose.setContent {
+            PocketTsTheme { SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = about) }
+        }
+        compose.onNodeWithText("Terms for modified versions").performClick()
+        compose.waitForIdle()
+        com.github.takahirom.roborazzi.captureScreenRoboImage("${roborazziSystemPropertyOutputDirectory()}/popup-terms.png")
     }
 
     @Test

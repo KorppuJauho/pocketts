@@ -130,10 +130,11 @@ kotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
-/** What Settings › Advanced › About shows: this version's part of the changelog, and the app's license. */
+/** What Settings › Advanced › About shows: this version's part of the changelog, and the app's license and terms. */
 abstract class AboutAssets : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val changelog: RegularFileProperty
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val license: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val terms: RegularFileProperty
     @get:Input abstract val version: Property<String>
     @get:OutputDirectory abstract val output: DirectoryProperty
 
@@ -147,6 +148,9 @@ abstract class AboutAssets : DefaultTask() {
         out.resolve("whats-new.md").writeText(part.joinToString("\n").trim() + "\n")
         out.resolve("licenses").mkdirs()
         license.get().asFile.copyTo(out.resolve("licenses/pocketts.txt"), overwrite = true)
+        // As plain text, each paragraph on one line: a phone wraps them to its own width
+        val paragraphs = terms.get().asFile.readText().removePrefix("# ").trim().split(Regex("\\n\\s*\\n"))
+        out.resolve("licenses/pocketts-terms.txt").writeText(paragraphs.joinToString("\n\n") { it.replace("\n", " ") } + "\n")
     }
 }
 
@@ -154,6 +158,7 @@ androidComponents.onVariants { variant ->
     val about = tasks.register<AboutAssets>("aboutAssets${variant.name.replaceFirstChar { it.uppercase() }}") {
         changelog.set(rootProject.file("CHANGELOG.md"))
         license.set(rootProject.file("LICENSE"))
+        terms.set(rootProject.file("ADDITIONAL_TERMS.md"))
         version.set(android.defaultConfig.versionName)
     }
     variant.sources.assets?.addGeneratedSourceDirectory(about, AboutAssets::output)

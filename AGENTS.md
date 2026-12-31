@@ -38,6 +38,7 @@ Without Docker: JDK 17 or later, Android SDK platform 37.2, NDK 29.0.14206865 an
 ## Rules for the code
 
 - Follow the style of the surrounding code. Comments say why, in plain English.
+- A new source file outside the tests starts with the same two lines about the license as the others.
 - Visible text only through string resources. A new string goes into every `values*/strings.xml` file (the build
   fails otherwise). Translate it, or copy the English text and say so in the pull request. Keep placeholders such
   as `%1$s`.

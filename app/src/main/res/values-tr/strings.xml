@@ -411,6 +411,7 @@
     <string name="about_text">Resmî olmayan TeamSpeak istemcisi. GPL-3.0 lisanslı özgür yazılım, garantisizdir.</string>
     <string name="about_copyright">© KorppuJauho ve katkıda bulunanlar</string>
     <string name="about_license">Lisans</string>
+    <string name="about_terms">Değiştirilmiş sürümler için koşullar</string>
     <string name="whats_new">Yenilikler</string>
     <string name="full_changelog">Tüm değişiklikler</string>
     <string name="source_code">Kaynak kodu</string>

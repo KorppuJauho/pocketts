@@ -429,6 +429,7 @@
     <string name="about_text">Unofficial TeamSpeak client. Free software under the GPL-3.0, without warranty.</string>
     <string name="about_copyright">© KorppuJauho and contributors</string>
     <string name="about_license">License</string>
+    <string name="about_terms">Terms for modified versions</string>
     <string name="whats_new">What\'s new</string>
     <string name="full_changelog">Full changelog</string>
     <string name="source_code">Source code</string>

@@ -1,3 +1,6 @@
+// Part of PocketTS, https://github.com/KorppuJauho/pocketts. Licensed under the GNU GPL v3.0 (see LICENSE), with
+// additional terms under its section 7 (see ADDITIONAL_TERMS.md).
+
 package io.github.korppujauho.pocketts.ui
 
 import androidx.compose.foundation.layout.safeDrawing
@@ -1218,6 +1221,7 @@ private fun About(app: AboutApp) {
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     val changes = remember { io.github.korppujauho.pocketts.WhatsNew.load(context) }
     var license by remember { mutableStateOf(false) }
+    var terms by remember { mutableStateOf(false) }
     var news by remember { mutableStateOf(false) }
     Section(stringResource(R.string.about_title), androidx.compose.material.icons.Icons.Outlined.Info) { row {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1233,12 +1237,17 @@ private fun About(app: AboutApp) {
             stringResource(R.string.about_license), color = Ts.accent, fontSize = 12.5.sp,
             modifier = Modifier.clickable { license = true }.padding(vertical = 2.dp),
         )
+        Text(
+            stringResource(R.string.about_terms), color = Ts.accent, fontSize = 12.5.sp,
+            modifier = Modifier.clickable { terms = true }.padding(vertical = 2.dp),
+        )
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (changes.isNotEmpty()) PillButton(stringResource(R.string.whats_new), modifier = Modifier.weight(1f)) { news = true }
             PillButton(stringResource(R.string.source_code), modifier = Modifier.weight(1f)) { uri.openUri(SOURCE_CODE) }
         }
     } }
     if (license) LicenseDialog("licenses/pocketts.txt", stringResource(R.string.app_name)) { license = false }
+    if (terms) LicenseDialog("licenses/pocketts-terms.txt", stringResource(R.string.about_terms)) { terms = false }
     if (news) WhatsNewDialog(app.version, changes) { news = false }
 }
 

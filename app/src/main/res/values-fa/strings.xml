@@ -425,6 +425,7 @@
     <string name="about_text">کلاینت غیررسمی TeamSpeak. نرم‌افزار آزاد با مجوز GPL-3.0، بدون ضمانت.</string>
     <string name="about_copyright">© KorppuJauho و مشارکت‌کنندگان</string>
     <string name="about_license">مجوز</string>
+    <string name="about_terms">شرایط نسخه‌های تغییریافته</string>
     <string name="whats_new">تازه‌ها</string>
     <string name="full_changelog">همه تغییرات</string>
     <string name="source_code">کد منبع</string>

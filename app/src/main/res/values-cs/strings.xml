@@ -430,6 +430,7 @@
     <string name="about_text">Neoficiální klient TeamSpeak. Svobodný software pod licencí GPL-3.0, bez záruky.</string>
     <string name="about_copyright">© KorppuJauho a přispěvatelé</string>
     <string name="about_license">Licence</string>
+    <string name="about_terms">Podmínky pro upravené verze</string>
     <string name="whats_new">Co je nového</string>
     <string name="full_changelog">Všechny změny</string>
     <string name="source_code">Zdrojový kód</string>

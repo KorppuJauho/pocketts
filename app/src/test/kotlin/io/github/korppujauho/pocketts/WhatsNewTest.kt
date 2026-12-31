@@ -69,4 +69,12 @@ class WhatsNewTest {
         rule.onNodeWithText("License").performScrollTo().performClick()
         rule.onNodeWithText("GNU GENERAL PUBLIC LICENSE", substring = true).assertExists()
     }
+
+    @Test
+    fun theAdditionalTermsComeWithTheApp() {
+        show()
+        rule.onNodeWithText("Terms for modified versions").performScrollTo().performClick()
+        // A paragraph is one line, for the phone to wrap
+        rule.onNodeWithText("Based on PocketTS by KorppuJauho and contributors", substring = true).assertExists()
+    }
 }

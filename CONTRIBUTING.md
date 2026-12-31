@@ -68,4 +68,5 @@ agents find their instructions in [AGENTS.md](AGENTS.md).
 ## Credits and licence
 
 Contributors are thanked in [CREDITS.md](CREDITS.md). PocketTS is published under the
-[GNU General Public License v3.0](LICENSE), and contributions are published under the same licence.
+[GNU General Public License v3.0](LICENSE) with a few [additional terms](ADDITIONAL_TERMS.md), and contributions are
+published under the same licence and terms. A new source file starts with the same two lines about them as the others.
