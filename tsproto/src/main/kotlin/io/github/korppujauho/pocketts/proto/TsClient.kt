@@ -11,9 +11,9 @@ import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.security.SecureRandom
 import java.util.Base64
-import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /**
@@ -104,8 +104,14 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         }
     }
 
-    private val exec: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r ->
+    // Each connection has a client of its own, so its thread goes a moment after the last of its work: otherwise every
+    // reconnect would leave one behind. (Not shut down with the connection: the app may still ask something of it.)
+    private val exec: ScheduledExecutorService = ScheduledThreadPoolExecutor(1) { r ->
         Thread(r, "ts-connection").apply { isDaemon = true }
+    }.apply {
+        setKeepAliveTime(3, TimeUnit.SECONDS)
+        allowCoreThreadTimeOut(true)
+        removeOnCancelPolicy = true
     }
     private val random = SecureRandom()
 
@@ -640,7 +646,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     // ====== Handshake ======
 
     private fun handleInit(data: ByteArray) {
-        if (data.isEmpty()) return
+        // Once the connection is encrypted this part is over: a straggler mustn't start it again
+        if (data.isEmpty() || state != State.CONNECTING || cryptoReady) return
         when (data[0].toInt() and 0xff) {
             1 -> {
                 if (data.size < 21) return
@@ -663,7 +670,9 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
                 repeat(level) { y = y.multiply(y).mod(nBig) }
                 val yBytes = toFixed(y, 64)
 
-                val a = ByteArray(10).also { random.nextBytes(it) }
+                // The puzzle can come twice, when we asked again because the first was slow. The connection's keys are
+                // made from the number in the answer the server took, and we can't tell which: so it is the same in all.
+                val a = alpha ?: ByteArray(10).also { random.nextBytes(it) }
                 alpha = a
                 val initiv = Commands.build(
                     "clientinitiv",
@@ -686,6 +695,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     /** The older handshake: the secret comes from ECDH with the server's key. */
     private fun initIvExpand(cmd: Command) {
         val a = alpha ?: return
+        if (cryptoReady) return
         initPending = null
         val beta = Base64.getDecoder().decode(cmd["beta"] ?: return fail("Bad handshake", End.HANDSHAKE))
         val omega = Base64.getDecoder().decode(cmd["omega"] ?: return fail("Bad handshake", End.HANDSHAKE))
