@@ -86,6 +86,11 @@ class StreamEngine(
         sendNow(cmd)
     }
 
+    /** [what] on our thread after [ms]: the thread stays free for others meanwhile (starting, stopping, joining). */
+    private fun later(ms: Long, what: () -> Unit) {
+        ticker.schedule({ exec.execute(what) }, ms, java.util.concurrent.TimeUnit.MILLISECONDS)
+    }
+
     val egl: EglBase = EglBase.create()
     // The factory, made on first use. Its microphone (a stream's sound) opens the way the voice's does: in call mode
     // with echo cancellation, else as the ordinary microphone. Two different ones at once, Android gives the call
@@ -318,10 +323,7 @@ class StreamEngine(
     private fun endWatch(message: String) {
         val w = watch ?: return
         update { it.copy(watchStatus = message) }
-        exec.execute {
-            Thread.sleep(2500)
-            if (watch === w) closeWatch(sendLeave = false)
-        }
+        later(2500) { if (watch === w) closeWatch(sendLeave = false) }
     }
 
     /** The streamer's offer: answered, on a new connection or (a further offer) the same one. */
@@ -378,8 +380,7 @@ class StreamEngine(
                         PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(watchStatus = watchStatus(w, true, it.watchVideo != null)) }
                         PeerConnection.PeerConnectionState.FAILED -> {
                             update { it.copy(watchStatus = text(R.string.stream_trying)) }
-                            exec.execute {
-                                Thread.sleep(20_000)
+                            later(20_000) {
                                 if (watch === w && w.pc?.connectionState() == PeerConnection.PeerConnectionState.FAILED) endWatch(text(R.string.stream_connection_lost))
                             }
                         }
@@ -824,8 +825,7 @@ class StreamEngine(
             }
             override fun onConnectionChange(s: PeerConnection.PeerConnectionState) {
                 log("viewer $clid: $s")
-                if (s == PeerConnection.PeerConnectionState.FAILED) exec.execute {
-                    Thread.sleep(20_000)
+                if (s == PeerConnection.PeerConnectionState.FAILED) later(20_000) {
                     if (viewers[clid] === v && v.pc.connectionState() == PeerConnection.PeerConnectionState.FAILED) dropViewer(clid)
                 }
             }
