@@ -234,6 +234,10 @@ fun ServerScreen(
         val offset = if (row < 0) 0 else with(density) { (44.dp + 36.dp * row - 120.dp).roundToPx() }.coerceAtLeast(0)
         treeState.animateScrollToItem(index, offset)
     }
+    FollowOwnChannel(
+        treeState, items, state.ownChannel, connected = state.phase == Session.Phase.CONNECTED, listReady = state.listReady,
+        shown = view == View.CHANNELS && !searching && !editMode,
+    )
     fun openSearch() {
         searching = true
         editing = false

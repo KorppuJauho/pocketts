@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -114,6 +115,49 @@ fun ChannelTree(
         items(items, key = { it.node.channel.id }) { item ->
             ChannelBox(item, ctx, onChannel, onPerson, onLongChannel)
         }
+    }
+}
+
+/**
+ * Scrolls the list to our own channel when it isn't in view: once the whole list has arrived after connecting, and
+ * when we end up in another channel later (moved by someone, or joined from elsewhere than the list). Only then: a
+ * list scrolled away from our channel stays where it was put.
+ */
+@Composable
+internal fun FollowOwnChannel(
+    list: androidx.compose.foundation.lazy.LazyListState,
+    items: List<ChannelItem>,
+    ownChannel: Int,
+    connected: Boolean,
+    listReady: Boolean, // scrolled to earlier, the channels and people still coming would push ours away again
+    shown: Boolean, // the list is on screen, and free to scroll (no search, no edit mode); else done once it is
+) {
+    // The channel last followed to, kept when the screen turns (0: none yet on this connection)
+    var followed by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableIntStateOf(0) }
+    // Scrolled by hand since connecting: they're already looking for something
+    var touched by remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(list) {
+        list.interactionSource.interactions.collect { if (it is androidx.compose.foundation.interaction.DragInteraction.Start) touched = true }
+    }
+    androidx.compose.runtime.LaunchedEffect(connected) { if (!connected) touched = false }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val inList = items.any { it.node.channel.id == ownChannel }
+    val ready = connected && listReady
+    androidx.compose.runtime.LaunchedEffect(ready, ownChannel, inList, shown) {
+        if (!ready) followed = 0
+        if (!ready || !inList || !shown || ownChannel == followed) return@LaunchedEffect
+        androidx.compose.runtime.withFrameNanos {} // the list as it is now has been laid out
+        val first = followed == 0
+        followed = ownChannel
+        if (list.isScrollInProgress || (first && touched)) return@LaunchedEffect
+        val info = list.layoutInfo
+        val box = info.visibleItemsInfo.firstOrNull { it.key == ownChannel }
+        // In view: about half of its name's row is enough, so a channel tapped at the edge doesn't make the list jump
+        val seen = if (box == null) 0 else minOf(box.offset + box.size, info.viewportEndOffset) - maxOf(box.offset, info.viewportStartOffset)
+        if (seen >= with(density) { 24.dp.roundToPx() }) return@LaunchedEffect
+        // A channel or two above it stay in view
+        val above = minOf(with(density) { 88.dp.roundToPx() }, info.viewportSize.height / 3)
+        list.animateScrollToItem(items.indexOfFirst { it.node.channel.id == ownChannel }, -above)
     }
 }
 
