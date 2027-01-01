@@ -260,6 +260,8 @@ fun SettingsContent(
         focus = SettingFocus(res.getString(e.title), picks)
         closeSearch()
     }
+    // Each tab opens at its top, not as far down as the last one was scrolled
+    val tabScroll = androidx.compose.runtime.key(tab) { rememberScrollState() }
     val showTab = { i: Int ->
         tab = i
         focus = null
@@ -329,7 +331,7 @@ fun SettingsContent(
             }
         }
         Column(
-            Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.weight(1f).fillMaxHeight().verticalScroll(tabScroll).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             // The side column is too narrow for the field: it goes over the settings
@@ -366,7 +368,7 @@ fun SettingsContent(
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.card))
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(tabScroll).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) { body() }
     }

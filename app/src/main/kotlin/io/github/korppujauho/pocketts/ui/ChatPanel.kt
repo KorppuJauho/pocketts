@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
@@ -180,12 +181,27 @@ private fun ColumnScope.Messages(entries: List<Chat.Entry>, emptyText: String, s
     var viewing by remember { mutableStateOf<Viewing?>(null) }
     viewing?.let { PictureViewer(it.model, it.shown) { viewing = null } }
     val open = remember { { v: Viewing -> viewing = v } }
-    // Opened at the newest line straight away; only lines coming in while it's open scroll there
+    // Opened at the newest line straight away; lines coming in while it's open scroll there, unless someone is reading
+    // further up (our own line always does)
     val list = rememberLazyListState(initialFirstVisibleItemIndex = (entries.size - 1).coerceAtLeast(0))
     var opened by remember { mutableStateOf(false) }
-    LaunchedEffect(entries.size) {
+    // Only a finger that let go further up stops it: where the list is says nothing while it's still scrolling to a line
+    val dragged by list.interactionSource.collectIsDraggedAsState()
+    var follow by remember { mutableStateOf(true) }
+    var touched by remember { mutableStateOf(false) }
+    LaunchedEffect(dragged, list.isScrollInProgress) {
+        if (dragged) touched = true
+        else if (touched && !list.isScrollInProgress) {
+            touched = false
+            follow = !list.canScrollForward
+        }
+    }
+    // (A full chat drops a line for each new one: its size stays the same, and only its last line tells)
+    LaunchedEffect(entries.size, entries.lastOrNull()?.id) {
         if (entries.isEmpty()) return@LaunchedEffect
-        if (opened) list.animateScrollToItem(entries.size - 1) else list.scrollToItem(entries.size - 1)
+        if (entries.last().outgoing) follow = true
+        if (!opened) list.scrollToItem(entries.size - 1)
+        else if (follow && !dragged) list.animateScrollToItem(entries.size - 1)
         opened = true
     }
     if (entries.isEmpty()) {
