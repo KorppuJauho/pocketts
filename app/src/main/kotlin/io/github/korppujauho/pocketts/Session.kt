@@ -27,6 +27,7 @@ object Session : TsClient.Listener {
     private const val CLONE_STILL_ON = "521" // "too many clones already connected": our identity is still on
     private const val NO_PERMISSION = "2568" // "insufficient client permissions"
     private const val LEVEL_TOO_LOW = "519" // "could not validate client identity": its extra_msg is the level needed
+    private const val LIST_READY = "list" // the return code for asking to see everyone
     private const val AVATAR_TOO_BIG = 2565 // over the server's max avatar file size
 
 
@@ -51,6 +52,7 @@ object Session : TsClient.Listener {
         val tree: List<ServerModel.Node> = emptyList(),
         val ownId: Int = 0,
         val ownChannel: Int = 0,
+        val listReady: Boolean = false, // since connecting: every channel, and the people in them, have arrived
         val cannotTalk: Set<Int> = emptySet(), // people without the talk power for their channel
         val inputMuted: Boolean = false,
         val outputMuted: Boolean = false,
@@ -1376,7 +1378,8 @@ object Session : TsClient.Listener {
     override fun onCommand(cmd: Command) {
         when (cmd.name) {
             // See everyone on the server, not only our own channel; a new channel gets subscribed too.
-            "channellistfinished" -> client?.sendCommand("channelsubscribeall")
+            // Its answer comes after all of them: the list has then arrived whole (below)
+            "channellistfinished" -> client?.sendCommand(Commands.build("channelsubscribeall", "return_code" to LIST_READY))
             "notifychannelcreated" -> client?.sendCommand(Commands.build("channelsubscribe", "cid" to cmd["cid"]))
             "error" -> {
                 // Refused while connecting: our identity's security level is under the server's
@@ -1432,6 +1435,8 @@ object Session : TsClient.Listener {
             if (cmd.name.startsWith("notifycliententerview") || cmd.name == "notifyclientleftview") updateGains()
             if (cmd.name == "notifyclientleftview" || cmd.name == "notifychanneldeleted") pruneWhisper()
         }
+        // Refused too: then no more is coming either
+        if (cmd.name == "error" && cmd["return_code"] == LIST_READY) _state.update { it.copy(listReady = true) }
     }
 
     /**

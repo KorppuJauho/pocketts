@@ -61,7 +61,7 @@ class ServerTest {
             commands.add(cmd)
             model.apply(cmd)
             when (cmd.name) {
-                "channellistfinished" -> client.sendCommand("channelsubscribeall")
+                "channellistfinished" -> client.sendCommand(Commands.build("channelsubscribeall", "return_code" to "list"))
                 // A new channel isn't subscribed yet: without this, people moving into it just disappear.
                 "notifychannelcreated" -> client.sendCommand(Commands.build("channelsubscribe", "cid" to cmd["cid"]))
                 "notifytextmessage" -> messages.add(cmd)
@@ -92,12 +92,28 @@ class ServerTest {
         val b = Peer("b")
         val run = System.currentTimeMillis() % 10000
         a.client.connect(TsClient.Options(host, port, Identity.generate(8), "PocketTS test A$run"))
-        a.await("A connected") { a.connected }
+        a.await("A connected") { a.connected && a.model.clients.containsKey(a.client.clientId) }
+        val aId = a.client.clientId
+        // A waits in a channel of its own, if the server lets it make one: B then sees them only after asking to
+        val start = a.model.clients[aId]!!.channel
+        a.client.sendCommand(Commands.build("channelcreate", "channel_name" to "PocketTS list $run"))
+        a.await("A's own channel or an error") { a.model.clients[aId]?.channel != start || a.errors.isNotEmpty() }
+        val apart = a.errors.isEmpty()
+        a.errors.clear()
         b.client.connect(TsClient.Options(host, port, Identity.generate(8), "PocketTS test B$run"))
         b.await("B connected") { b.connected }
-
-        val aId = a.client.clientId
         val bId = b.client.clientId
+        // The app takes the answer to "see everyone" as the whole list having arrived: everyone comes before it
+        fun answer() = b.commands.indexOfFirst { it.name == "error" && it["return_code"] == "list" }
+        b.await("The answer to seeing everyone") { answer() >= 0 }
+        if (apart) {
+            val finished = b.commands.indexOfFirst { it.name == "channellistfinished" }
+            val seen = b.commands.indexOfFirst { it.name == "notifycliententerview" && it["clid"] == "$aId" }
+            println("The channels ended at $finished, A came at $seen, the answer at ${answer()}")
+            assertTrue(seen in (finished + 1) until answer(), "A comes after the channels ($finished) and before the answer (${answer()}), not at $seen")
+            a.client.sendCommand(Commands.build("clientmove", "cid" to start, "clid" to aId))
+            b.await("B sees A come back from its own channel") { b.model.clients[aId]?.channel == start }
+        }
         a.await("A sees B") { a.model.clients.containsKey(bId) }
         b.await("B sees A") { b.model.clients.containsKey(aId) }
         println("Server: ${a.model.serverName}, ${a.model.channels.size} channels")
