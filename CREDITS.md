@@ -33,6 +33,10 @@ People who have helped make PocketTS. Thank you!
 - **[Dr1mH4X](https://github.com/Dr1mH4X)**: the notes in [tsclient-rs](https://github.com/Dr1mH4X/tsclient-rs) on
   TeamSpeak 6's S3 file transfer (its commands, and where avatars and icons live there), which PocketTS's S3 support
   follows.
+- **[chadillac3006](https://github.com/chadillac3006)**: found and fixed in their fork,
+  [Teamsheep](https://github.com/chadillac3006/pocketts): connecting over a slow network, threads left behind by ended
+  connections, streams waiting for each other, where the chat and the settings scroll to, the debug log's last lines,
+  and voices staying behind after a pause in the network.
 
 ## Translations
 
