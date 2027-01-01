@@ -196,7 +196,8 @@ private fun ColumnScope.Messages(entries: List<Chat.Entry>, emptyText: String, s
             follow = !list.canScrollForward
         }
     }
-    LaunchedEffect(entries.size) {
+    // (A full chat drops a line for each new one: its size stays the same, and only its last line tells)
+    LaunchedEffect(entries.size, entries.lastOrNull()?.id) {
         if (entries.isEmpty()) return@LaunchedEffect
         if (entries.last().outgoing) follow = true
         if (!opened) list.scrollToItem(entries.size - 1)

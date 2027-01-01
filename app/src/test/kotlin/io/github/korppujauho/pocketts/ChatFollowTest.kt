@@ -28,8 +28,8 @@ class ChatFollowTest {
     val compose = createComposeRule()
 
     private val channel = Chat.Key.Channel(1)
-    private fun lines(n: Int, own: Boolean = false): Session.UiState = Example.state().copy(
-        chat = mapOf(channel to (1..n).map { Chat.Entry(it.toLong(), Example.T0 + it * 1000L, senderName = "Robin", text = "Line $it", outgoing = own && it == n) }),
+    private fun lines(n: Int, own: Boolean = false, first: Int = 1): Session.UiState = Example.state().copy(
+        chat = mapOf(channel to (first..n).map { Chat.Entry(it.toLong(), Example.T0 + it * 1000L, senderName = "Robin", text = "Line $it", outgoing = own && it == n) }),
     )
     private val state = mutableStateOf<Session.UiState>(lines(5))
 
@@ -51,6 +51,19 @@ class ChatFollowTest {
         compose.mainClock.autoAdvance = true
         compose.waitForIdle()
         line(60).assertIsDisplayed()
+    }
+
+    /** A full chat drops its oldest line for each new one (300 are kept): as many lines as before, and a new one. */
+    @Test
+    fun aFullChatFollowsToo() {
+        state.value = lines(300)
+        open()
+        line(300).assertIsDisplayed()
+        for (n in 301..320) {
+            state.value = lines(n, first = n - 299)
+            compose.waitForIdle()
+        }
+        line(320).assertIsDisplayed()
     }
 
     @Test
