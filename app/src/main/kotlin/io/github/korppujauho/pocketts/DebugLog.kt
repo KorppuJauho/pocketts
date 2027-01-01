@@ -9,6 +9,7 @@ import android.os.Build
 import androidx.core.content.FileProvider
 import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 
 /**
@@ -23,24 +24,29 @@ class DebugLog(context: Context) {
     private val now = File(folder, NOW)
     private val before = File(folder, BEFORE)
     private val queue = LinkedBlockingQueue<String>(5000)
+    private val news = Semaphore(0) // a line is waiting
     @Volatile private var running = true
 
     init {
         Thread({
             while (running) {
-                val first = queue.poll(1, TimeUnit.SECONDS) ?: continue
-                val lines = mutableListOf(first)
-                queue.drainTo(lines)
-                write(lines)
+                if (!news.tryAcquire(1, TimeUnit.SECONDS)) continue
+                news.drainPermits()
+                flush()
             }
         }, "debug-log").apply { isDaemon = true }.start()
     }
 
     fun add(line: String) {
         queue.offer(line)
+        news.release()
     }
 
-    /** What's waiting, written now: before a crash closes the app, or before sharing. */
+    /**
+     * What's waiting, written now: before a crash closes the app, or before sharing. Taken and written in one go: a line
+     * another thread has just taken would be missing here, such as the crash's own.
+     */
+    @Synchronized
     fun flush() {
         val lines = mutableListOf<String>()
         queue.drainTo(lines)

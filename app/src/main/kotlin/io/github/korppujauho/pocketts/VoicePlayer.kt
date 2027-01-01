@@ -18,13 +18,17 @@ class VoicePlayer(
     private val communication: Boolean,
     private val onTalking: (clientId: Int, talking: Boolean) -> Unit,
 ) {
-    private companion object {
+    internal companion object {
         const val RATE = 48000
         const val FRAME = 960 // 20 ms
         const val START_PACKETS = 3 // wait for 60 ms of voice before starting someone (jitter)
         const val GIVE_UP_FRAMES = 15 // 300 ms with nothing: they stopped
         const val IDLE_PAUSE_MS = 2000L
-        const val MAX_QUEUE = 50 // 1 s; more means we fell behind: drop the oldest
+        const val MOST_WAITING = 30 // 0.6 s: more came in one go after the network stood still
+        const val CAUGHT_UP = 6 // ... and this much is kept, so we aren't behind until they stop talking
+
+        /** How many of the oldest of [waiting] packets to leave out. */
+        fun tooOld(waiting: Int) = if (waiting > MOST_WAITING) waiting - CAUGHT_UP else 0
     }
 
     private class Talker(val id: Int, val codec: Int, val whisper: Boolean) {
@@ -73,7 +77,7 @@ class VoicePlayer(
             t.lastSeq = maxOf(t.lastSeq, seq)
             if (seq <= t.playedSeq) return // too late
             t.packets[seq] = v.data
-            while (t.packets.size > MAX_QUEUE) t.packets.pollFirstEntry()
+            repeat(tooOld(t.packets.size)) { t.packets.pollFirstEntry() }
             lock.notifyAll()
         }
     }
