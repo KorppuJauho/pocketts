@@ -36,7 +36,8 @@ People who have helped make PocketTS. Thank you!
 - **[chadillac3006](https://github.com/chadillac3006)**: found and fixed in their fork,
   [Teamsheep](https://github.com/chadillac3006/pocketts): connecting over a slow network, threads left behind by ended
   connections, streams waiting for each other, where the chat and the settings scroll to, the debug log's last lines,
-  and voices staying behind after a pause in the network.
+  voices staying behind after a pause in the network, a new private chat showing the channel's, a crash as a stream
+  ends, and failed files without a word in the debug log on what failed.
 
 ## Translations
 

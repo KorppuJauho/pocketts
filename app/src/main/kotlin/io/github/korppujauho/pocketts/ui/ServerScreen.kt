@@ -262,6 +262,18 @@ fun ServerScreen(
     }
     val canSearch = state.phase == Session.Phase.CONNECTED
 
+    // A private chat just opened: to it once it has its tab, a moment after the tap. Any sooner, the line below would
+    // take the tab for closed and show the channel's chat, and the whole channel would get what was meant for one person
+    var chatWanted by remember { mutableStateOf<String?>(null) }
+    val wantedTab = state.privateTabs.any { it.uid == chatWanted }
+    LaunchedEffect(chatWanted, wantedTab) {
+        val uid = chatWanted ?: return@LaunchedEffect
+        if (wantedTab) {
+            chatKey = Chat.Key.Private(uid)
+            view = View.CHAT
+        } else kotlinx.coroutines.delay(5000) // no tab (the connection just went): not to jump there much later
+        chatWanted = null
+    }
     // A private chat whose tab was closed: back to the channel
     if (chatKey is Chat.Key.Private && state.privateTabs.none { it.uid == (chatKey as Chat.Key.Private).uid }) chatKey = Chat.Key.Channel(0)
     val shownKey = if (chatKey is Chat.Key.Channel) Chat.Key.Channel(state.ownChannel) else chatKey
@@ -645,8 +657,7 @@ fun ServerScreen(
             onChat = {
                 person = null
                 actions.openPrivate(p)
-                chatKey = Chat.Key.Private(p.uid)
-                view = View.CHAT
+                chatWanted = p.uid
             },
             onDismiss = { person = null },
             away = state.away, awayMessage = state.awayMessage,
