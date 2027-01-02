@@ -1191,7 +1191,7 @@ object Session : TsClient.Listener {
                 try { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) } catch (_: Exception) {}
                 app.getString(R.string.files_download_cancelled, name)
             } catch (e: Exception) {
-                AppLog.log("$1: ${LogPrivacy.text(e.message)}")
+                AppLog.log("Saving a file failed: ${LogPrivacy.text(e.message)}")
                 try { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) } catch (_: Exception) {}
                 app.getString(R.string.files_download_failed, name, fileProblem(e))
             }
@@ -1237,7 +1237,7 @@ object Session : TsClient.Listener {
             } catch (e: FileTransfer.Cancelled) {
                 app.getString(R.string.files_upload_cancelled, name)
             } catch (e: Exception) {
-                AppLog.log("$1: ${LogPrivacy.text(e.message)}")
+                AppLog.log("Sending a file failed: ${LogPrivacy.text(e.message)}")
                 app.getString(R.string.files_upload_failed, name, fileProblem(e, changed = true))
             }
             _state.update { it.copy(download = null, downloadResult = result) }
@@ -1253,7 +1253,7 @@ object Session : TsClient.Listener {
                     change(f, filePassword(cid))
                     null
                 } catch (e: Exception) {
-                    AppLog.log("$1: ${LogPrivacy.text(e.message)}")
+                    AppLog.log("$what failed: ${LogPrivacy.text(e.message)}")
                     fileProblem(e, changed = true)
                 },
             )
