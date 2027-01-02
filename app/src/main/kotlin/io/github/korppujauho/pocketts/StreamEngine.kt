@@ -316,6 +316,7 @@ class StreamEngine(
         val w = watch ?: return
         watch = null
         if (sendLeave) w.streamId?.let { send(Streams.leave(it, w.streamerId, rc("leave"))) }
+        TrackViews.end(state.watchVideo)
         w.pc?.dispose()
         update { it.copy(watching = 0, watchStatus = "", watchVideo = null, watchAudio = null) }
     }
@@ -799,6 +800,7 @@ class StreamEngine(
         try { capturer?.stopCapture() } catch (_: Exception) {}
         capturer?.dispose(); capturer = null
         dual = null
+        TrackViews.end(track)
         track?.dispose(); track = null
         source?.dispose(); source = null
         sound?.dispose(); sound = null
@@ -1029,6 +1031,6 @@ class StreamEngine(
     }
 
     /** Lets a picture sink show the stream we watch (or stop). */
-    fun attach(sink: VideoSink, track: VideoTrack) = exec.execute { track.addSink(sink) }
-    fun detach(sink: VideoSink, track: VideoTrack) = exec.execute { try { track.removeSink(sink) } catch (_: Exception) {} }
+    fun attach(sink: VideoSink, track: VideoTrack) = exec.execute { TrackViews.show(track, sink) }
+    fun detach(sink: VideoSink, track: VideoTrack) = exec.execute { TrackViews.leave(track, sink) }
 }

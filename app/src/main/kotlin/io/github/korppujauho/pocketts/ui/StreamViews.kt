@@ -192,11 +192,9 @@ private fun PreviewVideo(
                 if (t == 0) it.onFrame(f) else it.onFrame(org.webrtc.VideoFrame(f.buffer, (f.rotation + t) % 360, f.timestampNs))
             }
         }
-        if (sink != null) track.addSink(sink)
+        if (sink != null) io.github.korppujauho.pocketts.TrackViews.show(track, sink)
         onDispose {
-            if (sink != null) {
-                try { track.removeSink(sink) } catch (_: Exception) {}
-            }
+            if (sink != null) io.github.korppujauho.pocketts.TrackViews.leave(track, sink)
         }
     }
 }
@@ -249,11 +247,9 @@ fun VideoView(
                 if (t == 0) it.onFrame(f) else it.onFrame(org.webrtc.VideoFrame(f.buffer, (f.rotation + t) % 360, f.timestampNs))
             }
         }
-        if (sink != null) track.addSink(sink)
+        if (sink != null) io.github.korppujauho.pocketts.TrackViews.show(track, sink)
         onDispose {
-            if (sink != null) {
-                try { track.removeSink(sink) } catch (_: Exception) {}
-            }
+            if (sink != null) io.github.korppujauho.pocketts.TrackViews.leave(track, sink)
         }
     }
     // (each renderer is let go when its view goes: onRelease)
